@@ -5,6 +5,7 @@ import json
 import sys
 
 from .config import diagnose, inventory, load
+from .context import preview
 
 
 def main():
@@ -12,11 +13,14 @@ def main():
     parser.add_argument("config")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("check", help="inspect local project availability")
+    commands.add_parser("preview", help="show exactly what would be shared")
     commands.add_parser(
         "diagnose", help="explain unresolved roots without printing paths"
     )
     args = parser.parse_args()
     cfg = load(args.config)
+    if args.command == "preview":
+        return preview(cfg)
     if args.command == "diagnose":
         return diagnose(cfg)
     if args.command == "check":

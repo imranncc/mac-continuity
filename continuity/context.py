@@ -1,0 +1,95 @@
+"""Extract only selected, visible messages. Always review the result."""
+
+import hashlib
+import json
+import re
+
+from .config import LIMIT, inventory, read
+
+PRIVATE = re.compile(
+    r"(?i)pass(?:word|code|wd)|pswrd|bearer|secret|verification code|one.time code|"
+    r"(?:api|private)[ _-]?key|token|sk-|gh[pousr]_|://|@|(?:^|\s)[/~]|/|"
+    r"\b(?:\d{1,3}\.){3}\d{1,3}\b|\b\d{4,8}\b|\.local\b"
+)
+OMIT = "[message withheld]"
+
+
+def clean(body):
+    return OMIT if PRIVATE.search(body) else body
+
+
+def messages(text, kind):
+    if kind in ("handoff", "memory"):
+        if text.strip():
+            yield kind, clean(text.strip())
+        return
+    if kind not in ("codex", "claude", "cowork"):
+        raise ValueError("unknown format")
+    seen = set()
+    for line in text.splitlines():
+        if not line.strip():
+            continue
+        record = json.loads(line)
+        event = record.get("type")
+        if kind == "codex":
+            msg = record.get("payload", {})
+            if event != "response_item" or msg.get("type") != "message":
+                continue
+        else:
+            if event not in ("user", "assistant"):
+                continue
+            msg = record.get("message", {})
+        role = msg.get("role", event)
+        if role not in ("user", "assistant") or msg.get("channel") not in (
+            None,
+            "final",
+        ):
+            continue
+        content = msg.get("content", [])
+        if isinstance(content, list):
+            content = "\n".join(
+                b["text"]
+                for b in content
+                if isinstance(b, dict)
+                and b.get("type") in ("text", "input_text", "output_text")
+            )
+        body = content.strip()
+        if not body or body.startswith(
+            (
+                "<environment_context>",
+                "<permissions instructions>",
+                "<system-reminder>",
+                "# AGENTS.md",
+            )
+        ):
+            continue
+        key = record.get("uuid") or msg.get("id")
+        if key and key in seen:
+            continue
+        if key:
+            seen.add(key)
+        yield role, clean(body)
+
+
+def encode(obj):
+    return json.dumps(
+        obj, sort_keys=True, separators=(",", ":"), allow_nan=False
+    ).encode()
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def preview(cfg):
+    if any("waiting" in states for states in inventory(cfg).values()):
+        raise ValueError("missing local directory")
+    notes = []
+    for item in cfg["inputs"]:
+        for role, body in messages(read(item["file"]), item["format"]):
+            notes.append(dict(project=item["project"], role=role, text=body))
+    data = dict(version=1, peer=cfg["peer"], projects=cfg["projects"], notes=notes)
+    if len(encode(data)) > LIMIT - 512:
+        raise ValueError("too much context")
+    # Bind consent to the resolved local destination without sharing its path.
+    return dict(snapshot=data, approval=digest(encode([str(cfg["hub"]), data])))

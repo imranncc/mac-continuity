@@ -52,6 +52,8 @@ def load(path):
     required = {"peer", "hub", "bases", "projects"}
     if not required <= cfg.keys() <= required | {"publish", "inputs", "ttl"}:
         raise ValueError("config keys")
+    if not isinstance(cfg["bases"], dict) or not isinstance(cfg["projects"], dict):
+        raise ValueError("expected named mappings")
     label(cfg["peer"])
     ttl = cfg.setdefault("ttl", 86400)
     if type(ttl) is not int or not 1 <= ttl <= 2592000:

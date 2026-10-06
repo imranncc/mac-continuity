@@ -5,3 +5,11 @@ Proposed. A sender directory can exist under a completely different parent on th
 Use one local base map and transmit only the alias and relative components. Reject traversal and linked descendants, including links that currently point inside the base. A renamed parent costs one config edit. A renamed project requires a new snapshot. Revisit the conservative character set with normalization and collision fixtures before supporting broader filenames.
 
 Run test_config.py. A missing label waits and a link out of the project fails. Inspect a configuration with `python3 -B -m continuity CONFIG check`.
+
+## 01.02 · Reject malformed project maps before resolving directories
+
+Empty arrays can conceal a missing configuration section.
+
+Treating arbitrary containers as dictionaries allows an empty list to look like an empty catalog.
+
+Reject arrays in either mapping while allowing an empty project object.

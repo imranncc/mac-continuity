@@ -21,3 +21,11 @@ A peer controls the files under the hub.
 A root inside that directory could resolve to a peer-created project.
 
 Reject both the shared directory and a nested incoming directory as a base.
+
+## 01.04 · Refuse a project that contains its own exchange
+
+Project backup tools may recursively collect incoming notes.
+
+Checking only the parent base misses an exchange placed inside an otherwise valid project.
+
+Put the hub under the selected project and require resolution to stop.

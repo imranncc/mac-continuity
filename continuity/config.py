@@ -72,6 +72,8 @@ def load(path):
     if path.resolve().is_relative_to(cfg["hub"]):
         raise ValueError("keep config outside hub")
     cfg["bases"] = {label(k): local(v) for k, v in cfg["bases"].items()}
+    if any(base.is_relative_to(cfg["hub"]) for base in cfg["bases"].values()):
+        raise ValueError("project base inside exchange")
     for name, roots in cfg["projects"].items():
         label(name)
         if not isinstance(roots, list) or not roots:

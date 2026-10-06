@@ -13,3 +13,11 @@ Empty arrays can conceal a missing configuration section.
 Treating arbitrary containers as dictionaries allows an empty list to look like an empty catalog.
 
 Reject arrays in either mapping while allowing an empty project object.
+
+## 01.03 · Keep workspace roots outside the incoming exchange
+
+A peer controls the files under the hub.
+
+A root inside that directory could resolve to a peer-created project.
+
+Reject both the shared directory and a nested incoming directory as a base.

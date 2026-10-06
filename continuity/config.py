@@ -82,8 +82,7 @@ def load(path):
         label(name)
         if not isinstance(roots, list) or not roots:
             raise ValueError("missing roots")
-        for root in roots:
-            check_root(root)
+        validate_roots(roots)
     cfg.setdefault("inputs", [])
     if not isinstance(cfg["inputs"], list):
         raise ValueError("expected inputs")
@@ -104,3 +103,13 @@ def inventory(cfg):
         key: ["ready" if locate(cfg, r) else "waiting" for r in roots]
         for key, roots in cfg["projects"].items()
     }
+
+
+def validate_roots(roots):
+    seen = set()
+    for root in roots:
+        check_root(root)
+        identity = root["base"], root["relative"]
+        if identity in seen:
+            raise ValueError("duplicate root in project")
+        seen.add(identity)

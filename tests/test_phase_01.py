@@ -33,3 +33,10 @@ class Phase01(Workspace):
         self.folder.write_text("occupied")
         with self.assertRaises(ValueError):
             inventory(self.cfg)
+
+    def test_duplicate(self):
+        self.spec["projects"]["map"].append(dict(self.item))
+        with self.assertRaises(ValueError):
+            self.save()
+        self.spec["projects"]["map"][1]["base"] = "archive"
+        self.assertEqual(len(self.save()["projects"]["map"]), 2)

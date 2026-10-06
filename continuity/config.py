@@ -35,6 +35,8 @@ def locate(cfg, root):
         raise ValueError("project contains exchange")
     if candidate.resolve() != candidate:
         raise ValueError("linked root")
+    if candidate.exists() and not candidate.is_dir():
+        raise ValueError("project path occupied by a file")
     return candidate if candidate.is_dir() else None
 
 

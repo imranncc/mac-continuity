@@ -29,3 +29,11 @@ Project backup tools may recursively collect incoming notes.
 Checking only the parent base misses an exchange placed inside an otherwise valid project.
 
 Put the hub under the selected project and require resolution to stop.
+
+## 01.05 · Distinguish a missing directory from an occupied path
+
+A pending download can resolve a missing folder without fixing a file collision.
+
+Reporting waiting for both makes an impossible registration look transient.
+
+A missing folder waits. A text file at the same path raises an error.

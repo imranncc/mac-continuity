@@ -24,3 +24,12 @@ class Phase01(Workspace):
         self.spec["hub"] = str(inside)
         with self.assertRaises(ValueError):
             inventory(self.save())
+
+    def test_file_collision(self):
+        from continuity.config import inventory
+
+        self.folder.rmdir()
+        self.assertEqual(inventory(self.cfg)["map"], ["waiting"])
+        self.folder.write_text("occupied")
+        with self.assertRaises(ValueError):
+            inventory(self.cfg)

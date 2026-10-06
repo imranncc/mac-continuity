@@ -40,3 +40,16 @@ class Phase01(Workspace):
             self.save()
         self.spec["projects"]["map"][1]["base"] = "archive"
         self.assertEqual(len(self.save()["projects"]["map"]), 2)
+
+    def test_diagnosis(self):
+        self.spec["projects"]["map"] += [
+            dict(base="extra", relative="Lake"),
+            dict(base="desk", relative="Lake"),
+            dict(base="usb", relative="Bay"),
+        ]
+        self.spec["bases"]["usb"] = "offline"
+        self.save()
+        self.assertEqual(
+            self.call("diagnose")["map"],
+            ["ready", "unmapped", "folder-missing", "base-missing"],
+        )

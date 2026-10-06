@@ -45,3 +45,11 @@ Two equal entries can inflate readiness counts and prevent registration.
 Deduplicating silently changes a reviewed selection.
 
 Reject the repeated pair but permit equal relative names under different labels.
+
+## 01.07 · Explain which part of a local mapping is missing
+
+A reader needs to know whether to configure a label or wait for a folder.
+
+Dumping resolved absolute paths would reveal the account layout.
+
+Return separate unmapped, base-missing and folder-missing states with no local paths.

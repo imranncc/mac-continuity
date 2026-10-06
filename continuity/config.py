@@ -113,3 +113,18 @@ def validate_roots(roots):
         if identity in seen:
             raise ValueError("duplicate root in project")
         seen.add(identity)
+
+
+def diagnose(cfg):
+    result = {}
+    for name, roots in cfg["projects"].items():
+        states = []
+        for root in roots:
+            if root["base"] not in cfg["bases"]:
+                states.append("unmapped")
+            elif not cfg["bases"][root["base"]].is_dir():
+                states.append("base-missing")
+            else:
+                states.append("ready" if locate(cfg, root) else "folder-missing")
+        result[name] = states
+    return result

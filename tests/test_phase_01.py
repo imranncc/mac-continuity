@@ -15,3 +15,12 @@ class Phase01(Workspace):
             self.spec["bases"]["desk"] = str(path)
             with self.assertRaises(ValueError):
                 self.save()
+
+    def test_nested(self):
+        from continuity.config import inventory
+
+        inside = self.folder / "exchange"
+        inside.mkdir()
+        self.spec["hub"] = str(inside)
+        with self.assertRaises(ValueError):
+            inventory(self.save())

@@ -31,6 +31,8 @@ def locate(cfg, root):
         return None
     base = cfg["bases"][root["base"]]
     candidate = base / root["relative"]
+    if candidate == cfg["hub"] or cfg["hub"].is_relative_to(candidate):
+        raise ValueError("project contains exchange")
     if candidate.resolve() != candidate:
         raise ValueError("linked root")
     return candidate if candidate.is_dir() else None

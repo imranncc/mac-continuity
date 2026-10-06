@@ -1,0 +1,98 @@
+"""Only the local operator config supplies paths. A peer supplies labels."""
+
+import json
+import re
+from pathlib import Path
+
+LIMIT = 2**20
+
+
+def label(value):
+    if not isinstance(value, str) or not re.fullmatch("[a-z][a-z0-9_-]{0,47}", value):
+        raise ValueError("invalid alias")
+    return value
+
+
+def check_root(root):
+    if set(root) != {"base", "relative"}:
+        raise ValueError("invalid root")
+    label(root["base"])
+    parts = root["relative"].split("/")
+    if len(parts) > 16:
+        raise ValueError("deep path")
+    for part in parts:
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 _.-]{0,79}", part):
+            raise ValueError("invalid path")
+
+
+def locate(cfg, root):
+    check_root(root)
+    if root["base"] not in cfg["bases"]:
+        return None
+    base = cfg["bases"][root["base"]]
+    candidate = base / root["relative"]
+    if candidate.resolve() != candidate:
+        raise ValueError("linked root")
+    return candidate if candidate.is_dir() else None
+
+
+def read(path):
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("expected regular file")
+    with path.open("rb") as stream:
+        data = stream.read(LIMIT + 1)
+    if len(data) > LIMIT:
+        raise ValueError("too large")
+    return data.decode("utf8")
+
+
+def load(path):
+    path = Path(path).absolute()
+    cfg = json.loads(read(path))
+    required = {"peer", "hub", "bases", "projects"}
+    if not required <= cfg.keys() <= required | {"publish", "inputs", "ttl"}:
+        raise ValueError("config keys")
+    label(cfg["peer"])
+    ttl = cfg.setdefault("ttl", 86400)
+    if type(ttl) is not int or not 1 <= ttl <= 2592000:
+        raise ValueError("bad lifetime")
+
+    def local(value):
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError("missing path")
+        return (path.parent / Path(value).expanduser()).resolve()
+
+    cfg["hub"] = local(cfg["hub"])
+    if not cfg["hub"].is_dir():
+        raise ValueError("create hub first")
+    if (Path.home() / ".workspace-continuity").resolve().is_relative_to(cfg["hub"]):
+        raise ValueError("local state must stay private")
+    if path.resolve().is_relative_to(cfg["hub"]):
+        raise ValueError("keep config outside hub")
+    cfg["bases"] = {label(k): local(v) for k, v in cfg["bases"].items()}
+    for name, roots in cfg["projects"].items():
+        label(name)
+        if not isinstance(roots, list) or not roots:
+            raise ValueError("missing roots")
+        for root in roots:
+            check_root(root)
+    cfg.setdefault("inputs", [])
+    if not isinstance(cfg["inputs"], list):
+        raise ValueError("expected inputs")
+    for item in cfg["inputs"]:
+        if set(item) != {"format", "file", "project"}:
+            raise ValueError("input keys")
+        if item["project"] is not None and item["project"] not in cfg["projects"]:
+            raise ValueError("unknown project")
+        source = path.parent / Path(item["file"]).expanduser()
+        if source.is_symlink() or source.resolve().is_relative_to(cfg["hub"]):
+            raise ValueError("unsafe input")
+        item["file"] = source.resolve()
+    return cfg
+
+
+def inventory(cfg):
+    return {
+        key: ["ready" if locate(cfg, r) else "waiting" for r in roots]
+        for key, roots in cfg["projects"].items()
+    }

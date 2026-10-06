@@ -16,3 +16,11 @@ class Phase02(Workspace):
             list(messages("\n".join(map(json.dumps, rows)), "claude")),
             [("user", "main")],
         )
+
+    def test_conflict(self):
+        from continuity.context import messages
+
+        row = '{"type":"user","uuid":"a","message":{"content":"open"}}'
+        self.assertEqual(len(list(messages(row + "\n" + row, "claude"))), 1)
+        with self.assertRaises(ValueError):
+            list(messages(row + "\n" + row.replace("open", "closed"), "claude"))

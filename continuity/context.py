@@ -25,7 +25,7 @@ def messages(text, kind):
         return
     if kind not in ("codex", "claude", "cowork"):
         raise ValueError("unknown format")
-    seen = set()
+    seen = {}
     for line in text.splitlines():
         if not line.strip():
             continue
@@ -68,10 +68,13 @@ def messages(text, kind):
         ):
             continue
         key = record.get("uuid") or msg.get("id")
+        signature = (role, body)
+        if key and key in seen and seen[key] != signature:
+            raise ValueError("conflicting message id")
         if key and key in seen:
             continue
         if key:
-            seen.add(key)
+            seen[key] = signature
         yield role, clean(body)
 
 

@@ -37,3 +37,11 @@ A pending download can resolve a missing folder without fixing a file collision.
 Reporting waiting for both makes an impossible registration look transient.
 
 A missing folder waits. A text file at the same path raises an error.
+
+## 01.06 · Reject repeated project roots at the sender
+
+Two equal entries can inflate readiness counts and prevent registration.
+
+Deduplicating silently changes a reviewed selection.
+
+Reject the repeated pair but permit equal relative names under different labels.

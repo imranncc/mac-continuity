@@ -1,0 +1,7 @@
+{
+  "peer": "cedar",
+  "hub": "exchange",
+  "bases": {"desk": "first/work"},
+  "projects": {"atlas": [{"base": "desk", "relative": "Field Notes"}]},
+  "publish": false
+}

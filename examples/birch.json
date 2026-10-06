@@ -1,0 +1,7 @@
+{
+  "peer": "birch",
+  "hub": "exchange",
+  "bases": {"desk": "second/archive"},
+  "projects": {},
+  "ttl": 3600
+}

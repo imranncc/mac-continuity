@@ -78,4 +78,9 @@ def publish(cfg, approval):
         payload = dict(snapshot=reviewed["snapshot"], issued=int(time.time()))
         checksum = digest(encode(payload))
         replace(target(cfg, cfg["peer"]), dict(payload=payload, checksum=checksum))
+        from .config import read
+
+        written = target(cfg, cfg["peer"])
+        if read(written).encode() != encode(dict(payload=payload, checksum=checksum)):
+            raise OSError("publication outcome uncertain")
         return dict(published=cfg["peer"], checksum=checksum)

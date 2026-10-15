@@ -61,3 +61,16 @@ class Phase03(Workspace):
             self.assertRaisesRegex(SystemExit, "Access denied"),
         ):
             runpy.run_module("continuity.__main__", run_name="__main__")
+
+    def test_lost_ack(self):
+        from unittest.mock import patch
+
+        from continuity.context import preview
+        from continuity.store import publish, target
+
+        def race(path, data):
+            path.write_text("changed")
+
+        with patch("continuity.store.replace", race), self.assertRaises(OSError):
+            publish(self.cfg, preview(self.cfg)["approval"])
+        self.assertEqual(target(self.cfg, "oak").read_text(), "changed")

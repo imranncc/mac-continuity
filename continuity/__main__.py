@@ -43,6 +43,8 @@ def main():
 if __name__ == "__main__":
     try:
         print(json.dumps(main(), ensure_ascii=True, indent=2, allow_nan=False))
+    except PermissionError:
+        sys.exit("Access denied. Check the folder grant before continuing.")
     except BlockingIOError:
         sys.exit("Local lock busy. Defer this operation.")
     except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError):

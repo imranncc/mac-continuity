@@ -102,8 +102,13 @@ def preview(cfg):
     if any("waiting" in states for states in inventory(cfg).values()):
         raise ValueError("missing local directory")
     notes = []
+    remaining = LIMIT
     for item in cfg["inputs"]:
-        for role, body in messages(read(item["file"]), item["format"]):
+        selected = read(item["file"])
+        remaining -= len(selected.encode())
+        if remaining < 0:
+            raise ValueError("combined input budget exceeded")
+        for role, body in messages(selected, item["format"]):
             notes.append(dict(project=item["project"], role=role, text=body))
     data = dict(version=1, peer=cfg["peer"], projects=cfg["projects"], notes=notes)
     if len(encode(data)) > LIMIT - 512:

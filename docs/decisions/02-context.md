@@ -37,3 +37,11 @@ A handoff may contain a copied request or terminal transcript.
 Dropping one line can leave a continuation line containing sensitive context.
 
 Suppress the entire message for a header or escape and retain an ordinary multiline note.
+
+## 02.06 · Cap combined input bytes before selecting messages
+
+Many small exports can exceed the intended review budget.
+
+Checking only the final message list permits large inputs that collapse into short omissions.
+
+Two individually valid files with a combined size over one MiB must stop even after masking.

@@ -43,7 +43,7 @@ def lock(name):
 
 
 def replace(path, data):
-    if path.is_symlink():
+    if path.is_symlink() or (path.exists() and path.stat().st_nlink != 1):
         raise ValueError("linked target")
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
         tmp = Path(stream.name)

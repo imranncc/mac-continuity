@@ -13,3 +13,11 @@ A lock should belong to one local coordination point.
 A hard link can bind an unrelated file to the lock even when symlink checks pass.
 
 Link a fictional note into local state and confirm lock admission fails with the note unchanged.
+
+## 03.03 · Keep replacement from splitting linked copies of local state
+
+Replacing one hard link leaves other readers on an old inode.
+
+A successful rename can hide this divergence from the operator.
+
+Two names for one original must keep their shared identity after a refused write.

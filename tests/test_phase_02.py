@@ -48,3 +48,13 @@ class Phase02(Workspace):
         self.spec["inputs"] = [self.input, dict(self.input, file="other")]
         with self.assertRaises(ValueError):
             preview(self.save())
+
+    def test_summary(self):
+        self.note.write_text("secret example")
+        self.spec["inputs"] = [dict(self.input, project=None)]
+        self.save()
+        result = self.call("summary")
+        self.assertEqual((result["withheld"], result["unassigned"]), (1, 1))
+        self.assertEqual(
+            set(result), {"projects", "messages", "withheld", "unassigned", "bytes"}
+        )

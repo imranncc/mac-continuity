@@ -45,3 +45,11 @@ Many small exports can exceed the intended review budget.
 Checking only the final message list permits large inputs that collapse into short omissions.
 
 Two individually valid files with a combined size over one MiB must stop even after masking.
+
+## 02.07 · Count withheld and unassigned notes before opening a preview
+
+A quick privacy check should fit in a shared terminal.
+
+Printing the full snapshot just to count omissions exposes titles and paths.
+
+Count one omitted unassigned note without printing its text, alias or filename.

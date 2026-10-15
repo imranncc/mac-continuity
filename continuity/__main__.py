@@ -5,7 +5,7 @@ import json
 import sys
 
 from .config import diagnose, inventory, load
-from .context import preview
+from .context import preview, summary
 
 
 def main():
@@ -17,12 +17,15 @@ def main():
     commands.add_parser(
         "diagnose", help="explain unresolved roots without printing paths"
     )
+    commands.add_parser("summary", help="count outgoing notes without printing text")
     args = parser.parse_args()
     cfg = load(args.config)
     if args.command == "preview":
         return preview(cfg)
     if args.command == "diagnose":
         return diagnose(cfg)
+    if args.command == "summary":
+        return summary(cfg)
     if args.command == "check":
         return inventory(cfg)
 

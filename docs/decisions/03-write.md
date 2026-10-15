@@ -1,0 +1,7 @@
+# 03 · Approve one complete snapshot
+
+Proposed. A separate catalog and text file let a provider deliver the index first. For small handoffs one envelope avoids that dependency. Recompute the [reviewed context](02-context.md) and destination under a writer lock. Replace only after a complete write. Never infer successful delivery from a local cache entry.
+
+This writes the whole selection and requires manual renewal. The previous file survives a failed rename. A provider can still replicate temporary files or delay delivery. Use only approved bytes in staging. Consider a content-addressed collection if the size cap repeatedly blocks legitimate selections.
+
+Run test_store.py. Edit a note after preview and inject a replacement failure. A new file in the first case or damage to the old one in the second rejects this design.

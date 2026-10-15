@@ -23,8 +23,19 @@ def private_dir():
 
 @contextmanager
 def lock(name):
+    if Path(name).name != name or not name.endswith(".lock"):
+        raise ValueError("invalid lock name")
     fd = os.open(private_dir() / name, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
     try:
+        import stat
+
+        info = os.fstat(fd)
+        if (
+            not stat.S_ISREG(info.st_mode)
+            or info.st_nlink != 1
+            or info.st_uid != os.getuid()
+        ):
+            raise ValueError("unsafe lock")
         fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
         yield fd
     finally:

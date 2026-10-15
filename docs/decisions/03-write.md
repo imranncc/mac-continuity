@@ -5,3 +5,11 @@ Proposed. A separate catalog and text file let a provider deliver the index firs
 This writes the whole selection and requires manual renewal. The previous file survives a failed rename. A provider can still replicate temporary files or delay delivery. Use only approved bytes in staging. Consider a content-addressed collection if the size cap repeatedly blocks legitimate selections.
 
 Run test_store.py. Edit a note after preview and inject a replacement failure. A new file in the first case or damage to the old one in the second rejects this design.
+
+## 03.02 · Reject redirected and multiply linked lock files
+
+A lock should belong to one local coordination point.
+
+A hard link can bind an unrelated file to the lock even when symlink checks pass.
+
+Link a fictional note into local state and confirm lock admission fails with the note unchanged.

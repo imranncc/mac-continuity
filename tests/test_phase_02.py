@@ -31,3 +31,10 @@ class Phase02(Workspace):
         self.assertEqual(clean("ｐａｓｓｗｏｒｄ example"), OMIT)
         self.assertEqual(clean("pass\u200bword example"), OMIT)
         self.assertEqual(clean("café"), "café")
+
+    def test_control(self):
+        from continuity.context import OMIT, clean
+
+        for sample in ("Cookie: sample\ncontinued", "before\x1b[2Jafter", "OTP=abc"):
+            self.assertEqual(clean(sample), OMIT)
+        self.assertEqual(clean("one\ntwo"), "one\ntwo")

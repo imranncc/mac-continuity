@@ -20,6 +20,11 @@ def clean(body):
     normalized = unicodedata.normalize("NFKC", body)
     if any(unicodedata.category(ch) == "Cf" for ch in normalized):
         return OMIT
+    if re.search(
+        r"(?i)\b(?:authorization|cookie|pin|otp)\s*[:=]|\\|[\x00-\x08\x0b-\x1f\x7f]",
+        normalized,
+    ):
+        return OMIT
     return OMIT if PRIVATE.search(normalized) else body
 
 

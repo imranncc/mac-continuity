@@ -22,3 +22,21 @@ class Phase03(Workspace):
         with self.assertRaises(ValueError):
             replace(linked, {"note": "changed"})
         self.assertTrue(linked.samefile(self.note))
+
+    def test_short_write(self):
+        import tempfile
+        from unittest.mock import patch
+
+        from continuity.store import replace
+
+        original = tempfile.NamedTemporaryFile
+
+        def short(**kwargs):
+            stream = original(**kwargs)
+            stream.write = lambda value: 1
+            return stream
+
+        with patch("tempfile.NamedTemporaryFile", short), self.assertRaises(OSError):
+            replace(self.note, {"text": "new"})
+        self.assertEqual(self.note.read_text(), "Trail open")
+        self.assertFalse(list(self.home.glob("tmp*")))

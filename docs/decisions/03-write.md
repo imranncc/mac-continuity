@@ -21,3 +21,11 @@ Replacing one hard link leaves other readers on an old inode.
 A successful rename can hide this divergence from the operator.
 
 Two names for one original must keep their shared identity after a refused write.
+
+## 03.04 · Stop before a truncated temporary write reaches the exchange
+
+An incomplete write must leave the prior handoff readable.
+
+A flush alone cannot establish how many bytes were accepted.
+
+Return a short byte count from the writer. Verify the prior bytes and absence of a leftover temporary file.

@@ -48,7 +48,9 @@ def replace(path, data):
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
         tmp = Path(stream.name)
         try:
-            stream.write(encode(data))
+            raw = encode(data)
+            if stream.write(raw) != len(raw):
+                raise OSError("incomplete snapshot")
             stream.flush()
             os.fsync(stream.fileno())
             stream.close()

@@ -6,6 +6,7 @@ import sys
 
 from .config import diagnose, inventory, load
 from .context import preview, summary
+from .receive import inspect_peer
 from .store import publish, receipt
 
 
@@ -17,6 +18,8 @@ def main():
     commands.add_parser("preview", help="show exactly what would be shared")
     send = commands.add_parser("publish", help="replace this peer snapshot")
     send.add_argument("--approve", required=True)
+    view = commands.add_parser("inspect", help="read reference context from a peer")
+    view.add_argument("peer")
     commands.add_parser(
         "diagnose", help="explain unresolved roots without printing paths"
     )
@@ -24,6 +27,8 @@ def main():
     commands.add_parser("receipt", help="recover a local publication receipt")
     args = parser.parse_args()
     cfg = load(args.config)
+    if args.command == "inspect":
+        return inspect_peer(cfg, args.peer)
     if args.command == "publish":
         if cfg.get("publish") is not True:
             sys.exit("Publishing is disabled in this configuration.")

@@ -1,0 +1,7 @@
+# 04 · Distinguish availability from freshness
+
+Proposed. A successful open does not establish currency. Provider timestamps may change during download. Validate the [envelope](03-write.md) and compare writer issuance with a receiver-defined lifetime. Withhold text for future or expired files. Require every mapped directory before offering registration.
+
+Clock skew can block an otherwise useful handoff. A checksum cannot distinguish a malicious replacement or a replay within the window. Consider authenticated sequence numbers if peers cease to share a trust boundary.
+
+Run test_receive.py. At a 30 second lifetime, age 30 is readable and age 31 is stale. A valid checksum with the wrong peer must still fail.

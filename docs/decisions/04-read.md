@@ -21,3 +21,11 @@ A broken symlink and a file still in transit need different remedies.
 An existence check alone treats both as absent and can mask a later redirect.
 
 A link to a nonexistent file must fail. Removing the link must restore the missing state.
+
+## 04.04 · Validate sender root uniqueness again on receipt
+
+A remote writer may use another version of the schema.
+
+Relying on local sender checks can mark a duplicated project ready.
+
+Build a checksum-valid snapshot with duplicate roots. Inspection must reject it before availability calculation.

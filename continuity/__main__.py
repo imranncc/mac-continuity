@@ -6,7 +6,7 @@ import sys
 
 from .config import diagnose, inventory, load
 from .context import preview, summary
-from .store import publish
+from .store import publish, receipt
 
 
 def main():
@@ -21,6 +21,7 @@ def main():
         "diagnose", help="explain unresolved roots without printing paths"
     )
     commands.add_parser("summary", help="count outgoing notes without printing text")
+    commands.add_parser("receipt", help="recover a local publication receipt")
     args = parser.parse_args()
     cfg = load(args.config)
     if args.command == "publish":
@@ -36,6 +37,8 @@ def main():
         return diagnose(cfg)
     if args.command == "summary":
         return summary(cfg)
+    if args.command == "receipt":
+        return receipt(cfg)
     if args.command == "check":
         return inventory(cfg)
 

@@ -13,3 +13,11 @@ An unchecked sibling field can carry an unreviewed second data channel.
 A reader that checks only the payload digest silently accepts extra envelope keys.
 
 Add a second unverified field without disturbing the checksum. Inspection must fail.
+
+## 04.03 · Reject dangling peer links before reporting missing data
+
+A broken symlink and a file still in transit need different remedies.
+
+An existence check alone treats both as absent and can mask a later redirect.
+
+A link to a nonexistent file must fail. Removing the link must restore the missing state.

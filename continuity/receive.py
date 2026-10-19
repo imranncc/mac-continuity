@@ -12,6 +12,8 @@ def inspect_peer(cfg, peer):
     if cfg["peer"] == peer:
         raise ValueError("expected another peer")
     path = target(cfg, peer)
+    if path.is_symlink():
+        raise ValueError("linked peer file")
     if not path.exists():
         return dict(state="missing")
     envelope = json.loads(read(path))

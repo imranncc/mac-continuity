@@ -16,3 +16,14 @@ class Phase04(Workspace):
         path.write_text(json.dumps(obj))
         with self.assertRaises(ValueError):
             inspect_peer(self.reader, "oak")
+
+    def test_dangling(self):
+        from continuity.receive import inspect_peer
+        from continuity.store import target
+
+        path = target(self.reader, "oak")
+        path.symlink_to(self.home / "not-here")
+        with self.assertRaises(ValueError):
+            inspect_peer(self.reader, "oak")
+        path.unlink()
+        self.assertEqual(inspect_peer(self.reader, "oak")["state"], "missing")

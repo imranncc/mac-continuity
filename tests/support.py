@@ -67,3 +67,17 @@ class Workspace(unittest.TestCase):
             self.assertNotIn("Traceback", proc.stderr)
             return proc.stderr
         return json.loads(proc.stdout)
+
+
+def issue_fixture(owner, **changes):
+    import time
+
+    from continuity.context import digest, encode, preview
+    from continuity.store import replace, target
+
+    snapshot = preview(owner.cfg)["snapshot"]
+    snapshot.update(changes)
+    payload = dict(snapshot=snapshot, issued=int(time.time()))
+    checksum = digest(encode(payload))
+    replace(target(owner.cfg, "oak"), dict(payload=payload, checksum=checksum))
+    return checksum

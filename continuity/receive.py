@@ -15,7 +15,11 @@ def inspect_peer(cfg, peer):
     if not path.exists():
         return dict(state="missing")
     envelope = json.loads(read(path))
+    if set(envelope) != {"payload", "checksum"}:
+        raise ValueError("unexpected envelope fields")
     payload = envelope["payload"]
+    if set(payload) != {"snapshot", "issued"}:
+        raise ValueError("unexpected payload fields")
     if digest(encode(payload)) != envelope["checksum"]:
         raise ValueError("checksum")
     snap = payload["snapshot"]

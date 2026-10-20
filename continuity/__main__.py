@@ -6,7 +6,7 @@ import sys
 
 from .config import diagnose, inventory, load
 from .context import preview, summary
-from .receive import inspect_peer
+from .receive import inspect_peer, verify
 from .store import publish, receipt
 
 
@@ -25,6 +25,9 @@ def main():
     )
     commands.add_parser("summary", help="count outgoing notes without printing text")
     commands.add_parser("receipt", help="recover a local publication receipt")
+    v = commands.add_parser("verify", help="compare an expected receipt privately")
+    v.add_argument("peer")
+    v.add_argument("expected")
     args = parser.parse_args()
     cfg = load(args.config)
     if args.command == "inspect":
@@ -44,6 +47,8 @@ def main():
         return summary(cfg)
     if args.command == "receipt":
         return receipt(cfg)
+    if args.command == "verify":
+        return verify(cfg, args.peer, args.expected)
     if args.command == "check":
         return inventory(cfg)
 

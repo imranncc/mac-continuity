@@ -37,3 +37,11 @@ The checksum is public and can be recomputed by a peer.
 Accepting any valid string would bypass the local disclosure rule.
 
 Construct a valid envelope containing a raw sensitive marker and confirm the note is never returned.
+
+## 04.06 · Compare delivery with an independent writer receipt
+
+A current file can still be older than the one a writer just sent.
+
+Accepting freshness alone can send a reader to an obsolete decision.
+
+Check both matching and mismatched receipts. Neither result should expose notes or the received receipt.

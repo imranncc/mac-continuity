@@ -27,3 +27,12 @@ class Phase05(Workspace):
         with self.assertRaises(ValueError):
             register(self.reader, "oak", "map", issue_fixture(self))
         self.assertEqual(p.read_bytes(), before)
+
+    def test_saved(self):
+        from continuity.bookmarks import inventory_saved
+        from continuity.store import private_dir, replace
+
+        replace(private_dir() / "bookmarks.json", {"oak/map": [str(self.folder)]})
+        result = inventory_saved()
+        self.assertEqual(result["counts"], {"oak/map": 1})
+        self.assertNotIn(str(self.folder), str(result))

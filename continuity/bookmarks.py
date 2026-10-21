@@ -63,3 +63,13 @@ def bookmarks():
             if not item.is_absolute() or ".." in item.parts:
                 raise ValueError("unsafe directory")
     return saved
+
+
+def inventory_saved():
+    from .context import digest
+
+    saved = bookmarks()
+    return dict(
+        revision=digest(encode(saved)),
+        counts={name: len(paths) for name, paths in saved.items()},
+    )

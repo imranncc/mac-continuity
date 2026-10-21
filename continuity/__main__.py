@@ -4,6 +4,7 @@ import argparse
 import json
 import sys
 
+from .bookmarks import bookmarks, register
 from .config import diagnose, inventory, load
 from .context import preview, summary
 from .receive import inspect_peer, verify
@@ -20,6 +21,11 @@ def main():
     send.add_argument("--approve", required=True)
     view = commands.add_parser("inspect", help="read reference context from a peer")
     view.add_argument("peer")
+    commands.add_parser("bookmarks", help="list local paths privately")
+    add = commands.add_parser("register", help="save a reviewed project locally")
+    add.add_argument("peer")
+    add.add_argument("project")
+    add.add_argument("--checksum", required=True)
     commands.add_parser(
         "diagnose", help="explain unresolved roots without printing paths"
     )
@@ -30,6 +36,10 @@ def main():
     v.add_argument("expected")
     args = parser.parse_args()
     cfg = load(args.config)
+    if args.command == "bookmarks":
+        return bookmarks()
+    if args.command == "register":
+        return register(cfg, args.peer, args.project, args.checksum)
     if args.command == "inspect":
         return inspect_peer(cfg, args.peer)
     if args.command == "publish":

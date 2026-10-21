@@ -47,4 +47,19 @@ def bookmarks():
     info = path.stat()
     if info.st_uid != os.getuid() or info.st_mode & 0o077 or info.st_nlink != 1:
         raise ValueError("insecure bookmarks")
-    return json.loads(read(path))
+    from pathlib import Path
+
+    saved = json.loads(read(path))
+    if not isinstance(saved, dict):
+        raise ValueError("invalid state")
+    for key, paths in saved.items():
+        owner, name = key.split("/")
+        label(owner)
+        label(name)
+        if not isinstance(paths, list) or not paths:
+            raise ValueError("missing directories")
+        for value in paths:
+            item = Path(value)
+            if not item.is_absolute() or ".." in item.parts:
+                raise ValueError("unsafe directory")
+    return saved

@@ -13,3 +13,17 @@ class Phase05(Workspace):
             bookmarks()
         p.chmod(0o600)
         self.assertEqual(bookmarks(), {})
+
+    def test_malformed(self):
+        from continuity.bookmarks import register
+        from continuity.store import private_dir, replace
+
+        from support import issue_fixture
+
+        p = private_dir() / "bookmarks.json"
+        replace(p, {"elm/bay": ["../work"]})
+        before = p.read_bytes()
+        (self.other / "desk/Trails").mkdir()
+        with self.assertRaises(ValueError):
+            register(self.reader, "oak", "map", issue_fixture(self))
+        self.assertEqual(p.read_bytes(), before)

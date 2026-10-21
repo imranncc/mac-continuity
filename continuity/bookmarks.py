@@ -19,7 +19,7 @@ def register(cfg, peer, project, checksum):
             raise ValueError("review again")
         roots = view["reference_only"]["projects"][project]
         path = private_dir() / "bookmarks.json"
-        saved = json.loads(read(path)) if path.exists() else {}
+        saved = bookmarks()
         key = peer + "/" + project
         resolved = [locate(cfg, r) for r in roots]
         if None in resolved or len(set(resolved)) != len(resolved):
@@ -38,4 +38,13 @@ def register(cfg, peer, project, checksum):
 
 def bookmarks():
     path = private_dir() / "bookmarks.json"
-    return json.loads(read(path)) if path.exists() else {}
+    if path.is_symlink():
+        raise ValueError("linked state")
+    if not path.exists():
+        return {}
+    import os
+
+    info = path.stat()
+    if info.st_uid != os.getuid() or info.st_mode & 0o077 or info.st_nlink != 1:
+        raise ValueError("insecure bookmarks")
+    return json.loads(read(path))

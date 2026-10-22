@@ -2,11 +2,13 @@
 
 import argparse
 import json
+import subprocess
 import sys
 
 from .bookmarks import bookmarks, compare, forget, inventory_saved, register
 from .config import diagnose, inventory, load
 from .context import preview, summary
+from .guard import run
 from .receive import inspect_peer, verify
 from .store import publish, receipt
 
@@ -26,6 +28,10 @@ def main():
     add.add_argument("peer")
     add.add_argument("project")
     add.add_argument("--checksum", required=True)
+    job = commands.add_parser("run", help="serialize a local foreground command")
+    job.add_argument("--mac-checks", action="store_true")
+    job.add_argument("--reuse")
+    job.add_argument("argv", nargs=argparse.REMAINDER)
     commands.add_parser(
         "diagnose", help="explain unresolved roots without printing paths"
     )
@@ -45,6 +51,8 @@ def main():
     diff.add_argument("peer")
     diff.add_argument("project")
     args = parser.parse_args()
+    if args.command == "run":
+        run(args.argv, args.mac_checks, args.reuse)
     if args.command == "saved":
         return inventory_saved()
     if args.command == "forget":
@@ -86,6 +94,8 @@ if __name__ == "__main__":
         sys.exit("Access denied. Check the folder grant before continuing.")
     except BlockingIOError:
         sys.exit("Local lock busy. Defer this operation.")
+    except subprocess.SubprocessError:
+        sys.exit("Could not check Mac resources. Job deferred.")
     except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError):
         sys.exit(
             "Check configuration, file shape, permissions and size. Details withheld."

@@ -73,3 +73,16 @@ def inventory_saved():
         revision=digest(encode(saved)),
         counts={name: len(paths) for name, paths in saved.items()},
     )
+
+
+def forget(peer, project, revision):
+    from .context import digest
+
+    with lock("bookmarks.lock"):
+        saved = bookmarks()
+        key = label(peer) + "/" + label(project)
+        if digest(encode(saved)) != revision or key not in saved:
+            raise ValueError("review bookmarks again")
+        del saved[key]
+        replace(private_dir() / "bookmarks.json", saved)
+        return dict(removed=key, remaining=len(saved))

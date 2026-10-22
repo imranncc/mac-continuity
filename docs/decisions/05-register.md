@@ -29,3 +29,11 @@ The operator needs a reference for recovery without exposing account directories
 Printing every path just to identify a saved key unnecessarily reveals local names.
 
 Report the project key, root count and revision. The directory string must be absent.
+
+## 05.05 · Remove one reviewed bookmark without deleting project files
+
+A moved directory should not require hand-editing private JSON.
+
+Removing by name alone can discard a newer mapping after another process changes the file.
+
+Reject an obsolete revision, remove the intended key with a fresh revision and retain the folder and sibling entry.

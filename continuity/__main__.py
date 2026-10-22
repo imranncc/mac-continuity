@@ -4,7 +4,7 @@ import argparse
 import json
 import sys
 
-from .bookmarks import bookmarks, inventory_saved, register
+from .bookmarks import bookmarks, forget, inventory_saved, register
 from .config import diagnose, inventory, load
 from .context import preview, summary
 from .receive import inspect_peer, verify
@@ -35,9 +35,15 @@ def main():
     v.add_argument("peer")
     v.add_argument("expected")
     commands.add_parser("saved", help="list bookmark counts without local paths")
+    drop = commands.add_parser("forget", help="remove one local bookmark after review")
+    drop.add_argument("peer")
+    drop.add_argument("project")
+    drop.add_argument("--revision", required=True)
     args = parser.parse_args()
     if args.command == "saved":
         return inventory_saved()
+    if args.command == "forget":
+        return forget(args.peer, args.project, args.revision)
     cfg = load(args.config)
     if args.command == "bookmarks":
         return bookmarks()

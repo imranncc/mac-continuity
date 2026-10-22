@@ -4,7 +4,7 @@ import argparse
 import json
 import sys
 
-from .bookmarks import bookmarks, forget, inventory_saved, register
+from .bookmarks import bookmarks, compare, forget, inventory_saved, register
 from .config import diagnose, inventory, load
 from .context import preview, summary
 from .receive import inspect_peer, verify
@@ -39,6 +39,11 @@ def main():
     drop.add_argument("peer")
     drop.add_argument("project")
     drop.add_argument("--revision", required=True)
+    diff = commands.add_parser(
+        "compare", help="compare a project with its local mapping"
+    )
+    diff.add_argument("peer")
+    diff.add_argument("project")
     args = parser.parse_args()
     if args.command == "saved":
         return inventory_saved()
@@ -68,6 +73,8 @@ def main():
         return receipt(cfg)
     if args.command == "verify":
         return verify(cfg, args.peer, args.expected)
+    if args.command == "compare":
+        return compare(cfg, args.peer, args.project)
     if args.command == "check":
         return inventory(cfg)
 

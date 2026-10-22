@@ -37,3 +37,11 @@ A moved directory should not require hand-editing private JSON.
 Removing by name alone can discard a newer mapping after another process changes the file.
 
 Reject an obsolete revision, remove the intended key with a fresh revision and retain the folder and sibling entry.
+
+## 05.06 · Preview changed project locations before registration
+
+A changed base can make an old bookmark misleading.
+
+Automatically reassigning the bookmark would move the user without review.
+
+Resolve one project under two different roots and report a move without changing the first bookmark.

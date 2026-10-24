@@ -5,3 +5,11 @@ Proposed. A marker file needs stale-owner detection after a crash. A nonblocking
 This covers participating programs under one account. Detached processes and programs that close inherited descriptors break the lifetime assumption. Use a supervisor if workloads must detach. The [publication lock](03-write.md) remains independent so a long job cannot prevent a handoff.
 
 Run test_guard.py. The replacement process tries to acquire its own lock again and exits with a distinct result on contention. A failed launch must free the descriptor.
+
+## 06.02 · Defer when the selected simulator has shut down
+
+A reuse request may outlive its intended device.
+
+Continuing after a shutdown can let tooling boot a different simulator.
+
+A probe with no live device must reject an explicit reuse identifier but allow an ordinary idle check.

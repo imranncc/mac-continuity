@@ -29,3 +29,11 @@ A user needs to know which condition stopped work.
 Returning raw tool diagnostics can leak device identifiers. Missing probes must fail closed.
 
 Model pressure, an active build and a missing probe. Expect distinct safe reasons with no command output.
+
+## 06.05 · Check foreground contention from another process
+
+A lock file can remain after its owner exits.
+
+Using file existence as a busy signal permanently blocks later work.
+
+Hold the descriptor while a child checks it. After release a new child must report idle even though the file remains.

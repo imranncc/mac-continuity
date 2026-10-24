@@ -66,3 +66,11 @@ def probe_state(read=probe):
     except (OSError, KeyError, TypeError, AttributeError, subprocess.SubprocessError):
         return dict(eligible=False, reason="unverified")
     return dict(eligible=True, reason="idle")
+
+
+def busy():
+    try:
+        with lock("foreground.lock"):
+            return dict(busy=False)
+    except BlockingIOError:
+        return dict(busy=True)

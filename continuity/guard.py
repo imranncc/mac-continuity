@@ -20,6 +20,12 @@ def admit(read=probe, reuse=None):
     if "xcodebuild" in read("ps", "-Ac", "-o", "comm=").splitlines():
         raise ValueError("active build")
     devices = json.loads(read("xcrun", "simctl", "list", "devices", "-j"))["devices"]
+    if any(
+        d["state"] not in ("Booted", "Shutdown")
+        for group in devices.values()
+        for d in group
+    ):
+        raise ValueError("device changing state")
     active = [
         d["udid"]
         for group in devices.values()

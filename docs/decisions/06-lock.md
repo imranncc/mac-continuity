@@ -13,3 +13,11 @@ A reuse request may outlive its intended device.
 Continuing after a shutdown can let tooling boot a different simulator.
 
 A probe with no live device must reject an explicit reuse identifier but allow an ordinary idle check.
+
+## 06.03 · Hold work while devices are changing state
+
+A matching identifier does not guarantee a device is ready.
+
+Treating a booting device like an idle booted one can overlap another launch.
+
+A matching booting simulator must still block admission.

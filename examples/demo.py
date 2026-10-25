@@ -71,6 +71,11 @@ def exercise(root):
         "second", "register", "cedar", "atlas", "--checksum", result["checksum"]
     )
     inspect_exchange(root)
+    if __package__:
+        from .restart import reopen
+    else:
+        from restart import reopen
+    reopen(root)
     return [
         before["state"],
         waiting["availability"]["atlas"],

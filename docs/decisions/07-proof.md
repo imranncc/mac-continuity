@@ -21,3 +21,11 @@ A clean catalog does not prove that bookmarks landed in the right home.
 Inspecting only standard output misses a stray private file in the exchange.
 
 Inject an extra shared file and require the audit to stop even when the expected envelope exists.
+
+## 07.04 · Reopen the registered workspace in a fresh reader process
+
+A session-local cache can make a registration appear persistent.
+
+Reading the file directly omits CLI startup and account selection.
+
+Run a fresh reader against an empty bookmark set. It must fail the rehearsal instead of claiming restoration.

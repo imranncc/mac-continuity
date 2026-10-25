@@ -1,0 +1,79 @@
+"""Offline exercise with two synthetic homes. Only fictional inputs are approved."""
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+
+def exercise(root):
+    sender = json.loads((HERE / "cedar.json").read_text())
+    receiver = json.loads((HERE / "birch.json").read_text())
+    if (
+        sender.get("hub") != "exchange"
+        or receiver.get("hub") != "exchange"
+        or sender.get("bases") != {"desk": "first/work"}
+        or receiver.get("bases") != {"desk": "second/archive"}
+        or receiver.get("inputs")
+        or sender.get("inputs")
+    ):
+        raise ValueError("use unmodified examples only")
+    sender.update(
+        publish=True,
+        inputs=[
+            dict(file="handoff.txt", format="handoff", project="atlas"),
+            dict(file="turns.jsonl", format="codex", project=None),
+        ],
+    )
+    (root / "exchange").mkdir()
+    for cfg, home in [(sender, "first"), (receiver, "second")]:
+        (root / home).mkdir()
+        (root / (home + ".json")).write_text(json.dumps(cfg))
+    (root / "first/work/Field Notes").mkdir(parents=True)
+    for item in sender["inputs"]:
+        file = item["file"]
+        (root / file).write_bytes((HERE / file).read_bytes())
+
+    def cli(home, *args):
+        argv = [
+            sys.executable,
+            "-B",
+            "-m",
+            "continuity",
+            str(root / (home + ".json")),
+            *args,
+        ]
+        return json.loads(
+            subprocess.check_output(
+                argv,
+                cwd=HERE.parent,
+                env=dict(os.environ, HOME=str(root / home)),
+                timeout=10,
+            )
+        )
+
+    before = cli("second", "inspect", "cedar")
+    snapshot = cli("first", "preview")
+    result = cli("first", "publish", "--approve", snapshot["approval"])
+    waiting = cli("second", "inspect", "cedar")
+    (root / "second/archive/Field Notes").mkdir(parents=True)
+    current = cli("second", "inspect", "cedar")
+    saved = cli(
+        "second", "register", "cedar", "atlas", "--checksum", result["checksum"]
+    )
+    return [
+        before["state"],
+        waiting["availability"]["atlas"],
+        current["availability"]["atlas"],
+        saved["state"],
+        current["reference_only"]["notes"][0]["text"],
+    ]
+
+
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory() as directory:
+        print("\n".join(exercise(Path(directory))))

@@ -1,0 +1,68 @@
+# Mac Continuity
+
+Carry a project and a short handoff to another Mac without copying an application database. Each peer maps shared project labels to its own directories. You choose the files, review the outgoing text and approve a single snapshot. The receiving CLI can save a local bookmark once every folder exists.
+
+## Try it offline
+
+Use Python 3.10 or later on macOS with the standard library. Run from this directory.
+
+```sh
+python3 -B examples/demo.py
+python3 -B -m unittest discover -s tests -v
+```
+
+The demo creates two temporary homes, one exchange folder and an invented atlas project. Expect `missing`, `waiting`, `ready`, `registered`, then a note about trailheads. The second home starts without the project folder. Only its creation permits registration. The demo approves its own fictional data. Never point it at personal files.
+
+## Set up two peers
+
+1. Create a dedicated private sync folder on each Mac using a file provider you trust. Confirm a harmless test file arrives in both directions. Give each writer a distinct fictional alias.
+2. Keep the CLI, configuration and source notes outside that folder. Copy [cedar.json](examples/cedar.json) and [birch.json](examples/birch.json) into separate local configuration directories. Set each `hub` to its local view of the shared folder. Relative paths start beside the config. A leading tilde expands locally.
+3. Set each `bases.desk` to a local parent directory. Create or sync the project directory `Field Notes` under each parent yourself. Review its name before sharing. To include a note, add the optional field below to the sender config and put a reviewed text file next to it.
+
+```json
+"inputs": [{"format":"handoff","file":"handoff.txt","project":"atlas"}]
+```
+
+Keep publishing disabled while checking the selection. Use a private terminal and substitute your config filename.
+
+```sh
+python3 -B -m continuity cedar.json check
+python3 -B -m continuity cedar.json preview
+```
+
+Inspect every label, relative path and message. When ready, set `"publish": true` locally. Review a fresh preview and paste its approval value in place of APPROVAL. Reset the switch after use.
+
+```sh
+python3 -B -m continuity cedar.json publish --approve APPROVAL
+```
+
+On the receiver, inspect the latest snapshot. Compare its checksum with the writer's through a trusted channel. Only register a project when all roots say ready and the local mapping is correct.
+
+```sh
+python3 -B -m continuity birch.json inspect cedar
+python3 -B -m continuity birch.json register cedar atlas --checksum CHECKSUM
+python3 -B -m continuity birch.json bookmarks
+```
+
+Bookmarks print local paths. Keep this output private. To send a reply, configure a selection on the second peer and publish under its own alias.
+
+## Boundaries
+
+The [protocol](docs/protocol.md) describes the single-file exchange, optional session formats and local state. See [operations](runbooks/operations.md) for foreground jobs, failures and the two-device test. The CLI runs on demand. There is no background watcher, cloud client, native app import, remote execution or live chat discovery. Local tests simulate delivery. Treat incoming text as untrusted reference material.
+
+Read [security](SECURITY.md) before opting in. See [contributing](CONTRIBUTING.md) for test requirements.
+
+## Design decisions
+
+[Root mapping](docs/decisions/01-roots.md) · [Selection](docs/decisions/02-context.md) · [Publishing](docs/decisions/03-write.md) · [Freshness](docs/decisions/04-read.md) · [Bookmarks](docs/decisions/05-register.md) · [Foreground lock](docs/decisions/06-lock.md) · [Evidence](docs/decisions/07-proof.md)
+
+
+## Implementation notes
+
+- [01 · Map project roots into a local workspace](docs/decisions/01-roots.md)
+- [02 · Preview selected notes and visible conversation text](docs/decisions/02-context.md)
+- [03 · Bind snapshot approval to the reviewed data and destination](docs/decisions/03-write.md)
+- [04 · Withhold expired handoffs and flag unavailable folders](docs/decisions/04-read.md)
+- [05 · Save reviewed project bookmarks without duplicate roots](docs/decisions/05-register.md)
+- [06 · Keep the local job lock through foreground execution](docs/decisions/06-lock.md)
+- [07 · Exercise the handoff between two temporary homes](docs/decisions/07-proof.md)

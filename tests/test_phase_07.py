@@ -27,3 +27,16 @@ class Phase07(Workspace):
         shutil.copy(self.right, self.root / "second.json")
         with self.assertRaisesRegex(ValueError, "did not recover"):
             reopen(self.root)
+
+    def test_false_success(self):
+        from unittest.mock import patch
+
+        from examples.demo import exercise
+
+        root = self.root / "trial"
+        root.mkdir()
+        with (
+            patch("subprocess.check_output", return_value=b'{"state":"current"}'),
+            self.assertRaisesRegex(ValueError, "initial state"),
+        ):
+            exercise(root)

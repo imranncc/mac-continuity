@@ -29,3 +29,11 @@ A session-local cache can make a registration appear persistent.
 Reading the file directly omits CLI startup and account selection.
 
 Run a fresh reader against an empty bookmark set. It must fail the rehearsal instead of claiming restoration.
+
+## 07.05 · Fail the rehearsal on an unexpected response sequence
+
+An operator may rely on the demo exit status in automation.
+
+Printing a different state with a successful exit can hide reuse of a dirty exchange.
+
+Simulate a current file on first read and require a non-successful rehearsal.

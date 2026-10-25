@@ -62,11 +62,15 @@ def exercise(root):
         )
 
     before = cli("second", "inspect", "cedar")
+    if before != {"state": "missing"}:
+        raise ValueError("unexpected initial state")
     snapshot = cli("first", "preview")
     result = cli("first", "publish", "--approve", snapshot["approval"])
     waiting = cli("second", "inspect", "cedar")
     (root / "second/archive/Field Notes").mkdir(parents=True)
     current = cli("second", "inspect", "cedar")
+    if current["checksum"] != result["checksum"]:
+        raise ValueError("receipt mismatch")
     saved = cli(
         "second", "register", "cedar", "atlas", "--checksum", result["checksum"]
     )
@@ -76,6 +80,8 @@ def exercise(root):
     else:
         from restart import reopen
     reopen(root)
+    if waiting["availability"]["atlas"] != "waiting" or saved["state"] != "registered":
+        raise ValueError("unexpected registration sequence")
     return [
         before["state"],
         waiting["availability"]["atlas"],

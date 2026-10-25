@@ -10,6 +10,7 @@ from .config import diagnose, inventory, load
 from .context import preview, summary
 from .guard import busy, probe_state, run
 from .receive import inspect_peer, verify
+from .setup import initialize
 from .store import publish, receipt
 
 
@@ -32,6 +33,11 @@ def main():
     job.add_argument("--mac-checks", action="store_true")
     job.add_argument("--reuse")
     job.add_argument("argv", nargs=argparse.REMAINDER)
+    init = commands.add_parser("init", help="create a private config with sharing off")
+    for field in ("peer", "hub", "base"):
+        init.add_argument("--" + field, required=True)
+    init.add_argument("--project")
+    init.add_argument("--folder")
     commands.add_parser(
         "diagnose", help="explain unresolved roots without printing paths"
     )
@@ -55,6 +61,10 @@ def main():
     args = parser.parse_args()
     if args.command == "run":
         run(args.argv, args.mac_checks, args.reuse)
+    if args.command == "init":
+        return initialize(
+            args.config, args.peer, args.hub, args.base, args.project, args.folder
+        )
     if args.command == "saved":
         return inventory_saved()
     if args.command == "forget":

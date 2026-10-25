@@ -41,7 +41,11 @@ def admit(read=probe, reuse=None):
 def run(argv, mac_checks=False, reuse=None):
     if argv[:1] == ["--"]:
         argv = argv[1:]
-    if not argv or (reuse and not mac_checks):
+    if not argv or not argv[0] or (reuse and not mac_checks):
+        raise ValueError("invalid command")
+    if os.environ.get("WORKSPACE_CONTINUITY_ACTIVE") == "1":
+        raise ValueError("nested foreground command")
+    if any("\x00" in arg for arg in argv):
         raise ValueError("invalid command")
     with lock("foreground.lock") as fd:
         if mac_checks:
@@ -49,7 +53,15 @@ def run(argv, mac_checks=False, reuse=None):
                 raise ValueError("requires macOS")
             admit(reuse=reuse)
         os.set_inheritable(fd, True)
-        os.execvp(argv[0], argv)
+        previous = os.environ.get("WORKSPACE_CONTINUITY_ACTIVE")
+        os.environ["WORKSPACE_CONTINUITY_ACTIVE"] = "1"
+        try:
+            os.execvp(argv[0], argv)
+        finally:
+            if previous is None:
+                os.environ.pop("WORKSPACE_CONTINUITY_ACTIVE", None)
+            else:
+                os.environ["WORKSPACE_CONTINUITY_ACTIVE"] = previous
 
 
 def probe_state(read=probe):

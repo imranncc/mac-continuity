@@ -37,3 +37,18 @@ class Phase06(Workspace):
         with lock("foreground.lock"):
             self.assertTrue(self.call("busy")["busy"])
         self.assertFalse(self.call("busy")["busy"])
+
+    def test_nested(self):
+        import os
+        from unittest.mock import patch
+
+        from continuity.guard import run
+
+        with (
+            patch.dict(os.environ, WORKSPACE_CONTINUITY_ACTIVE="1"),
+            self.assertRaises(ValueError),
+        ):
+            run(["unused"])
+        with self.assertRaises(FileNotFoundError):
+            run([str(self.home / "absent")])
+        self.assertNotIn("WORKSPACE_CONTINUITY_ACTIVE", os.environ)

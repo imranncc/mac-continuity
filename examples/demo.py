@@ -11,6 +11,8 @@ HERE = Path(__file__).resolve().parent
 
 
 def exercise(root):
+    if any(root.iterdir()):
+        raise ValueError("the rehearsal requires an empty directory")
     sender = json.loads((HERE / "cedar.json").read_text())
     receiver = json.loads((HERE / "birch.json").read_text())
     if (
@@ -36,7 +38,10 @@ def exercise(root):
     (root / "first/work/Field Notes").mkdir(parents=True)
     for item in sender["inputs"]:
         file = item["file"]
-        (root / file).write_bytes((HERE / file).read_bytes())
+        source = HERE / file
+        if source.is_symlink() or source.resolve().parent != HERE:
+            raise ValueError("use regular fixtures only")
+        (root / file).write_bytes(source.read_bytes())
 
     def cli(home, *args):
         argv = [

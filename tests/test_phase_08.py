@@ -31,3 +31,12 @@ class Phase08(Workspace):
         two = settings(self.config)
         self.assertNotEqual(one["revision"], two["revision"])
         self.assertNotIn(str(self.home), str(two))
+
+    def test_switch(self):
+        from continuity.setup import settings, sharing
+
+        key = settings(self.config)["revision"]
+        self.assertFalse(sharing(self.config, key, "off")["publish"])
+        with self.assertRaises(ValueError):
+            sharing(self.config, key, "on")
+        self.assertFalse(list(self.hub.iterdir()))

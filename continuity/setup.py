@@ -60,3 +60,32 @@ def settings(path):
         projects=sorted(cfg["projects"]),
         inputs=len(cfg["inputs"]),
     )
+
+
+def configure(path, revision, edit):
+    from .config import read
+    from .context import digest
+    from .store import lock, replace
+
+    path = Path(path).absolute()
+    with lock("config.lock"):
+        original = read(path)
+        if digest(original.encode()) != revision:
+            raise ValueError("configuration changed")
+        cfg = load(path)
+        obj = json.loads(original)
+        edit(obj, cfg)
+        if read(path) != original:
+            raise ValueError("configuration changed")
+        replace(path, obj)
+    return settings(path)
+
+
+def sharing(path, revision, state):
+    if state not in ("on", "off"):
+        raise ValueError("choose a sharing state")
+
+    def update(obj, cfg):
+        obj["publish"] = state == "on"
+
+    return configure(path, revision, update)

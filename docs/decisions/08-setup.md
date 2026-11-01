@@ -21,3 +21,11 @@ An existing directory link may lead outside the selected parent.
 Discovering that mistake after writing a config leaves a broken setup behind.
 
 Reject an initial linked directory and verify no new file is created.
+
+## 08.03 · Set a receiving lifetime during initialization
+
+Fast-moving work may need a shorter window than the default day.
+
+An invalid lifetime must not create an unusable config.
+
+Reject zero before creation and persist the maximum permitted value in seconds.

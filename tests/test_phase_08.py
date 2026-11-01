@@ -10,3 +10,14 @@ class Phase08(Workspace):
         with self.assertRaises(ValueError):
             initialize(path, "fir", self.hub, self.home / "work", "path", "Shortcut")
         self.assertFalse(path.exists())
+
+    def test_ttl(self):
+        from continuity.config import load
+        from continuity.setup import initialize
+
+        path = self.home / "fast.json"
+        with self.assertRaises(ValueError):
+            initialize(path, "fir", self.hub, self.home, ttl=0)
+        self.assertFalse(path.exists())
+        initialize(path, "fir", self.hub, self.home, ttl=2592000)
+        self.assertEqual(load(path)["ttl"], 2592000)

@@ -7,7 +7,9 @@ from pathlib import Path
 from .config import check_root, label, load
 
 
-def initialize(config, peer, hub, base, project=None, folder=None):
+def initialize(config, peer, hub, base, project=None, folder=None, ttl=86400):
+    if type(ttl) is not int or not 1 <= ttl <= 2592000:
+        raise ValueError("choose a valid lifetime")
     path = Path(config).expanduser().absolute()
     hub = Path(hub).expanduser().resolve(strict=True)
     base = Path(base).expanduser().resolve(strict=True)
@@ -20,6 +22,7 @@ def initialize(config, peer, hub, base, project=None, folder=None):
         projects={},
         inputs=[],
         publish=False,
+        ttl=ttl,
     )
     if (project is None) != (folder is None):
         raise ValueError("supply both a project and a folder")

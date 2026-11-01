@@ -21,9 +21,14 @@ def initialize(config, peer, hub, base, project=None, folder=None):
         inputs=[],
         publish=False,
     )
-    if project is not None or folder is not None:
+    if (project is None) != (folder is None):
+        raise ValueError("supply both a project and a folder")
+    if project is not None:
         root = dict(base="work", relative=folder)
         check_root(root)
+        from .config import locate
+
+        locate(dict(cfg, hub=hub, bases={"work": base}), root)
         cfg["projects"][label(project)] = [root]
     fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
     try:

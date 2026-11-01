@@ -13,3 +13,11 @@ Load a new configuration, verify mode 0600 and an empty exchange, then try to re
 Check that configuration backups stay private.
 
 [Earlier decision](07-proof.md)
+
+## 08.02 · Validate the initial project before creating a configuration
+
+An existing directory link may lead outside the selected parent.
+
+Discovering that mistake after writing a config leaves a broken setup behind.
+
+Reject an initial linked directory and verify no new file is created.

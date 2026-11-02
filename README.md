@@ -84,3 +84,4 @@ Use `compare PEER PROJECT` to detect a moved bookmark. The account-local command
 - [06 · Keep the local job lock through foreground execution](docs/decisions/06-lock.md)
 - [07 · Exercise the handoff between two temporary homes](docs/decisions/07-proof.md)
 - [08 · Create a private workspace configuration with sharing off](docs/decisions/08-setup.md)
+- [09 · Reject ambiguous selections and empty conversation exports](docs/decisions/09-selection.md)

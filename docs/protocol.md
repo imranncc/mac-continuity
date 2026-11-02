@@ -18,7 +18,7 @@ Each input is a regular UTF-8 file up to 1 MiB. Use only hand-selected, sanitize
 {"type":"assistant","message":{"content":[{"type":"text","text":"Use the dotted legend."}]}}
 ```
 
-Rows retain input order. Only user and assistant text with absent, null or final channel is eligible. Tool blocks and selected wrappers are skipped. Repeated IDs within a file keep the first eligible row. Partial JSON fails the preview. Unknown event types may produce no notes. Inspect the count. The filter can omit ordinary prose and miss secrets.
+Rows retain input order. Only user and assistant text with absent, null or final channel is eligible. Tool blocks and selected wrappers are skipped. Repeated IDs within a file keep the first eligible row. Partial JSON fails the preview. An input that yields no visible rows blocks publication. Duplicate JSON keys and repeated input files are rejected. The filter can omit ordinary prose and miss secrets.
 
 ## On disk
 

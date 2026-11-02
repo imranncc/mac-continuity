@@ -4,7 +4,7 @@ import hashlib
 import json
 import re
 
-from .config import LIMIT, inventory, read
+from .config import LIMIT, inventory, parse, read
 
 PRIVATE = re.compile(
     r"(?i)pass(?:word|code|wd)|pswrd|bearer|secret|verification code|one.time code|"
@@ -39,7 +39,7 @@ def messages(text, kind):
     for line in text.splitlines():
         if not line.strip():
             continue
-        record = json.loads(line)
+        record = parse(line)
         event = record.get("type")
         if kind == "codex":
             msg = record.get("payload", {})
@@ -104,12 +104,15 @@ def preview(cfg):
     notes = []
     remaining = LIMIT
     for item in cfg["inputs"]:
+        before = len(notes)
         selected = read(item["file"])
         remaining -= len(selected.encode())
         if remaining < 0:
             raise ValueError("combined input budget exceeded")
         for role, body in messages(selected, item["format"]):
             notes.append(dict(project=item["project"], role=role, text=body))
+        if len(notes) == before:
+            raise ValueError("selected input yielded no visible text")
     data = dict(version=1, peer=cfg["peer"], projects=cfg["projects"], notes=notes)
     if len(encode(data)) > LIMIT - 512:
         raise ValueError("too much context")

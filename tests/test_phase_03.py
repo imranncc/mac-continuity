@@ -74,3 +74,23 @@ class Phase03(Workspace):
         with patch("continuity.store.replace", race), self.assertRaises(OSError):
             publish(self.cfg, preview(self.cfg)["approval"])
         self.assertEqual(target(self.cfg, "oak").read_text(), "changed")
+
+    def test_recover(self):
+        from unittest.mock import patch
+
+        from continuity.context import preview
+        from continuity.store import publish, receipt, target
+
+        with (
+            patch("continuity.config.read", side_effect=OSError),
+            self.assertRaises(OSError),
+        ):
+            publish(self.cfg, preview(self.cfg)["approval"])
+        path = target(self.cfg, "oak")
+        stamp = path.stat().st_mtime_ns
+        import json
+
+        self.assertEqual(
+            receipt(self.cfg)["checksum"], json.loads(path.read_text())["checksum"]
+        )
+        self.assertEqual(path.stat().st_mtime_ns, stamp)

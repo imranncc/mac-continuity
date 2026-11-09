@@ -84,3 +84,21 @@ def publish(cfg, approval):
         if read(written).encode() != encode(dict(payload=payload, checksum=checksum)):
             raise OSError("publication outcome uncertain")
         return dict(published=cfg["peer"], checksum=checksum)
+
+
+def receipt(cfg):
+    path = target(cfg, cfg["peer"])
+    if not path.exists():
+        return dict(state="absent")
+    import json
+
+    from .config import read
+
+    obj = json.loads(read(path))
+    payload = obj["payload"]
+    if (
+        payload["snapshot"]["peer"] != cfg["peer"]
+        or digest(encode(payload)) != obj["checksum"]
+    ):
+        raise ValueError("invalid publication")
+    return dict(state="present", checksum=obj["checksum"], issued=payload["issued"])

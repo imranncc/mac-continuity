@@ -45,3 +45,11 @@ A provider can replace the local file between rename and acknowledgement.
 Reporting success solely on rename can acknowledge bytes that no reader sees.
 
 Substitute different bytes immediately after replacement. Return no receipt and leave the conflicting file intact.
+
+## 03.07 · Recover a lost local receipt without publishing again
+
+A writer can exit after durable replacement and before printing the checksum.
+
+Repeating publication would renew the timestamp and conceal the interruption.
+
+Recover the committed checksum after a simulated read error. Confirm the file modification time is unchanged.

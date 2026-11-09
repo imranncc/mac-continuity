@@ -10,7 +10,7 @@ from .config import diagnose, inventory, load
 from .context import preview, summary
 from .guard import busy, probe_state, run
 from .receive import inspect_peer, verify
-from .setup import attach, initialize, select_note, settings, sharing
+from .setup import attach, clear_inputs, initialize, select_note, settings, sharing
 from .store import publish, receipt
 
 
@@ -78,6 +78,10 @@ def main():
     pick.add_argument("source")
     pick.add_argument("--project")
     pick.add_argument("--revision", required=True)
+    clear = commands.add_parser(
+        "clear-inputs", help="deselect all files without deleting their contents"
+    )
+    clear.add_argument("--revision", required=True)
     args = parser.parse_args()
     if args.command == "run":
         run(args.argv, args.mac_checks, args.reuse)
@@ -137,6 +141,8 @@ def main():
         return select_note(
             args.config, args.revision, args.kind, args.source, args.project
         )
+    if args.command == "clear-inputs":
+        return clear_inputs(args.config, args.revision)
     if args.command == "check":
         return inventory(cfg)
 

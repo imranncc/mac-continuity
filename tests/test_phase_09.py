@@ -47,3 +47,16 @@ class Phase09(Workspace):
         result = select_note(self.config, r, "handoff", "draft.txt", "map")
         self.assertEqual(result["inputs"], 1)
         self.assertFalse(result["publish"])
+
+    def test_clear(self):
+        from continuity.setup import clear_inputs, settings
+
+        self.spec["inputs"] = [self.input]
+        self.save()
+        old = self.hub / "prior"
+        old.write_text("earlier")
+        result = clear_inputs(self.config, settings(self.config)["revision"])
+        self.assertEqual((result["inputs"], result["publish"]), (0, False))
+        self.assertEqual(
+            (old.read_text(), self.note.read_text()), ("earlier", "Trail open")
+        )

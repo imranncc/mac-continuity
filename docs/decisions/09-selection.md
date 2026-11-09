@@ -45,3 +45,11 @@ A partial export should not disable a valid configuration.
 Editing the config first can leave the user unable to preview the preceding selection.
 
 Reject an invalid format without changing the config, then add a valid note with publication disabled.
+
+## 09.06 · Clear selected notes without touching originals or shared files
+
+Consent to share future notes can end independently of project mapping.
+
+Deleting local notes or remote history as a side effect would lose user data.
+
+Clear the selection, preserve the draft and existing shared file and require publishing to remain off.

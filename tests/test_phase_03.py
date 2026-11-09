@@ -40,3 +40,24 @@ class Phase03(Workspace):
             replace(self.note, {"text": "new"})
         self.assertEqual(self.note.read_text(), "Trail open")
         self.assertFalse(list(self.home.glob("tmp*")))
+
+    def test_durability(self):
+        from unittest.mock import patch
+
+        from continuity.store import replace
+
+        with (
+            patch("os.fsync", side_effect=OSError),
+            self.assertRaisesRegex(OSError, "staging flush"),
+        ):
+            replace(self.note, {})
+        self.assertEqual(self.note.read_text(), "Trail open")
+        import runpy
+        import sys
+
+        with (
+            patch.object(sys, "argv", ["continuity", str(self.config), "check"]),
+            patch("pathlib.Path.open", side_effect=PermissionError),
+            self.assertRaisesRegex(SystemExit, "Access denied"),
+        ):
+            runpy.run_module("continuity.__main__", run_name="__main__")

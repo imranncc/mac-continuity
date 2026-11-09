@@ -52,7 +52,10 @@ def replace(path, data):
             if stream.write(raw) != len(raw):
                 raise OSError("incomplete snapshot")
             stream.flush()
-            os.fsync(stream.fileno())
+            try:
+                os.fsync(stream.fileno())
+            except OSError as exc:
+                raise OSError("staging flush failed") from exc
             stream.close()
             os.replace(tmp, path)
         finally:

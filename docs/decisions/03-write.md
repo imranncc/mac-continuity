@@ -29,3 +29,11 @@ An incomplete write must leave the prior handoff readable.
 A flush alone cannot establish how many bytes were accepted.
 
 Return a short byte count from the writer. Verify the prior bytes and absence of a leftover temporary file.
+
+## 03.05 · Distinguish a denied write from a failed storage flush
+
+A permission grant and a device flush error require different recovery.
+
+Sending every write failure to configuration editing encourages an unrelated change.
+
+Simulate a failed flush and verify the original note remains. A denied input must produce an access message.

@@ -27,3 +27,12 @@ class Phase04(Workspace):
             inspect_peer(self.reader, "oak")
         path.unlink()
         self.assertEqual(inspect_peer(self.reader, "oak")["state"], "missing")
+
+    def test_remote_duplicates(self):
+        from continuity.receive import inspect_peer
+
+        from support import issue_fixture
+
+        issue_fixture(self, projects={"map": [self.item, self.item]})
+        with self.assertRaises(ValueError):
+            inspect_peer(self.reader, "oak")

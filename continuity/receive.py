@@ -40,6 +40,9 @@ def inspect_peer(cfg, peer):
     for key, roots in snap["projects"].items():
         if not isinstance(roots, list) or not roots:
             raise ValueError("missing roots")
+        from .config import validate_roots
+
+        validate_roots(roots)
         resolved = [locate(cfg, r) for r in roots]
         available[label(key)] = "waiting" if None in resolved else "ready"
     if not isinstance(snap["notes"], list):

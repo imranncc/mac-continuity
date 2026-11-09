@@ -37,3 +37,13 @@ class Phase09(Workspace):
             preview(cfg)
         self.note.write_text("Open meadow")
         self.assertEqual(preview(cfg)["snapshot"]["notes"][0]["text"], "Open meadow")
+
+    def test_select(self):
+        from continuity.setup import select_note, settings
+
+        r = settings(self.config)["revision"]
+        with self.assertRaises(ValueError):
+            select_note(self.config, r, "unknown", "draft.txt")
+        result = select_note(self.config, r, "handoff", "draft.txt", "map")
+        self.assertEqual(result["inputs"], 1)
+        self.assertFalse(result["publish"])

@@ -104,3 +104,25 @@ def attach(path, revision, project, base, relative):
         obj["publish"] = False
 
     return configure(path, revision, update)
+
+
+def select_note(path, revision, kind, source, project=None):
+    from tempfile import NamedTemporaryFile
+
+    from .context import preview
+
+    path = Path(path).absolute()
+
+    def update(obj, cfg):
+        obj.setdefault("inputs", []).append(
+            dict(format=kind, file=source, project=project)
+        )
+        obj["publish"] = False
+        with NamedTemporaryFile(dir=path.parent, mode="w") as trial:
+            json.dump(obj, trial)
+            trial.flush()
+            preview(load(trial.name))
+
+    if (path.parent / source).resolve() == path.resolve():
+        raise ValueError("config selected")
+    return configure(path, revision, update)

@@ -37,3 +37,11 @@ A raw conversation labeled as a handoff would skip channel filtering.
 Guessing a provider from filenames can misread legitimate text. Reject structured prefixes for plain notes.
 
 An export beginning with an object cannot pass as a handoff. A short prose draft remains eligible.
+
+## 09.05 · Validate a new note before changing the local selection
+
+A partial export should not disable a valid configuration.
+
+Editing the config first can leave the user unable to preview the preceding selection.
+
+Reject an invalid format without changing the config, then add a valid note with publication disabled.

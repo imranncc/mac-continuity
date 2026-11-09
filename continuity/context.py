@@ -115,3 +115,15 @@ def preview(cfg):
         raise ValueError("too much context")
     # Bind consent to the resolved local destination without sharing its path.
     return dict(snapshot=data, approval=digest(encode([str(cfg["hub"]), data])))
+
+
+def summary(cfg):
+    snapshot = preview(cfg)["snapshot"]
+    rows = snapshot["notes"]
+    return dict(
+        projects=len(snapshot["projects"]),
+        messages=len(rows),
+        withheld=sum(row["text"] == OMIT for row in rows),
+        unassigned=sum(row["project"] is None for row in rows),
+        bytes=len(encode(snapshot)),
+    )

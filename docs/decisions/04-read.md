@@ -5,3 +5,11 @@ Proposed. A successful open does not establish currency. Provider timestamps may
 Clock skew can block an otherwise useful handoff. A checksum cannot distinguish a malicious replacement or a replay within the window. Consider authenticated sequence numbers if peers cease to share a trust boundary.
 
 Run test_receive.py. At a 30 second lifetime, age 30 is readable and age 31 is stale. A valid checksum with the wrong peer must still fail.
+
+## 04.02 · Reject extra fields outside the approved snapshot
+
+An unchecked sibling field can carry an unreviewed second data channel.
+
+A reader that checks only the payload digest silently accepts extra envelope keys.
+
+Add a second unverified field without disturbing the checksum. Inspection must fail.

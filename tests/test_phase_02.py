@@ -1,0 +1,18 @@
+from support import Workspace
+
+
+class Phase02(Workspace):
+    def test_sidechain(self):
+        import json
+
+        from continuity.context import messages
+
+        rows = [
+            dict(type="user", message=dict(content="main")),
+            dict(type="user", isSidechain=True, message=dict(content="other")),
+            dict(type="user", message=dict(content="other", isSidechain=True)),
+        ]
+        self.assertEqual(
+            list(messages("\n".join(map(json.dumps, rows)), "claude")),
+            [("user", "main")],
+        )

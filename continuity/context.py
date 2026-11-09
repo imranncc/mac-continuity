@@ -39,6 +39,8 @@ def messages(text, kind):
             if event not in ("user", "assistant"):
                 continue
             msg = record.get("message", {})
+        if record.get("isSidechain") or msg.get("isSidechain"):
+            continue
         role = msg.get("role", event)
         if role not in ("user", "assistant") or msg.get("channel") not in (
             None,
@@ -53,6 +55,8 @@ def messages(text, kind):
                 if isinstance(b, dict)
                 and b.get("type") in ("text", "input_text", "output_text")
             )
+        if not isinstance(content, str):
+            raise ValueError("message text expected")
         body = content.strip()
         if not body or body.startswith(
             (

@@ -13,3 +13,11 @@ A single export can mix the main conversation with delegated work.
 Checking the user role alone includes unrelated side conversations.
 
 Retain the main row and exclude delegated turns marked at either level.
+
+## 02.03 · Stop on conflicting versions of one message
+
+Two different texts with one ID leave the intended correction unclear.
+
+Keeping the first row silently drops a potentially important revision.
+
+Coalesce exact repeats but stop when a repeated ID changes its text.

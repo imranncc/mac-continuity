@@ -1,7 +1,5 @@
 """Keep local project references separate from application databases."""
 
-import json
-
 from .config import LIMIT, label, locate, read
 from .context import encode
 from .receive import inspect_peer
@@ -49,7 +47,9 @@ def bookmarks():
         raise ValueError("insecure bookmarks")
     from pathlib import Path
 
-    saved = json.loads(read(path))
+    from .config import parse
+
+    saved = parse(read(path))
     if not isinstance(saved, dict):
         raise ValueError("invalid state")
     for key, paths in saved.items():

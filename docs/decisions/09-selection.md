@@ -13,3 +13,11 @@ Supply opposing publish flags, select a file twice through equivalent paths and 
 Review the preview for missing rows even when a file produces some valid messages.
 
 [Earlier decision](08-setup.md)
+
+## 09.02 · Apply strict decoding to receipts and local state
+
+Configuration and receipt readers must agree on JSON semantics.
+
+A permissive secondary reader can accept a repeated key or a non-finite numeric constant.
+
+Refuse duplicate receipt fields and a nonstandard numeric literal.

@@ -11,3 +11,14 @@ class Phase03(Workspace):
         with self.assertRaises(ValueError), lock("job.lock"):
             self.fail()
         self.assertEqual(self.note.read_text(), "Trail open")
+
+    def test_split_link(self):
+        import os
+
+        from continuity.store import replace
+
+        linked = self.home / "alias"
+        os.link(self.note, linked)
+        with self.assertRaises(ValueError):
+            replace(linked, {"note": "changed"})
+        self.assertTrue(linked.samefile(self.note))

@@ -29,3 +29,11 @@ A visually familiar word can use a different Unicode spelling.
 A raw pattern check misses full-width characters and invisible separators.
 
 Withhold both disguised examples and preserve ordinary accented prose.
+
+## 02.05 · Withhold pasted headers and terminal escape sequences
+
+A handoff may contain a copied request or terminal transcript.
+
+Dropping one line can leave a continuation line containing sensitive context.
+
+Suppress the entire message for a header or escape and retain an ordinary multiline note.

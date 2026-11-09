@@ -11,3 +11,18 @@ class Phase09(Workspace):
         target(self.cfg, "oak").write_text('{"payload":{},"payload":{}}')
         with self.assertRaises(ValueError):
             receipt(self.cfg)
+
+    def test_self(self):
+        import os
+
+        from continuity.store import private_dir
+
+        os.link(self.note, self.home / "alias")
+        for path in (
+            self.config,
+            private_dir() / "bookmarks.json",
+            self.home / "alias",
+        ):
+            self.spec["inputs"] = [dict(self.input, file=str(path))]
+            with self.assertRaises(ValueError):
+                self.save()

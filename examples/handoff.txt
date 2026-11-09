@@ -1,0 +1,1 @@
+The atlas legend now uses dots for trailheads. Check the two missing labels before printing.

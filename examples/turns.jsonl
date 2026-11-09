@@ -1,0 +1,2 @@
+{"type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"Which marks identify trailheads?"}]}}
+{"type":"response_item","payload":{"type":"message","role":"assistant","channel":"final","content":"Look for dots."}}

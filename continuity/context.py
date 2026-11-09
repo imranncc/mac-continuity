@@ -15,7 +15,12 @@ OMIT = "[message withheld]"
 
 
 def clean(body):
-    return OMIT if PRIVATE.search(body) else body
+    import unicodedata
+
+    normalized = unicodedata.normalize("NFKC", body)
+    if any(unicodedata.category(ch) == "Cf" for ch in normalized):
+        return OMIT
+    return OMIT if PRIVATE.search(normalized) else body
 
 
 def messages(text, kind):

@@ -21,3 +21,11 @@ Two different texts with one ID leave the intended correction unclear.
 Keeping the first row silently drops a potentially important revision.
 
 Coalesce exact repeats but stop when a repeated ID changes its text.
+
+## 02.04 · Screen compatibility characters and hidden formatting
+
+A visually familiar word can use a different Unicode spelling.
+
+A raw pattern check misses full-width characters and invisible separators.
+
+Withhold both disguised examples and preserve ordinary accented prose.

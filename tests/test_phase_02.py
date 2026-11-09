@@ -24,3 +24,10 @@ class Phase02(Workspace):
         self.assertEqual(len(list(messages(row + "\n" + row, "claude"))), 1)
         with self.assertRaises(ValueError):
             list(messages(row + "\n" + row.replace("open", "closed"), "claude"))
+
+    def test_unicode(self):
+        from continuity.context import OMIT, clean
+
+        self.assertEqual(clean("ｐａｓｓｗｏｒｄ example"), OMIT)
+        self.assertEqual(clean("pass\u200bword example"), OMIT)
+        self.assertEqual(clean("café"), "café")

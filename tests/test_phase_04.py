@@ -36,3 +36,14 @@ class Phase04(Workspace):
         issue_fixture(self, projects={"map": [self.item, self.item]})
         with self.assertRaises(ValueError):
             inspect_peer(self.reader, "oak")
+
+    def test_remote_filter(self):
+        from continuity.receive import inspect_peer
+
+        from support import issue_fixture
+
+        issue_fixture(
+            self, notes=[dict(role="user", project=None, text="secret marker")]
+        )
+        with self.assertRaises(ValueError):
+            inspect_peer(self.reader, "oak")

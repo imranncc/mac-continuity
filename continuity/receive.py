@@ -47,6 +47,8 @@ def inspect_peer(cfg, peer):
         available[label(key)] = "waiting" if None in resolved else "ready"
     if not isinstance(snap["notes"], list):
         raise ValueError("expected notes")
+    from .context import clean
+
     for row in snap["notes"]:
         if (
             set(row) != {"project", "role", "text"}
@@ -56,6 +58,8 @@ def inspect_peer(cfg, peer):
             and row["project"] not in available
         ):
             raise ValueError("invalid note")
+        if not row["text"].strip() or clean(row["text"]) != row["text"]:
+            raise ValueError("unexpected note text")
     return dict(
         state="current",
         age=age,

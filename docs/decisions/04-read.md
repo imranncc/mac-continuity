@@ -29,3 +29,11 @@ A remote writer may use another version of the schema.
 Relying on local sender checks can mark a duplicated project ready.
 
 Build a checksum-valid snapshot with duplicate roots. Inspection must reject it before availability calculation.
+
+## 04.05 · Screen incoming text even when the sender skips filtering
+
+The checksum is public and can be recomputed by a peer.
+
+Accepting any valid string would bypass the local disclosure rule.
+
+Construct a valid envelope containing a raw sensitive marker and confirm the note is never returned.

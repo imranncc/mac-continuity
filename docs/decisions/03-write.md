@@ -37,3 +37,11 @@ A permission grant and a device flush error require different recovery.
 Sending every write failure to configuration editing encourages an unrelated change.
 
 Simulate a failed flush and verify the original note remains. A denied input must produce an access message.
+
+## 03.06 · Read back published bytes before returning a receipt
+
+A provider can replace the local file between rename and acknowledgement.
+
+Reporting success solely on rename can acknowledge bytes that no reader sees.
+
+Substitute different bytes immediately after replacement. Return no receipt and leave the conflicting file intact.

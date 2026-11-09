@@ -38,3 +38,13 @@ class Phase02(Workspace):
         for sample in ("Cookie: sample\ncontinued", "before\x1b[2Jafter", "OTP=abc"):
             self.assertEqual(clean(sample), OMIT)
         self.assertEqual(clean("one\ntwo"), "one\ntwo")
+
+    def test_budget(self):
+        from continuity.context import preview
+
+        second = self.home / "other"
+        for path in (second, self.note):
+            path.write_text("secret" + "x" * 530000)
+        self.spec["inputs"] = [self.input, dict(self.input, file="other")]
+        with self.assertRaises(ValueError):
+            preview(self.save())

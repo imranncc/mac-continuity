@@ -1,0 +1,65 @@
+"""One writer per peer. Replacement is local to a filesystem."""
+
+import fcntl
+import os
+import tempfile
+import time
+from contextlib import contextmanager
+from pathlib import Path
+
+from .config import label
+from .context import digest, encode, preview
+
+
+def private_dir():
+    folder = Path.home() / ".workspace-continuity"
+    if folder.is_symlink():
+        raise ValueError("linked state")
+    folder.mkdir(mode=0o700, exist_ok=True)
+    if folder.stat().st_mode & 0o077 or folder.stat().st_uid != os.getuid():
+        raise ValueError("insecure state")
+    return folder
+
+
+@contextmanager
+def lock(name):
+    fd = os.open(private_dir() / name, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield fd
+    finally:
+        os.close(fd)
+
+
+def replace(path, data):
+    if path.is_symlink():
+        raise ValueError("linked target")
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+        tmp = Path(stream.name)
+        try:
+            stream.write(encode(data))
+            stream.flush()
+            os.fsync(stream.fileno())
+            stream.close()
+            os.replace(tmp, path)
+        finally:
+            tmp.unlink(missing_ok=True)
+
+
+def target(cfg, peer):
+    return cfg["hub"] / (label(peer) + ".continuity.json")
+
+
+def publish(cfg, approval):
+    if not cfg["projects"] and not cfg["inputs"]:
+        raise ValueError("empty selection")
+    if cfg.get("publish") is not True:
+        raise ValueError("disabled")
+    with lock("publish.lock"):
+        reviewed = preview(cfg)
+        if reviewed["approval"] != approval:
+            raise ValueError("changed")
+        payload = dict(snapshot=reviewed["snapshot"], issued=int(time.time()))
+        checksum = digest(encode(payload))
+        replace(target(cfg, cfg["peer"]), dict(payload=payload, checksum=checksum))
+        return dict(published=cfg["peer"], checksum=checksum)

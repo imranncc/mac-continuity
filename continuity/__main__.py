@@ -6,6 +6,7 @@ import sys
 
 from .config import diagnose, inventory, load
 from .context import preview, summary
+from .store import publish
 
 
 def main():
@@ -14,12 +15,21 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("check", help="inspect local project availability")
     commands.add_parser("preview", help="show exactly what would be shared")
+    send = commands.add_parser("publish", help="replace this peer snapshot")
+    send.add_argument("--approve", required=True)
     commands.add_parser(
         "diagnose", help="explain unresolved roots without printing paths"
     )
     commands.add_parser("summary", help="count outgoing notes without printing text")
     args = parser.parse_args()
     cfg = load(args.config)
+    if args.command == "publish":
+        if cfg.get("publish") is not True:
+            sys.exit("Publishing is disabled in this configuration.")
+        try:
+            return publish(cfg, args.approve)
+        except ValueError:
+            sys.exit("Publication refused. Check inputs and review a fresh preview.")
     if args.command == "preview":
         return preview(cfg)
     if args.command == "diagnose":

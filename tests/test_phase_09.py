@@ -26,3 +26,14 @@ class Phase09(Workspace):
             self.spec["inputs"] = [dict(self.input, file=str(path))]
             with self.assertRaises(ValueError):
                 self.save()
+
+    def test_format(self):
+        from continuity.context import preview
+
+        self.spec["inputs"] = [self.input]
+        cfg = self.save()
+        self.note.write_text('  {"channel":"analysis"}')
+        with self.assertRaises(ValueError):
+            preview(cfg)
+        self.note.write_text("Open meadow")
+        self.assertEqual(preview(cfg)["snapshot"]["notes"][0]["text"], "Open meadow")

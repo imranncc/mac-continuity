@@ -92,6 +92,8 @@ def load(path):
     for item in cfg["inputs"]:
         if set(item) != {"format", "file", "project"}:
             raise ValueError("input keys")
+        if item["format"] not in ("handoff", "memory", "codex", "claude", "cowork"):
+            raise ValueError("unknown input format")
         if item["project"] is not None and item["project"] not in cfg["projects"]:
             raise ValueError("unknown project")
         source = path.parent / Path(item["file"]).expanduser()

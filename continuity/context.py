@@ -105,7 +105,13 @@ def preview(cfg):
     remaining = LIMIT
     for item in cfg["inputs"]:
         before = len(notes)
+        if item["file"].stat().st_nlink != 1:
+            raise ValueError("input changed")
         selected = read(item["file"])
+        if item["format"] in ("handoff", "memory") and selected.lstrip().startswith(
+            ("{", "[")
+        ):
+            raise ValueError("review structured input with its provider parser")
         remaining -= len(selected.encode())
         if remaining < 0:
             raise ValueError("combined input budget exceeded")

@@ -11,7 +11,7 @@ from .context import preview, summary
 from .guard import busy, probe_state, run
 from .receive import inspect_peer, verify
 from .setup import attach, clear_inputs, initialize, select_note, settings, sharing
-from .store import publish, receipt
+from .store import prior_checksum, publish, receipt
 
 
 def main():
@@ -22,6 +22,7 @@ def main():
     commands.add_parser("preview", help="show exactly what would be shared")
     send = commands.add_parser("publish", help="replace this peer snapshot")
     send.add_argument("--approve", required=True)
+    send.add_argument("--previous", help="expected existing checksum for replacement")
     view = commands.add_parser("inspect", help="read reference context from a peer")
     view.add_argument("peer")
     commands.add_parser("bookmarks", help="list local paths privately")
@@ -114,11 +115,11 @@ def main():
         if cfg.get("publish") is not True:
             sys.exit("Publishing is disabled in this configuration.")
         try:
-            return publish(cfg, args.approve)
+            return publish(cfg, args.approve, args.previous)
         except ValueError:
             sys.exit("Publication refused. Check inputs and review a fresh preview.")
     if args.command == "preview":
-        return preview(cfg)
+        return dict(preview(cfg), previous=prior_checksum(cfg))
     if args.command == "diagnose":
         return diagnose(cfg)
     if args.command == "summary":

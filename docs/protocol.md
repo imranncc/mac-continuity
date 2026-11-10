@@ -29,3 +29,7 @@ The envelope contains payload and checksum. Payload contains snapshot and issued
 Replacement flushes a private temporary file in the hub and uses a local rename. Cloud visibility, durability after power loss and conflict resolution depend on the provider. The reader rejects malformed content, wrong peers and unsupported versions. Missing, future and stale results suppress notes. An age exactly equal to ttl remains current. Waiting projects can still display context.
 
 State under `~/.workspace-continuity` is private to the local account. Bookmarks map peer/project to absolute local directories. Repeated registration of an identical mapping is a no-op. Overlapping saved paths and changed mappings require manual reconciliation. Bookmarks do not follow later changes automatically.
+
+## Replacing a previous handoff
+
+A CLI preview also reports `previous`. When it is null, omit the previous checksum. Otherwise compare it to your last publication receipt and add `--previous CHECKSUM` to publish only if it matches. Missing, corrupted or changed files stop replacement. A locally observed checksum cannot serialize simultaneous writes on different devices. Keep one writer per alias.

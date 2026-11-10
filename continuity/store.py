@@ -7,7 +7,7 @@ import time
 from contextlib import contextmanager
 from pathlib import Path
 
-from .config import label
+from .config import label, parse, read
 from .context import digest, encode, preview
 
 
@@ -66,7 +66,25 @@ def target(cfg, peer):
     return cfg["hub"] / (label(peer) + ".continuity.json")
 
 
-def publish(cfg, approval):
+def prior_checksum(cfg):
+    path = target(cfg, cfg["peer"])
+    if path.is_symlink():
+        raise ValueError("linked destination")
+    if not path.exists():
+        return None
+    old = parse(read(path))
+    payload = old["payload"]
+    snapshot = payload["snapshot"]
+    if (
+        snapshot["peer"] != cfg["peer"]
+        or snapshot["version"] != 1
+        or digest(encode(payload)) != old["checksum"]
+    ):
+        raise ValueError("conflicting file")
+    return old["checksum"]
+
+
+def publish(cfg, approval, previous=None):
     if not cfg["projects"] and not cfg["inputs"]:
         raise ValueError("empty selection")
     if cfg.get("publish") is not True:
@@ -77,6 +95,8 @@ def publish(cfg, approval):
             raise ValueError("changed")
         payload = dict(snapshot=reviewed["snapshot"], issued=int(time.time()))
         checksum = digest(encode(payload))
+        if prior_checksum(cfg) != previous:
+            raise ValueError("previous snapshot changed")
         replace(target(cfg, cfg["peer"]), dict(payload=payload, checksum=checksum))
         from .config import read
 

@@ -49,3 +49,16 @@ class Phase05(Workspace):
         forget("oak", "map", inventory_saved()["revision"])
         self.assertTrue(self.folder.exists())
         self.assertEqual(list(bookmarks()), ["elm/bay"])
+
+    def test_compare(self):
+        from continuity.bookmarks import bookmarks, compare, register
+
+        from support import issue_fixture
+
+        key = issue_fixture(self)
+        (self.other / "desk/Trails").mkdir()
+        register(self.reader, "oak", "map", key)
+        old = bookmarks()
+        self.reader["bases"] = self.cfg["bases"]
+        self.assertEqual(compare(self.reader, "oak", "map")["state"], "moved")
+        self.assertEqual(bookmarks(), old)

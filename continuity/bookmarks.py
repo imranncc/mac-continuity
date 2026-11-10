@@ -86,3 +86,17 @@ def forget(peer, project, revision):
         del saved[key]
         replace(private_dir() / "bookmarks.json", saved)
         return dict(removed=key, remaining=len(saved))
+
+
+def compare(cfg, peer, project):
+    key = label(peer) + "/" + label(project)
+    view = inspect_peer(cfg, peer)
+    if view["state"] != "current":
+        return dict(state=view["state"])
+    if project not in view["availability"]:
+        return dict(state="unlisted")
+    if view["availability"][project] != "ready":
+        return dict(state="waiting")
+    paths = [str(locate(cfg, r)) for r in view["reference_only"]["projects"][project]]
+    old = bookmarks().get(key)
+    return dict(state="new" if old is None else "same" if old == paths else "moved")

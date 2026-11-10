@@ -36,3 +36,16 @@ class Phase05(Workspace):
         result = inventory_saved()
         self.assertEqual(result["counts"], {"oak/map": 1})
         self.assertNotIn(str(self.folder), str(result))
+
+    def test_forget(self):
+        from continuity.bookmarks import bookmarks, forget, inventory_saved
+        from continuity.store import private_dir, replace
+
+        p = private_dir() / "bookmarks.json"
+        old = inventory_saved()["revision"]
+        replace(p, {"oak/map": [str(self.folder)], "elm/bay": [str(self.other)]})
+        with self.assertRaises(ValueError):
+            forget("oak", "map", old)
+        forget("oak", "map", inventory_saved()["revision"])
+        self.assertTrue(self.folder.exists())
+        self.assertEqual(list(bookmarks()), ["elm/bay"])

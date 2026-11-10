@@ -13,3 +13,11 @@ Local paths should remain private even after a restore from backup.
 A private directory does not guarantee a restored file has safe metadata.
 
 A restored file with group read access must fail until its permissions are restricted.
+
+## 05.03 · Protect registrations from malformed local bookmarks
+
+A damaged list can conceal an earlier mapping.
+
+Resetting to an empty dictionary would discard valid bookmarks alongside the corrupt one.
+
+Try to register into a file with a relative directory. Reject it and preserve the original bytes.

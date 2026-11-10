@@ -21,3 +21,11 @@ A damaged list can conceal an earlier mapping.
 Resetting to an empty dictionary would discard valid bookmarks alongside the corrupt one.
 
 Try to register into a file with a relative directory. Reject it and preserve the original bytes.
+
+## 05.04 · List bookmark counts without printing private paths
+
+The operator needs a reference for recovery without exposing account directories.
+
+Printing every path just to identify a saved key unnecessarily reveals local names.
+
+Report the project key, root count and revision. The directory string must be absent.

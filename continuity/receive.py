@@ -67,3 +67,17 @@ def inspect_peer(cfg, peer):
         checksum=envelope["checksum"],
         reference_only=snap,
     )
+
+
+def verify(cfg, peer, expected):
+    import re
+
+    if not re.fullmatch("[a-f0-9]{64}", expected):
+        raise ValueError("invalid receipt")
+    view = inspect_peer(cfg, peer)
+    if view["state"] != "current":
+        return view
+    return dict(
+        state="matched" if view["checksum"] == expected else "different",
+        age=view["age"],
+    )

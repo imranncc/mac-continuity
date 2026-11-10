@@ -47,3 +47,16 @@ class Phase04(Workspace):
         )
         with self.assertRaises(ValueError):
             inspect_peer(self.reader, "oak")
+
+    def test_verify(self):
+        from continuity.receive import verify
+
+        from support import issue_fixture
+
+        key = issue_fixture(self)
+        self.assertEqual(
+            self.call("verify", "oak", key, right=True)["state"], "matched"
+        )
+        other = verify(self.reader, "oak", "0" * 64)
+        self.assertEqual(other["state"], "different")
+        self.assertEqual(set(other), {"state", "age"})

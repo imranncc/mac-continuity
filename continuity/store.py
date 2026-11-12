@@ -113,6 +113,12 @@ def publish(cfg, approval, previous=None, changed_only=False):
                 raise ValueError("changed while comparing")
             if old["snapshot"] == reviewed["snapshot"]:
                 return dict(unchanged=True, checksum=previous)
+        if previous is not None:
+            from .config import parse, read
+
+            prior = parse(read(target(cfg, cfg["peer"])))["payload"]
+            if digest(encode(prior)) != previous or prior["issued"] > payload["issued"]:
+                raise ValueError("writer clock moved backwards")
         replace(target(cfg, cfg["peer"]), dict(payload=payload, checksum=checksum))
         from .config import read
 

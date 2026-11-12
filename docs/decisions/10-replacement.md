@@ -45,3 +45,11 @@ A retry after a lost response should not imply a new observation.
 Always reissuing the envelope can keep obsolete notes alive.
 
 Advance the simulated clock. An identical conditional retry must return the original receipt and bytes.
+
+## 10.06 · Stop a replacement when the writer clock moves backwards
+
+An older issuance time makes new content appear superseded.
+
+Silently clamping the timestamp hides a clock problem and may prolong freshness.
+
+Publish at a fixed instant then step back by one second. Preserve the old receipt and reject the replacement.

@@ -21,3 +21,11 @@ A writer from another version may carry state the local one cannot interpret.
 Digest equality alone can authorize overwriting an unsupported record.
 
 Insert an additional field and recompute the checksum. The local writer must refuse to replace it.
+
+## 10.03 · Detect a changed snapshot during receipt recovery
+
+Recovery reads local evidence after an uncertain write.
+
+A single stale read can produce a receipt for a version already replaced.
+
+Simulate a different second checksum and verify recovery refuses to print the earlier receipt.

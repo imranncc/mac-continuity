@@ -13,3 +13,11 @@ Reject a missing receipt, mismatched checksum and disappeared file. With a corre
 Before replacement, compare the previous checksum with a separately saved receipt.
 
 [Earlier decision](09-selection.md)
+
+## 10.02 · Preserve unfamiliar versions during replacement
+
+A writer from another version may carry state the local one cannot interpret.
+
+Digest equality alone can authorize overwriting an unsupported record.
+
+Insert an additional field and recompute the checksum. The local writer must refuse to replace it.

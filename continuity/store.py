@@ -74,7 +74,15 @@ def prior_checksum(cfg):
         return None
     old = parse(read(path))
     payload = old["payload"]
+    if set(old) != {"payload", "checksum"} or set(payload) != {"snapshot", "issued"}:
+        raise ValueError("unexpected existing envelope")
     snapshot = payload["snapshot"]
+    if (
+        set(snapshot) != {"peer", "version", "projects", "notes"}
+        or type(snapshot["version"]) is not int
+        or type(payload["issued"]) is not int
+    ):
+        raise ValueError("unexpected existing schema")
     if (
         snapshot["peer"] != cfg["peer"]
         or snapshot["version"] != 1

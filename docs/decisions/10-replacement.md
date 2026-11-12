@@ -37,3 +37,11 @@ The operator may only want to know if new work exists.
 A republish can reset the lifetime of a stale selection.
 
 Distinguish absent, identical and edited content without altering the previous file.
+
+## 10.05 · Skip identical retries without extending freshness
+
+A retry after a lost response should not imply a new observation.
+
+Always reissuing the envelope can keep obsolete notes alive.
+
+Advance the simulated clock. An identical conditional retry must return the original receipt and bytes.

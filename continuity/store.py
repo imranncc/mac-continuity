@@ -92,7 +92,7 @@ def prior_checksum(cfg):
     return old["checksum"]
 
 
-def publish(cfg, approval, previous=None):
+def publish(cfg, approval, previous=None, changed_only=False):
     if not cfg["projects"] and not cfg["inputs"]:
         raise ValueError("empty selection")
     if cfg.get("publish") is not True:
@@ -105,6 +105,14 @@ def publish(cfg, approval, previous=None):
         checksum = digest(encode(payload))
         if prior_checksum(cfg) != previous:
             raise ValueError("previous snapshot changed")
+        if changed_only and previous is not None:
+            from .config import parse, read
+
+            old = parse(read(target(cfg, cfg["peer"])))["payload"]
+            if digest(encode(old)) != previous:
+                raise ValueError("changed while comparing")
+            if old["snapshot"] == reviewed["snapshot"]:
+                return dict(unchanged=True, checksum=previous)
         replace(target(cfg, cfg["peer"]), dict(payload=payload, checksum=checksum))
         from .config import read
 

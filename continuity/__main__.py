@@ -22,6 +22,7 @@ def main():
     commands.add_parser("preview", help="show exactly what would be shared")
     send = commands.add_parser("publish", help="replace this peer snapshot")
     send.add_argument("--approve", required=True)
+    send.add_argument("--changed-only", action="store_true")
     send.add_argument("--previous", help="expected existing checksum for replacement")
     view = commands.add_parser("inspect", help="read reference context from a peer")
     view.add_argument("peer")
@@ -118,7 +119,7 @@ def main():
         if cfg.get("publish") is not True:
             sys.exit("Publishing is disabled in this configuration.")
         try:
-            return publish(cfg, args.approve, args.previous)
+            return publish(cfg, args.approve, args.previous, args.changed_only)
         except ValueError:
             sys.exit("Publication refused. Check inputs and review a fresh preview.")
     if args.command == "preview":

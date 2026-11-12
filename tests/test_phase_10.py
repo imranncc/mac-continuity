@@ -38,3 +38,17 @@ class Phase10(Workspace):
         self.note.write_text("Changed")
         self.assertTrue(compare_outgoing(cfg)["notes_changed"])
         self.assertEqual(old, target(cfg, "oak").read_bytes())
+
+    def test_changed_only(self):
+        from unittest.mock import patch
+
+        from continuity.context import preview
+        from continuity.store import publish, target
+
+        key = preview(self.cfg)["approval"]
+        first = publish(self.cfg, key)
+        old = target(self.cfg, "oak").read_bytes()
+        with patch("time.time", return_value=300):
+            result = publish(self.cfg, key, first["checksum"], True)
+        self.assertTrue(result["unchanged"])
+        self.assertEqual(target(self.cfg, "oak").read_bytes(), old)

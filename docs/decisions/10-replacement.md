@@ -29,3 +29,11 @@ Recovery reads local evidence after an uncertain write.
 A single stale read can produce a receipt for a version already replaced.
 
 Simulate a different second checksum and verify recovery refuses to print the earlier receipt.
+
+## 10.04 · Compare outgoing content without renewing its timestamp
+
+The operator may only want to know if new work exists.
+
+A republish can reset the lifetime of a stale selection.
+
+Distinguish absent, identical and edited content without altering the previous file.

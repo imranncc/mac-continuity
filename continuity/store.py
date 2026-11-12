@@ -130,3 +130,22 @@ def receipt(cfg):
     ):
         raise ValueError("invalid publication")
     return dict(state="present", checksum=obj["checksum"], issued=payload["issued"])
+
+
+def compare_outgoing(cfg):
+    from .config import parse, read
+
+    previous = prior_checksum(cfg)
+    if previous is None:
+        return dict(state="first")
+    envelope = parse(read(target(cfg, cfg["peer"])))
+    if digest(encode(envelope["payload"])) != previous:
+        raise ValueError("exchange changed")
+    old = envelope["payload"]["snapshot"]
+    new = preview(cfg)["snapshot"]
+    return dict(
+        state="same" if old == new else "changed",
+        projects_added=len(new["projects"].keys() - old["projects"].keys()),
+        projects_removed=len(old["projects"].keys() - new["projects"].keys()),
+        notes_changed=old["notes"] != new["notes"],
+    )

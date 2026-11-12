@@ -24,3 +24,17 @@ class Phase10(Workspace):
             self.assertRaises(ValueError),
         ):
             receipt(self.cfg)
+
+    def test_diff(self):
+        from continuity.context import preview
+        from continuity.store import compare_outgoing, publish, target
+
+        self.spec["inputs"] = [self.input]
+        cfg = self.save()
+        self.assertEqual(compare_outgoing(cfg)["state"], "first")
+        publish(cfg, preview(cfg)["approval"])
+        old = target(cfg, "oak").read_bytes()
+        self.assertEqual(compare_outgoing(cfg)["state"], "same")
+        self.note.write_text("Changed")
+        self.assertTrue(compare_outgoing(cfg)["notes_changed"])
+        self.assertEqual(old, target(cfg, "oak").read_bytes())

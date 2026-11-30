@@ -31,3 +31,7 @@ The optional macOS checks require working system probes and Xcode simulator tool
 ## Two-device acceptance
 
 Use clean test accounts, fictional names and an empty private exchange. Check each direction with a different note. Record only elapsed seconds, states, matching checksum yes/no, peer role and observed failures. Confirm the file arrives, the receiver resolves its own distinct parent, and the saved reference points there. Remove network access on one test peer, change the note on the other and let the receiver lifetime expire. Verify stale suppression, then reconnect and check the new note and checksum. Confirm an unavailable directory waits. Finish by disabling both writers and removing only the test data. A local rehearsal gives no evidence about provider delivery.
+
+## Check delivery without displaying content
+
+Run `python3 -B -m continuity birch.json status cedar oak` with the peer aliases you expect. Inspect each state, even if the command succeeds. Invalid means a file failed validation. Unavailable means the operating system could not read it. Check local permission and hydration first. Missing aliases stay separate. A current result reports counts and checksum. Treat even a status report as private.

@@ -105,3 +105,15 @@ def verify(cfg, peer, expected):
         state="matched" if view["checksum"] == expected else "different",
         age=view["age"],
     )
+
+
+def rollup(cfg, peers):
+    from collections import Counter
+
+    states = status(cfg, peers)
+    counts = Counter(row["state"] for row in states.values())
+    return dict(
+        peers=len(states),
+        states=dict(counts),
+        waiting=sum(row.get("waiting", 0) for row in states.values()),
+    )

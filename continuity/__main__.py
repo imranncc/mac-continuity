@@ -41,6 +41,8 @@ def main():
     init.add_argument("--project")
     init.add_argument("--folder")
     init.add_argument("--ttl", type=int, default=86400)
+    report_parser = commands.add_parser("report", help="print a path-free text report")
+    report_parser.add_argument("peers", nargs="+")
     health = commands.add_parser("status", help="summarize peer delivery without text")
     health.add_argument("peers", nargs="+")
     commands.add_parser(
@@ -115,6 +117,11 @@ def main():
     if args.command == "busy":
         return busy()
     cfg = load(args.config)
+    if args.command == "report":
+        from .receive import report
+
+        print(report(cfg, args.peers))
+        raise SystemExit(0)
     if args.command == "status":
         return status(cfg, args.peers)
     if args.command == "bookmarks":

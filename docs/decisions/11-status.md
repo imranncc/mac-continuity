@@ -21,3 +21,11 @@ Support requests need counts rather than complete status output.
 Even a checksum or project count per peer may identify a particular installation.
 
 Aggregate a current and a missing peer. Return only total peers, state counts and waiting count.
+
+## 11.03 · Prepare a reproducible text report for a mixed delivery failure
+
+A maintainer should be able to reproduce a support report without collecting a real catalog.
+
+Raw provider output can include paths and private exception details.
+
+Compare a fictional three-peer report byte for byte with the checked-in text example.

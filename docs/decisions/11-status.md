@@ -29,3 +29,11 @@ A maintainer should be able to reproduce a support report without collecting a r
 Raw provider output can include paths and private exception details.
 
 Compare a fictional three-peer report byte for byte with the checked-in text example.
+
+## 11.04 · Expose a read-only readiness result to local scripts
+
+Automation should stop when even one expected peer is incomplete.
+
+The diagnostic status command succeeds when it accurately reports missing data.
+
+Check exit 3 for a missing directory and zero after it appears. Neither run should print shared content.

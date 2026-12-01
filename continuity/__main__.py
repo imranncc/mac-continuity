@@ -43,6 +43,10 @@ def main():
     init.add_argument("--ttl", type=int, default=86400)
     report_parser = commands.add_parser("report", help="print a path-free text report")
     report_parser.add_argument("peers", nargs="+")
+    gate_parser = commands.add_parser(
+        "ready", help="exit 3 unless every selected peer is usable"
+    )
+    gate_parser.add_argument("peers", nargs="+")
     health = commands.add_parser("status", help="summarize peer delivery without text")
     health.add_argument("peers", nargs="+")
     commands.add_parser(
@@ -122,6 +126,10 @@ def main():
 
         print(report(cfg, args.peers))
         raise SystemExit(0)
+    if args.command == "ready":
+        from .receive import gate
+
+        raise SystemExit(0 if gate(cfg, args.peers) else 3)
     if args.command == "status":
         return status(cfg, args.peers)
     if args.command == "bookmarks":

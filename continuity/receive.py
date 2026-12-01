@@ -133,3 +133,17 @@ def gate(cfg, peers):
     return all(
         row["state"] == "current" and row["waiting"] == 0 for row in results.values()
     )
+
+
+def deadlines(cfg, peers):
+    result = {}
+    for peer, row in status(cfg, peers).items():
+        if row["state"] == "current":
+            result[peer] = dict(valid_for_seconds=cfg["ttl"] - row["age"])
+        elif row["state"] == "stale":
+            result[peer] = dict(overdue_seconds=row["age"] - cfg["ttl"])
+        elif row["state"] == "future":
+            result[peer] = dict(clock_lead_seconds=-row["age"])
+        else:
+            result[peer] = dict(state=row["state"])
+    return result

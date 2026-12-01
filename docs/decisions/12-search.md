@@ -1,0 +1,15 @@
+# 12 · Find project and unassigned notes in a current handoff
+
+Proposed. A useful conversation may have no associated project. Keep unassigned context discoverable without mixing it into a project search.
+
+A persistent full-text index supports larger archives but creates another copy to secure and expire. Search one validated snapshot in memory.
+
+Only the latest snapshot is searchable. Query text can enter shell history, so use a harmless term in a private terminal.
+
+**Evidence to look for**
+
+Search for the same word in two notes. Expect original positions 1 and 2 together, only 1 for the project and only 2 for unassigned context. Expiry must suppress both.
+
+Confirm the output is appropriate before copying any text to another application.
+
+[Earlier decision](11-status.md)

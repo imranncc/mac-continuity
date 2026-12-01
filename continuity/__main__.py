@@ -9,7 +9,7 @@ from .bookmarks import bookmarks, compare, forget, inventory_saved, register
 from .config import diagnose, inventory, load
 from .context import preview, summary
 from .guard import busy, probe_state, run
-from .receive import deadlines, inspect_peer, rollup, status, verify
+from .receive import deadlines, find, inspect_peer, rollup, status, verify
 from .setup import attach, clear_inputs, initialize, select_note, settings, sharing
 from .store import compare_outgoing, prior_checksum, publish, receipt
 
@@ -49,6 +49,12 @@ def main():
     gate_parser.add_argument("peers", nargs="+")
     health = commands.add_parser("status", help="summarize peer delivery without text")
     health.add_argument("peers", nargs="+")
+    search = commands.add_parser("find", help="search a current peer snapshot")
+    search.add_argument("peer")
+    search.add_argument("query")
+    scope = search.add_mutually_exclusive_group()
+    scope.add_argument("--project")
+    scope.add_argument("--unassigned", action="store_true")
     commands.add_parser(
         "diagnose", help="explain unresolved roots without printing paths"
     )
@@ -136,6 +142,8 @@ def main():
         raise SystemExit(0 if gate(cfg, args.peers) else 3)
     if args.command == "status":
         return status(cfg, args.peers)
+    if args.command == "find":
+        return find(cfg, args.peer, args.query, args.project, args.unassigned)
     if args.command == "bookmarks":
         return bookmarks()
     if args.command == "register":

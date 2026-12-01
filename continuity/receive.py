@@ -93,6 +93,25 @@ def status(cfg, peers):
     return results
 
 
+def find(cfg, peer, query, project=None, unassigned=False):
+    """Search one current snapshot. Never save a second transcript."""
+    if not query.strip() or (project is not None and unassigned):
+        raise ValueError("invalid scope")
+    view = inspect_peer(cfg, peer)
+    if view["state"] != "current":
+        return view
+    data = view["reference_only"]
+    if project is not None and project not in data["projects"]:
+        raise ValueError("unknown project")
+    matches = []
+    for index, note in enumerate(data["notes"], 1):
+        if (project is not None or unassigned) and note["project"] != project:
+            continue
+        if query.casefold() in note["text"].casefold():
+            matches.append(dict(position=index, **note))
+    return dict(state="current", checksum=view["checksum"], reference_only=matches)
+
+
 def verify(cfg, peer, expected):
     import re
 

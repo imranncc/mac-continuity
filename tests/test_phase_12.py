@@ -24,3 +24,12 @@ class Phase12(Workspace):
         )
         rows = find(self.reader, "oak", "review", role="user")["reference_only"]
         self.assertEqual([r["position"] for r in rows], [2])
+
+    def test_positions(self):
+        from support import issue_fixture
+
+        issue_fixture(
+            self, notes=[dict(role="memory", project="map", text="Fictional draft")]
+        )
+        result = self.call("find", "oak", "draft", "--positions", right=True)
+        self.assertEqual(result["reference_only"], [dict(position=1, role="memory")])

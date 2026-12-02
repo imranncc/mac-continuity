@@ -21,3 +21,11 @@ Text exported by different tools may use decomposed accents.
 Case folding alone misses canonically equivalent text.
 
 Find an accented term supplied in decomposed form and preserve the original text.
+
+## 12.03 · Separate a user request from a matching assistant reply
+
+A reply that quotes a request can look like authorization.
+
+A plain text search has no way to separate the author of a matching phrase.
+
+Select only user rows from a repeated phrase and preserve their original positions.

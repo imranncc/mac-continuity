@@ -52,6 +52,7 @@ def main():
     search = commands.add_parser("find", help="search a current peer snapshot")
     search.add_argument("peer")
     search.add_argument("query")
+    search.add_argument("--role", choices=["user", "assistant", "memory", "handoff"])
     scope = search.add_mutually_exclusive_group()
     scope.add_argument("--project")
     scope.add_argument("--unassigned", action="store_true")
@@ -143,7 +144,9 @@ def main():
     if args.command == "status":
         return status(cfg, args.peers)
     if args.command == "find":
-        return find(cfg, args.peer, args.query, args.project, args.unassigned)
+        return find(
+            cfg, args.peer, args.query, args.project, args.unassigned, args.role
+        )
     if args.command == "bookmarks":
         return bookmarks()
     if args.command == "register":

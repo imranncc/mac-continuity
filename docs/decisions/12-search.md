@@ -37,3 +37,11 @@ A reader can choose a relevant turn before exposing it on screen.
 Normal search echoes every matching note and project name.
 
 Match a project note using positions mode. Preserve only the row number and author role.
+
+## 12.05 · Pin a numbered conversation result to the searched snapshot
+
+A new delivery may reuse a position for different text.
+
+Opening by index alone can reveal an unrelated private message.
+
+Replace note one after searching. Refuse its old receipt and reject position zero.

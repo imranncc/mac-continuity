@@ -33,3 +33,19 @@ class Phase12(Workspace):
         )
         result = self.call("find", "oak", "draft", "--positions", right=True)
         self.assertEqual(result["reference_only"], [dict(position=1, role="memory")])
+
+    def test_turn(self):
+        from continuity.receive import read_turn
+
+        from support import issue_fixture
+
+        old = issue_fixture(self, notes=[dict(role="user", project=None, text="first")])
+        new = issue_fixture(
+            self, notes=[dict(role="user", project=None, text="second")]
+        )
+        for key, pos in [(old, 1), (new, 0)]:
+            with self.assertRaises(ValueError):
+                read_turn(self.reader, "oak", key, pos)
+        self.assertEqual(
+            read_turn(self.reader, "oak", new, 1)["reference_only"]["text"], "second"
+        )

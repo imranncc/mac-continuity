@@ -177,3 +177,13 @@ def deadlines(cfg, peers):
         else:
             result[peer] = dict(state=row["state"])
     return result
+
+
+def read_turn(cfg, peer, expected, position):
+    view = inspect_peer(cfg, peer)
+    if view["state"] != "current" or view["checksum"] != expected:
+        raise ValueError("search result changed")
+    notes = view["reference_only"]["notes"]
+    if not 1 <= position <= len(notes):
+        raise ValueError("missing position")
+    return dict(position=position, reference_only=notes[position - 1])

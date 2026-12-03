@@ -131,3 +131,19 @@ def local_roots(peer, project):
         if any(state != "present" for state in health()[key]):
             raise ValueError("local root unavailable")
         return dict(local=bookmarks()[key])
+
+
+def checkpoint(revision):
+    from .context import digest
+
+    with lock("bookmarks.lock"):
+        current = bookmarks()
+        if digest(encode(current)) != revision:
+            raise ValueError("stale revision")
+        path = private_dir() / ("checkpoint-" + revision + ".json")
+        if path.exists() or path.is_symlink():
+            if read(path).encode() != encode(current):
+                raise ValueError("checkpoint conflict")
+            return dict(created=False)
+        replace(path, current)
+        return dict(created=True)

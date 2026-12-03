@@ -27,3 +27,13 @@ class Phase13(Workspace):
         self.folder.symlink_to(self.other)
         with self.assertRaises(ValueError):
             local_roots("oak", "map")
+
+    def test_backup(self):
+        from continuity.bookmarks import checkpoint, inventory_saved
+        from continuity.store import private_dir
+
+        key = inventory_saved()["revision"]
+        self.assertTrue(checkpoint(key)["created"])
+        self.assertFalse(checkpoint(key)["created"])
+        self.assertEqual(len(list(private_dir().glob("checkpoint-*"))), 1)
+        self.assertFalse(list(self.hub.iterdir()))

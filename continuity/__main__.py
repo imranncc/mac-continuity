@@ -7,6 +7,7 @@ import sys
 
 from .bookmarks import (
     bookmarks,
+    checkpoint,
     compare,
     forget,
     inventory_saved,
@@ -132,6 +133,10 @@ def main():
     local = commands.add_parser("local", help="privately print one verified bookmark")
     local.add_argument("peer")
     local.add_argument("project")
+    snap = commands.add_parser(
+        "checkpoint", help="save a private copy of the reviewed bookmarks"
+    )
+    snap.add_argument("revision")
     args = parser.parse_args()
     if args.command == "run":
         run(args.argv, args.mac_checks, args.reuse)
@@ -159,6 +164,8 @@ def main():
         return local_health()
     if args.command == "local":
         return local_roots(args.peer, args.project)
+    if args.command == "checkpoint":
+        return checkpoint(args.revision)
     cfg = load(args.config)
     if args.command == "report":
         from .receive import report

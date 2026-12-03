@@ -5,7 +5,14 @@ import json
 import subprocess
 import sys
 
-from .bookmarks import bookmarks, compare, forget, inventory_saved, register
+from .bookmarks import (
+    bookmarks,
+    compare,
+    forget,
+    inventory_saved,
+    local_roots,
+    register,
+)
 from .bookmarks import health as local_health
 from .config import diagnose, inventory, load
 from .context import preview, summary
@@ -122,6 +129,9 @@ def main():
     turn.add_argument("position", type=int)
     turn.add_argument("--checksum", required=True)
     commands.add_parser("local-status", help="check bookmark availability offline")
+    local = commands.add_parser("local", help="privately print one verified bookmark")
+    local.add_argument("peer")
+    local.add_argument("project")
     args = parser.parse_args()
     if args.command == "run":
         run(args.argv, args.mac_checks, args.reuse)
@@ -147,6 +157,8 @@ def main():
         return busy()
     if args.command == "local-status":
         return local_health()
+    if args.command == "local":
+        return local_roots(args.peer, args.project)
     cfg = load(args.config)
     if args.command == "report":
         from .receive import report

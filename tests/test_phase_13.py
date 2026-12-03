@@ -13,3 +13,17 @@ class Phase13(Workspace):
         self.assertEqual(
             self.call("local-status"), {"oak/map": ["missing", "occupied", "present"]}
         )
+
+    def test_one_root(self):
+        from continuity.bookmarks import local_roots
+        from continuity.store import private_dir, replace
+
+        replace(
+            private_dir() / "bookmarks.json",
+            {"oak/map": [str(self.folder)], "oak/else": [str(self.other)]},
+        )
+        self.assertEqual(local_roots("oak", "map"), {"local": [str(self.folder)]})
+        self.folder.rmdir()
+        self.folder.symlink_to(self.other)
+        with self.assertRaises(ValueError):
+            local_roots("oak", "map")

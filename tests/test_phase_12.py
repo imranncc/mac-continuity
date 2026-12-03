@@ -49,3 +49,29 @@ class Phase12(Workspace):
         self.assertEqual(
             read_turn(self.reader, "oak", new, 1)["reference_only"]["text"], "second"
         )
+
+    def test_stdin(self):
+        import json
+        import subprocess
+        import sys
+
+        from support import issue_fixture
+
+        issue_fixture(self, notes=[dict(role="user", project=None, text="bluebell")])
+        result = subprocess.check_output(
+            [
+                sys.executable,
+                "-B",
+                "-m",
+                "continuity",
+                str(self.right),
+                "find",
+                "oak",
+                "--stdin",
+                "--positions",
+            ],
+            input=b"bluebell\n",
+            timeout=10,
+        )
+        self.assertNotIn(b"bluebell", result)
+        self.assertEqual(json.loads(result)["reference_only"][0]["position"], 1)

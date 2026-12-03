@@ -51,7 +51,10 @@ def main():
     health.add_argument("peers", nargs="+")
     search = commands.add_parser("find", help="search a current peer snapshot")
     search.add_argument("peer")
-    search.add_argument("query")
+    search.add_argument("query", nargs="?")
+    search.add_argument(
+        "--stdin", action="store_true", help="read a query from private standard input"
+    )
     search.add_argument("--positions", action="store_true")
     search.add_argument("--role", choices=["user", "assistant", "memory", "handoff"])
     scope = search.add_mutually_exclusive_group()
@@ -151,10 +154,15 @@ def main():
     if args.command == "status":
         return status(cfg, args.peers)
     if args.command == "find":
+        if args.stdin == (args.query is not None):
+            raise ValueError("provide exactly one query source")
+        query = sys.stdin.readline(1025).rstrip("\n") if args.stdin else args.query
+        if len(query) > 1024:
+            raise ValueError("query too long")
         return find(
             cfg,
             args.peer,
-            args.query,
+            query,
             args.project,
             args.unassigned,
             args.role,

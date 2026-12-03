@@ -100,3 +100,26 @@ def compare(cfg, peer, project):
     paths = [str(locate(cfg, r)) for r in view["reference_only"]["projects"][project]]
     old = bookmarks().get(key)
     return dict(state="new" if old is None else "same" if old == paths else "moved")
+
+
+def health():
+    from pathlib import Path
+
+    result = {}
+    for name, paths in bookmarks().items():
+        states = []
+        for value in paths:
+            path = Path(value)
+            try:
+                if path.is_symlink() or path.resolve() != path:
+                    states.append("redirected")
+                elif path.is_dir():
+                    states.append("present")
+                elif path.exists():
+                    states.append("occupied")
+                else:
+                    states.append("missing")
+            except (RuntimeError, OSError):
+                states.append("unavailable")
+        result[name] = states
+    return result

@@ -223,3 +223,19 @@ def discard(checkpoint_id):
             raise ValueError("preserve damaged checkpoint")
         path.unlink()
         return dict(discarded=True)
+
+
+def overlaps():
+    entries = [
+        (name, Path(value)) for name, paths in bookmarks().items() for value in paths
+    ]
+    result = []
+    for i, (first, left) in enumerate(entries):
+        for second, right in entries[i + 1 :]:
+            if left.is_symlink() or right.is_symlink():
+                continue
+            if left.is_dir() and right.is_dir() and left.samefile(right):
+                result.append([first, second, "same"])
+            elif left in right.parents or right in left.parents:
+                result.append([first, second, "nested"])
+    return result

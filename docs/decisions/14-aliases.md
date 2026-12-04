@@ -29,3 +29,11 @@ A name can survive the disappearance of its project.
 Using the replacement file as a valid directory identity can conceal a broken registration.
 
 An occupied earlier bookmark must stop registration while a truly absent one remains recoverable.
+
+## 14.04 · Report nested workspaces separately from duplicate folders
+
+A monorepo and an intentional subproject can coexist.
+
+Rejecting every prefix overlap treats independent subprojects as duplicate registrations.
+
+Report a parent and child as nested while reporting an identical directory as the same. Omit the paths.

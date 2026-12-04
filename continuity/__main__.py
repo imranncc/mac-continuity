@@ -13,6 +13,7 @@ from .bookmarks import (
     forget,
     inventory_saved,
     local_roots,
+    overlaps,
     register,
     restore,
 )
@@ -148,6 +149,7 @@ def main():
         "discard", help="delete one verified private backup"
     )
     discard_cmd.add_argument("checkpoint")
+    commands.add_parser("overlaps", help="list shared and nested bookmark identities")
     args = parser.parse_args()
     if args.command == "run":
         run(args.argv, args.mac_checks, args.reuse)
@@ -181,6 +183,8 @@ def main():
         return restore(args.checkpoint, args.revision)
     if args.command == "discard":
         return discard(args.checkpoint)
+    if args.command == "overlaps":
+        return overlaps()
     cfg = load(args.config)
     if args.command == "report":
         from .receive import report

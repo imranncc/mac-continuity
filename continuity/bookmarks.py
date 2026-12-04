@@ -1,9 +1,30 @@
 """Keep local project references separate from application databases."""
 
+from pathlib import Path
+
 from .config import LIMIT, label, locate, read
 from .context import encode
 from .receive import inspect_peer
 from .store import lock, private_dir, replace
+
+
+def conflicts(paths, groups):
+    """Compare directory identities even on case-insensitive volumes."""
+    seen = set()
+    for group in groups:
+        for entry in group:
+            try:
+                info = Path(entry).stat()
+            except FileNotFoundError:
+                continue
+            seen.add((info.st_dev, info.st_ino))
+    for entry in paths:
+        info = Path(entry).stat()
+        identity = (info.st_dev, info.st_ino)
+        if identity in seen:
+            return True
+        seen.add(identity)
+    return False
 
 
 def register(cfg, peer, project, checksum):
@@ -25,7 +46,7 @@ def register(cfg, peer, project, checksum):
         paths = [str(path) for path in resolved]
         if saved.get(key) == paths:
             return dict(state="unchanged")
-        if key in saved or any(set(paths).intersection(old) for old in saved.values()):
+        if key in saved or conflicts(paths, saved.values()):
             raise ValueError("conflicting registration")
         saved[key] = paths
         if len(encode(saved)) > LIMIT:

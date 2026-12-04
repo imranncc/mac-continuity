@@ -43,3 +43,11 @@ class Phase14(Workspace):
         with self.assertRaises(ValueError):
             restore(key, inventory_saved()["revision"])
         self.assertEqual(bookmarks(), {})
+
+    def test_old_link(self):
+        from continuity.bookmarks import conflicts
+
+        redirect = self.home / "redirect"
+        redirect.symlink_to(self.other)
+        with self.assertRaises(ValueError):
+            conflicts([str(self.folder)], [[str(redirect)]])

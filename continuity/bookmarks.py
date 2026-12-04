@@ -13,6 +13,8 @@ def conflicts(paths, groups):
     seen = set()
     for group in groups:
         for entry in group:
+            if Path(entry).is_symlink():
+                raise ValueError("existing bookmark redirected")
             try:
                 info = Path(entry).stat()
             except FileNotFoundError:

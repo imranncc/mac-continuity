@@ -30,3 +30,16 @@ class Phase14(Workspace):
             },
         )
         self.assertEqual([r[-1] for r in overlaps()], ["nested", "nested", "same"])
+
+    def test_restore_alias(self):
+        from continuity.bookmarks import bookmarks, checkpoint, inventory_saved, restore
+        from continuity.store import private_dir, replace
+
+        p = private_dir() / "bookmarks.json"
+        replace(p, {"oak/a": [str(self.folder)], "oak/b": [str(self.folder)]})
+        key = inventory_saved()["revision"]
+        checkpoint(key)
+        replace(p, {})
+        with self.assertRaises(ValueError):
+            restore(key, inventory_saved()["revision"])
+        self.assertEqual(bookmarks(), {})

@@ -37,3 +37,11 @@ A monorepo and an intentional subproject can coexist.
 Rejecting every prefix overlap treats independent subprojects as duplicate registrations.
 
 Report a parent and child as nested while reporting an identical directory as the same. Omit the paths.
+
+## 14.05 · Apply current identity rules to older checkpoints
+
+Restoring data can reintroduce aliases that current registration rejects.
+
+Checking the digest alone preserves bytes without validating the new volume layout.
+
+An intact checkpoint with two names for one folder must not replace the current map.

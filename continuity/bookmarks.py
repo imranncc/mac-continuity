@@ -17,8 +17,12 @@ def conflicts(paths, groups):
                 info = Path(entry).stat()
             except FileNotFoundError:
                 continue
+            if not Path(entry).is_dir():
+                raise ValueError("review occupied bookmark")
             seen.add((info.st_dev, info.st_ino))
     for entry in paths:
+        if not Path(entry).is_dir():
+            raise ValueError("directory vanished")
         if Path(entry).resolve() != Path(entry):
             raise ValueError("changed directory")
         info = Path(entry).stat()

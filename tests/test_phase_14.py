@@ -9,3 +9,10 @@ class Phase14(Workspace):
         self.folder.symlink_to(self.other)
         with self.assertRaises(ValueError):
             conflicts([str(self.folder)], [])
+
+    def test_occupied(self):
+        from continuity.bookmarks import conflicts
+
+        with self.assertRaises(ValueError):
+            conflicts([str(self.folder)], [[str(self.note)]])
+        self.assertFalse(conflicts([str(self.folder)], [[str(self.home / "absent")]]))

@@ -37,3 +37,11 @@ A mistaken removal can leave an offline user without a trusted location.
 A single mutable backup allows a repeated command to erase the original evidence.
 
 Save the same revision twice. The second call must preserve the first file and the exchange must remain empty.
+
+## 13.05 · Restore an intact checkpoint only over reviewed local state
+
+Recovery must check both the source backup and the state it will replace.
+
+A valid backup alone is insufficient if another process has registered new projects.
+
+Checkpoint a project, remove it and reject the obsolete revision. Restore with the current revision and verify the original location.

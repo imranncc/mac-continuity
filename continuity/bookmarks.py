@@ -147,3 +147,35 @@ def checkpoint(revision):
             return dict(created=False)
         replace(path, current)
         return dict(created=True)
+
+
+def restore(checkpoint_id, revision):
+    import re
+    from pathlib import Path
+
+    from .config import parse
+    from .context import digest
+
+    if not re.fullmatch("[0-9a-f]{64}", checkpoint_id):
+        raise ValueError("invalid checkpoint name")
+    with lock("bookmarks.lock"):
+        current = bookmarks()
+        if digest(encode(current)) != revision:
+            raise ValueError("changed local state")
+        path = private_dir() / ("checkpoint-" + checkpoint_id + ".json")
+        content = read(path)
+        if digest(content.encode()) != checkpoint_id:
+            raise ValueError("checkpoint mismatch")
+        previous = parse(content)
+        for key, paths in previous.items():
+            owner, project = key.split("/")
+            label(owner)
+            label(project)
+            if not isinstance(paths, list) or not paths:
+                raise ValueError("bad checkpoint")
+            for value in paths:
+                directory = Path(value)
+                if directory.resolve() != directory or not directory.is_dir():
+                    raise ValueError("review directory")
+        replace(private_dir() / "bookmarks.json", previous)
+        return dict(restored=len(previous))

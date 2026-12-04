@@ -67,6 +67,29 @@ python3 -B -m continuity ../reader.json init --peer elm --hub ../exchange --base
 
 The generator resolves directories from the current working directory and stores paths only in the private config. It refuses to overwrite a file. Edit the empty inputs list before sharing notes.
 
+## Rehearse delayed delivery
+
+Run `python3 -B examples/delivery.py` to use **two** temporary exchange folders. The demo makes one explicit copy per delivery. It also checks the previous receipt, registers the project, searches its handoff and publishes a reply. Expect four lines.
+
+```text
+missing
+Bridge closed
+Bridge reopened
+Map updated
+```
+
+A current result can still be an older version awaiting replacement. For time-sensitive work, compare the writer's receipt with the local checksum. When a new preview reports an existing `previous` checksum, verify it separately and add `--previous CHECKSUM` to publish. Never substitute an unexpected receipt to force a write.
+
+On the reader, check an expected alias without printing notes. Search a project or unassigned context with a harmless term that can remain in shell history.
+
+```sh
+python3 -B -m continuity ../reader.json status oak
+python3 -B -m continuity ../reader.json find oak bridge --project atlas
+python3 -B -m continuity ../reader.json find oak legend --unassigned
+```
+
+Explore the [setup](docs/decisions/08-setup.md), [input checks](docs/decisions/09-selection.md), [replacement rule](docs/decisions/10-replacement.md), [status output](docs/decisions/11-status.md), [search scope](docs/decisions/12-search.md), [offline access](docs/decisions/13-offline.md), [directory identity](docs/decisions/14-aliases.md) and [delivery rehearsal](docs/decisions/15-delivery.md).
+
 ### Local safety checks
 
 Use `diagnose` for root status and `summary` for message counts before opening a private preview. After a lost write response use `receipt` on the writer. On the reader run `verify PEER CHECKSUM` using a separately supplied checksum. A matched result applies to the checked snapshot only.
@@ -90,3 +113,4 @@ Use `compare PEER PROJECT` to detect a moved bookmark. The account-local command
 - [12 · Find project and unassigned notes in a current handoff](docs/decisions/12-search.md)
 - [13 · Read saved bookmarks while the exchange is offline](docs/decisions/13-offline.md)
 - [14 · Detect duplicate bookmark directories by filesystem identity](docs/decisions/14-aliases.md)
+- [15 · Rehearse a delayed update and a reply across separate folders](docs/decisions/15-delivery.md)

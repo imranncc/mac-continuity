@@ -21,3 +21,11 @@ A delayed file provider may write a temporary copy before switching versions.
 Writing into the live target destroys the last readable note on interruption.
 
 Stop midway through the copy. The old target must remain readable and no temporary directory should survive.
+
+## 15.03 · Simulate a damaged note and a clean retransmission
+
+An invalid transfer must remain distinguishable from a missing one.
+
+A reader that only decodes JSON can accept a changed note with the earlier checksum.
+
+Change one character on the receiving side. Expect invalid, then current after redelivery from the unchanged writer.

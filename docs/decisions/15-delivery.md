@@ -29,3 +29,11 @@ An invalid transfer must remain distinguishable from a missing one.
 A reader that only decodes JSON can accept a changed note with the earlier checksum.
 
 Change one character on the receiving side. Expect invalid, then current after redelivery from the unchanged writer.
+
+## 15.04 · Replay expiry boundaries without changing the computer clock
+
+A clock change on one peer can expose old work or suppress a valid note.
+
+Waiting on wall time makes exact lifetime checks unreliable.
+
+At one second early, issuance, the lifetime boundary and one second beyond it, compare both state and text visibility with the expected transcript.

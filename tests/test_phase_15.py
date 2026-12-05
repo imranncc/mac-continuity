@@ -20,3 +20,18 @@ class Phase15(Workspace):
         self.reader["hub"] = self.other
         issue_fixture(self, notes=[dict(text="Open", project=None, role="user")])
         self.assertEqual(damage_trial(self.cfg, self.reader), ["invalid", "current"])
+
+    def test_clock_matrix(self):
+        from pathlib import Path
+
+        from continuity.store import receipt
+        from examples.provider import elapsed_states
+
+        from support import issue_fixture
+
+        issue_fixture(self)
+        states = elapsed_states(self.reader, "oak", receipt(self.cfg)["issued"])
+        actual = [
+            state + (" visible" if visible else " hidden") for state, visible in states
+        ]
+        self.assertEqual(actual, Path("examples/expiry.txt").read_text().splitlines())

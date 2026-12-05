@@ -44,3 +44,17 @@ def damage_trial(cfg, reader):
     broken = status(reader, [peer])[peer]["state"]
     deliver(cfg["hub"], reader["hub"], peer)
     return [broken, status(reader, [peer])[peer]["state"]]
+
+
+def elapsed_states(reader, peer, issued):
+    from unittest.mock import patch
+
+    from continuity.receive import inspect_peer
+
+    times = (issued - 1, issued, issued + reader["ttl"], issued + reader["ttl"] + 1)
+    states = []
+    for now in times:
+        with patch("time.time", return_value=now):
+            view = inspect_peer(reader, peer)
+        states.append([view["state"], "reference_only" in view])
+    return states

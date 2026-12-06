@@ -35,3 +35,12 @@ class Phase15(Workspace):
             state + (" visible" if visible else " hidden") for state, visible in states
         ]
         self.assertEqual(actual, Path("examples/expiry.txt").read_text().splitlines())
+
+    def test_writer_race(self):
+        from continuity.context import preview
+        from examples.provider import competing_writer
+
+        key = preview(self.cfg)["approval"]
+        self.assertEqual(competing_writer(self.config, key), "deferred")
+        self.assertFalse(list(self.hub.iterdir()))
+        self.assertEqual(self.call("publish", "--approve", key)["published"], "oak")

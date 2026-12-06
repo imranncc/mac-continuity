@@ -37,3 +37,11 @@ A clock change on one peer can expose old work or suppress a valid note.
 Waiting on wall time makes exact lifetime checks unreliable.
 
 At one second early, issuance, the lifetime boundary and one second beyond it, compare both state and text visibility with the expected transcript.
+
+## 15.05 · Exercise two processes competing for the writer lock
+
+The lock must coordinate independent interpreters using the same home.
+
+A process-local mutex would let the second writer through.
+
+A foreground child must defer while the parent holds the publication lock. A subsequent fresh process must succeed.

@@ -106,3 +106,13 @@ def split_accounts(other_config, approval):
             text=True,
         )
     return json.loads(result)["published"]
+
+
+def out_of_order(reader, peer, expected, versions):
+    from continuity.receive import verify
+
+    states = []
+    for directory in versions:
+        deliver(directory, reader["hub"], peer)
+        states.append(verify(reader, peer, expected)["state"])
+    return states

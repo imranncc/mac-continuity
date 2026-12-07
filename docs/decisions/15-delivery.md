@@ -53,3 +53,11 @@ The workload boundary is the local account.
 A single global lock would block a different account, while a shared bookmark directory would mix private paths.
 
 Hold the first home lock and publish from a second synthetic home. Both must have distinct lock inodes and only the second peer should publish.
+
+## 15.07 · Detect an older snapshot arriving after the expected one
+
+A valid recent file can still be the wrong version after a provider replay.
+
+Checking only the timestamp allows a later delivery to undo a newer handoff.
+
+Deliver new, old and new snapshots under the same clock. The independently supplied receipt must report matched, different and matched.

@@ -62,3 +62,22 @@ class Phase15(Workspace):
         b = self.other / ".workspace-continuity/publish.lock"
         self.assertFalse(a.samefile(b))
         self.assertEqual([p.name for p in self.hub.iterdir()], ["elm.continuity.json"])
+
+    def test_rollback(self):
+        from unittest.mock import patch
+
+        from examples.provider import deliver, out_of_order
+
+        from support import issue_fixture
+
+        old = self.root / "old"
+        old.mkdir()
+        self.reader["hub"] = self.other
+        with patch("time.time", return_value=100):
+            issue_fixture(self)
+            deliver(self.hub, old, "oak")
+            key = issue_fixture(
+                self, notes=[dict(role="user", project=None, text="changed")]
+            )
+            result = out_of_order(self.reader, "oak", key, [self.hub, old, self.hub])
+        self.assertEqual(result, ["matched", "different", "matched"])

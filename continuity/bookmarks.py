@@ -40,7 +40,7 @@ def register(cfg, peer, project, checksum):
     return dict(state="registered" if result["added"] else "unchanged")
 
 
-def reconcile(cfg, peer, checksum, project=None, dry_run=False):
+def reconcile(cfg, peer, checksum, project=None, dry_run=False, only=None):
     """Commit all ready roots together after validating the entire batch."""
     with lock("bookmarks.lock"):
         view = inspect_peer(cfg, peer)
@@ -50,6 +50,10 @@ def reconcile(cfg, peer, checksum, project=None, dry_run=False):
         if project is not None and states.get(label(project)) != "ready":
             raise ValueError("project unavailable")
         names = [project] if project is not None else sorted(states)
+        if only is not None:
+            if not only or len(set(only)) != len(only) or not set(only) <= set(names):
+                raise ValueError("invalid project subset")
+            names = sorted(only)
         saved = bookmarks()
         result = dict(added=[], unchanged=[], waiting=[])
         for name in names:

@@ -15,3 +15,22 @@ class Phase16(Workspace):
         self.assertEqual(
             reconcile(self.reader, "oak", key)["added"], result["would_add"]
         )
+
+    def test_subset(self):
+        from continuity.bookmarks import bookmarks, reconcile
+
+        from support import issue_fixture
+
+        for folder in ["Trails", "Cove"]:
+            (self.other / "desk" / folder).mkdir()
+        key = issue_fixture(
+            self,
+            projects={
+                "map": [self.item],
+                "water": [dict(base="desk", relative="Cove")],
+            },
+        )
+        with self.assertRaises(ValueError):
+            reconcile(self.reader, "oak", key, only=["unknown"])
+        reconcile(self.reader, "oak", key, only=["water"])
+        self.assertEqual(list(bookmarks()), ["oak/water"])

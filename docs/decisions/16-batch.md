@@ -21,3 +21,11 @@ A full catalog can contain projects the operator did not intend to adopt.
 Blind batch registration gives no chance to inspect ready candidates.
 
 Compare the dry-run candidate set to the actual additions and require an empty bookmark map before acceptance.
+
+## 16.03 · Restrict a batch to explicitly named projects
+
+One catalog may span unrelated workspaces.
+
+Treating a misspelled filter as an empty selection could import every project.
+
+Reject an unknown alias, then register only the requested folder from two available projects.

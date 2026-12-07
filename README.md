@@ -90,6 +90,12 @@ python3 -B -m continuity ../reader.json find oak legend --unassigned
 
 Explore the [setup](docs/decisions/08-setup.md), [input checks](docs/decisions/09-selection.md), [replacement rule](docs/decisions/10-replacement.md), [status output](docs/decisions/11-status.md), [search scope](docs/decisions/12-search.md), [offline access](docs/decisions/13-offline.md), [directory identity](docs/decisions/14-aliases.md) and [delivery rehearsal](docs/decisions/15-delivery.md).
 
+## Pick up a whole project catalog
+
+Inspect the writer first. When you want every available project in that snapshot, run `python3 -B -m continuity ../reader.json reconcile oak --checksum CHECKSUM` with its verified receipt. The result groups project aliases under added, unchanged and waiting. Repeat after a folder arrives. Review a new snapshot before accepting its new checksum. A root collision stops the entire write. Use register for one project instead. Neither command copies project files or edits an AI application's sidebar.
+
+See the [batch decision](docs/decisions/16-batch.md).
+
 ### Local safety checks
 
 Use `diagnose` for root status and `summary` for message counts before opening a private preview. After a lost write response use `receipt` on the writer. On the reader run `verify PEER CHECKSUM` using a separately supplied checksum. A matched result applies to the checked snapshot only.
@@ -114,3 +120,4 @@ Use `compare PEER PROJECT` to detect a moved bookmark. The account-local command
 - [13 · Read saved bookmarks while the exchange is offline](docs/decisions/13-offline.md)
 - [14 · Detect duplicate bookmark directories by filesystem identity](docs/decisions/14-aliases.md)
 - [15 · Rehearse a delayed update and a reply across separate folders](docs/decisions/15-delivery.md)
+- [16 · Register ready projects from one reviewed catalog](docs/decisions/16-batch.md)

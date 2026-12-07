@@ -44,3 +44,21 @@ class Phase15(Workspace):
         self.assertEqual(competing_writer(self.config, key), "deferred")
         self.assertFalse(list(self.hub.iterdir()))
         self.assertEqual(self.call("publish", "--approve", key)["published"], "oak")
+
+    def test_accounts(self):
+        import json
+
+        from continuity.config import load
+        from continuity.context import preview
+        from examples.provider import split_accounts
+
+        (self.other / "desk/Trails").mkdir()
+        spec = dict(self.spec, peer="elm", bases={"desk": "desk"})
+        self.right.write_text(json.dumps(spec))
+        self.assertEqual(
+            split_accounts(self.right, preview(load(self.right))["approval"]), "elm"
+        )
+        a = self.home / ".workspace-continuity/publish.lock"
+        b = self.other / ".workspace-continuity/publish.lock"
+        self.assertFalse(a.samefile(b))
+        self.assertEqual([p.name for p in self.hub.iterdir()], ["elm.continuity.json"])

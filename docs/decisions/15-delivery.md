@@ -45,3 +45,11 @@ The lock must coordinate independent interpreters using the same home.
 A process-local mutex would let the second writer through.
 
 A foreground child must defer while the parent holds the publication lock. A subsequent fresh process must succeed.
+
+## 15.06 · Verify independent writer locks across synthetic homes
+
+The workload boundary is the local account.
+
+A single global lock would block a different account, while a shared bookmark directory would mix private paths.
+
+Hold the first home lock and publish from a second synthetic home. Both must have distinct lock inodes and only the second peer should publish.

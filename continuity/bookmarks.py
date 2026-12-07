@@ -40,7 +40,7 @@ def register(cfg, peer, project, checksum):
     return dict(state="registered" if result["added"] else "unchanged")
 
 
-def reconcile(cfg, peer, checksum, project=None):
+def reconcile(cfg, peer, checksum, project=None, dry_run=False):
     """Commit all ready roots together after validating the entire batch."""
     with lock("bookmarks.lock"):
         view = inspect_peer(cfg, peer)
@@ -69,6 +69,12 @@ def reconcile(cfg, peer, checksum, project=None):
                 raise ValueError("conflicting registration")
             saved[key] = paths
             result["added"].append(name)
+        if dry_run:
+            return dict(
+                would_add=result["added"],
+                unchanged=result["unchanged"],
+                waiting=result["waiting"],
+            )
         if result["added"]:
             if len(encode(saved)) > LIMIT:
                 raise ValueError("bookmark limit")

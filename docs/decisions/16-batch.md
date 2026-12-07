@@ -13,3 +13,11 @@ Start with two projects and one missing directory. After it appears only that pr
 Compare the saved local directories with the intended workspaces before opening them.
 
 [Earlier decision](15-delivery.md)
+
+## 16.02 · Preview catalog additions without writing bookmarks
+
+A full catalog can contain projects the operator did not intend to adopt.
+
+Blind batch registration gives no chance to inspect ready candidates.
+
+Compare the dry-run candidate set to the actual additions and require an empty bookmark map before acceptance.

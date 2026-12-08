@@ -206,6 +206,9 @@ def restore(checkpoint_id, revision):
                 directory = Path(value)
                 if directory.resolve() != directory or not directory.is_dir():
                     raise ValueError("review directory")
+        paths = [value for group in previous.values() for value in group]
+        if conflicts(paths, []):
+            raise ValueError("checkpoint aliases")
         replace(private_dir() / "bookmarks.json", previous)
         return dict(restored=len(previous))
 

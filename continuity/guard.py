@@ -26,6 +26,8 @@ def admit(read=probe, reuse=None):
         for d in group
         if d["state"] != "Shutdown"
     ]
+    if reuse and not active:
+        raise ValueError("requested device not active")
     if active and (not reuse or active != [reuse]):
         raise ValueError("busy simulator")
 

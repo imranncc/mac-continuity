@@ -21,3 +21,11 @@ A file can arrive before any of its projects have been registered.
 The expected checksum establishes only delivery, even when every folder exists.
 
 Observe a matched receipt and one new project, reconcile it, then require one unchanged mapping in a fresh process.
+
+## 17.03 · Bound catalog acceptance to two snapshot reads
+
+A large project list should not reparse its entire payload once per project.
+
+A per-project read loop makes cost grow quadratically and can mix versions.
+
+Count the reads for forty unavailable projects. Require two observations and discard results if the closing state changed.

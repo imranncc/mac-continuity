@@ -1,6 +1,7 @@
 """Local acceptance checks. No background work or synchronization."""
 
-from .bookmarks import compare
+from .bookmarks import bookmarks
+from .config import locate
 from .receive import inspect_peer
 
 
@@ -11,11 +12,20 @@ def acceptance(cfg, peer, checksum):
     if checksum != view["checksum"]:
         return dict(state="different")
     counts = {}
-    for name in view["availability"]:
-        state = compare(cfg, peer, name)
-        key = state["state"]
+    saved = bookmarks()
+    for name, state in view["availability"].items():
+        key = state
+        if state == "ready":
+            roots = view["reference_only"]["projects"][name]
+            paths = [str(locate(cfg, root)) for root in roots]
+            old = saved.get(peer + "/" + name)
+            key = "new" if old is None else "same" if old == paths else "moved"
         counts[key] = counts.get(key, 0) + 1
     final = inspect_peer(cfg, peer)
-    if final.get("checksum") != checksum:
+    if (
+        final.get("checksum") != checksum
+        or bookmarks() != saved
+        or final.get("availability") != view["availability"]
+    ):
         return dict(state="changed")
     return dict(state="matched", registration=counts)

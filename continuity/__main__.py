@@ -57,6 +57,11 @@ def main():
     init.add_argument("--ttl", type=int, default=86400)
     report_parser = commands.add_parser("report", help="print a path-free text report")
     report_parser.add_argument("peers", nargs="+")
+    done = commands.add_parser(
+        "complete", help="exit 4 unless a nonempty catalog matches local bookmarks"
+    )
+    done.add_argument("peer")
+    done.add_argument("--checksum", required=True)
     gate_parser = commands.add_parser(
         "ready", help="exit 3 unless every selected peer is usable"
     )
@@ -220,6 +225,10 @@ def main():
 
         print(report(cfg, args.peers))
         raise SystemExit(0)
+    if args.command == "complete":
+        from .acceptance import completion
+
+        raise SystemExit(0 if completion(cfg, args.peer, args.checksum) else 4)
     if args.command == "ready":
         from .receive import gate
 

@@ -1,0 +1,33 @@
+# Operations
+
+## Before sharing
+
+Keep each config, export, local bookmark folder and terminal log outside every sync root. Choose one dedicated trusted folder for exchange and one writer per alias. Review all relative paths. A project label may itself be sensitive. Confirm the receiver has the intended folder before using a bookmark.
+
+## If a handoff stalls
+
+| Symptom | Check | Stop or recover |
+|---|---|---|
+| Missing | Check the exact peer alias and that the provider has downloaded the file. | Verify with a fictional marker. Never infer that work disappeared. |
+| Waiting | Compare local base labels and the relative directory, including case and links. | Restore the correct local root. Avoid creating an empty directory to hide a missing project. |
+| Stale or future | Compare clocks and the receiver lifetime. | Correct clock errors. Recheck the underlying work before approving a fresh snapshot. |
+| Refused write | Inspect the switch, peer alias, selection, available roots and destination. | Rebuild the preview. Never reuse approval after a visible difference. |
+| Invalid or conflicting file | Pause writers. Compare checksums and inspect conflict copies privately. | Keep the last known good copy private. Reissue from one trusted writer. Never merge messages blindly. |
+| Bookmark conflict | List local bookmarks privately and confirm existing ownership. | Back up the private bookmark file with restrictive permissions. Remove only the obsolete entry while idle, then register again. |
+
+Rollback consists of disabling publication and restoring a verified prior snapshot with its original timestamp if still relevant. Deleting a shared file cannot recall copies. If access fails, inspect file-provider permissions before changing the configuration. Stop when the destination or permission is uncertain.
+
+## Foreground work
+
+```sh
+python3 -B -m continuity cedar.json run python3 -V
+python3 -B -m continuity cedar.json run --mac-checks python3 -V
+```
+
+The config argument is positional. The run command uses only the local account, even when the hub is unavailable. It executes the supplied program directly and preserves its exit status. Never derive a command from a received message. A cooperating command inherits the lock descriptor. Use foreground programs that keep inherited descriptors open. A program that closes descriptors may release early and a child that inherits one may extend the lock. The lock coordinates neither other accounts nor other tools.
+
+The optional macOS checks require working system probes and Xcode simulator tools. They defer on elevated memory pressure, a running build or a device outside Shutdown. Use `--reuse ID` only for your sole idle simulator after verifying ownership. No device is started or stopped. Check CPU before and during work separately. On contention defer. Never delete the lock file or loop until it opens.
+
+## Two-device acceptance
+
+Use clean test accounts, fictional names and an empty private exchange. Check each direction with a different note. Record only elapsed seconds, states, matching checksum yes/no, peer role and observed failures. Confirm the file arrives, the receiver resolves its own distinct parent, and the saved reference points there. Remove network access on one test peer, change the note on the other and let the receiver lifetime expire. Verify stale suppression, then reconnect and check the new note and checksum. Confirm an unavailable directory waits. Finish by disabling both writers and removing only the test data. A local rehearsal gives no evidence about provider delivery.

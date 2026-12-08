@@ -52,3 +52,16 @@ class Phase10(Workspace):
             result = publish(self.cfg, key, first["checksum"], True)
         self.assertTrue(result["unchanged"])
         self.assertEqual(target(self.cfg, "oak").read_bytes(), old)
+
+    def test_clock(self):
+        from unittest.mock import patch
+
+        from continuity.context import preview
+        from continuity.store import prior_checksum, publish
+
+        key = preview(self.cfg)["approval"]
+        with patch("time.time", return_value=100):
+            prior = publish(self.cfg, key)["checksum"]
+        with patch("time.time", return_value=99), self.assertRaises(ValueError):
+            publish(self.cfg, key, prior)
+        self.assertEqual(prior_checksum(self.cfg), prior)

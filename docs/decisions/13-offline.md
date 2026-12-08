@@ -29,3 +29,11 @@ A local workflow should only request paths for its own project.
 A moved folder replaced by a symlink can redirect a task to the wrong workspace.
 
 Return one root, replace it with a link, and require the subsequent lookup to fail.
+
+## 13.04 · Checkpoint the reviewed bookmark list before recovery
+
+A mistaken removal can leave an offline user without a trusted location.
+
+A single mutable backup allows a repeated command to erase the original evidence.
+
+Save the same revision twice. The second call must preserve the first file and the exchange must remain empty.

@@ -11,3 +11,12 @@ class Phase15(Workspace):
         self.assertEqual(deliver(self.hub, self.other, "oak", True), "interrupted")
         self.assertEqual((self.other / name).read_text(), "original")
         self.assertFalse(list(self.other.glob("tmp*")))
+
+    def test_corruption(self):
+        from examples.provider import damage_trial
+
+        from support import issue_fixture
+
+        self.reader["hub"] = self.other
+        issue_fixture(self, notes=[dict(text="Open", project=None, role="user")])
+        self.assertEqual(damage_trial(self.cfg, self.reader), ["invalid", "current"])

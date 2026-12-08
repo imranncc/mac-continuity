@@ -89,3 +89,18 @@ def sharing(path, revision, state):
         obj["publish"] = state == "on"
 
     return configure(path, revision, update)
+
+
+def attach(path, revision, project, base, relative):
+    from .config import locate, validate_roots
+
+    def update(obj, cfg):
+        root = dict(base=label(base), relative=relative)
+        if locate(cfg, root) is None:
+            raise ValueError("folder not ready")
+        roots = obj["projects"].setdefault(label(project), [])
+        roots.append(root)
+        validate_roots(roots)
+        obj["publish"] = False
+
+    return configure(path, revision, update)

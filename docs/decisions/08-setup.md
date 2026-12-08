@@ -45,3 +45,11 @@ Operators need a way to turn off publishing without hand-editing JSON.
 A stale edit can re-enable a newly redirected configuration.
 
 Turn off sharing, reject the old revision and ensure neither operation created an exchange file.
+
+## 08.06 · Attach new project folders without carrying over consent
+
+A new project should not inherit the previous sharing selection.
+
+Keeping publication enabled after changing project scope weakens operator control.
+
+Add an existing directory, require sharing off, and reject an exact duplicate without a second write.

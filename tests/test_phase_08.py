@@ -40,3 +40,15 @@ class Phase08(Workspace):
         with self.assertRaises(ValueError):
             sharing(self.config, key, "on")
         self.assertFalse(list(self.hub.iterdir()))
+
+    def test_attach(self):
+        from continuity.setup import attach, settings
+
+        (self.home / "work/Lake").mkdir()
+        r = attach(
+            self.config, settings(self.config)["revision"], "lake", "desk", "Lake"
+        )
+        self.assertEqual(r["projects"], ["lake", "map"])
+        self.assertFalse(r["publish"])
+        with self.assertRaises(ValueError):
+            attach(self.config, r["revision"], "lake", "desk", "Lake")

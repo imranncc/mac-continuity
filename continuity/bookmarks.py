@@ -80,6 +80,13 @@ def reconcile(cfg, peer, checksum, project=None, dry_run=False, only=None):
                 waiting=result["waiting"],
             )
         if result["added"]:
+            latest = inspect_peer(cfg, peer)
+            if latest["state"] != "current" or latest["checksum"] != checksum:
+                raise ValueError("peer changed during registration")
+            for name in result["added"]:
+                roots = latest["reference_only"]["projects"][name]
+                if [str(locate(cfg, r)) for r in roots] != saved[peer + "/" + name]:
+                    raise ValueError("local folders changed")
             if len(encode(saved)) > LIMIT:
                 raise ValueError("bookmark limit")
             replace(private_dir() / "bookmarks.json", saved)

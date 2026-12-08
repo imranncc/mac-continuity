@@ -29,3 +29,11 @@ One catalog may span unrelated workspaces.
 Treating a misspelled filter as an empty selection could import every project.
 
 Reject an unknown alias, then register only the requested folder from two available projects.
+
+## 16.04 · Revalidate the peer receipt before committing a batch
+
+Catalog validation and local persistence occur at different times.
+
+A replacement after initial inspection could register a project the current catalog no longer contains.
+
+Return a second snapshot with a different receipt during one operation. The earlier candidate must not reach disk.

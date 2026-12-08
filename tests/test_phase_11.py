@@ -25,3 +25,28 @@ class Phase11(Workspace):
             report(self.reader, ["fir", "oak", "elmwood"]) + "\n",
             Path("examples/diagnosis.txt").read_text(),
         )
+
+    def test_exit_code(self):
+        import subprocess
+        import sys
+
+        from support import issue_fixture
+
+        issue_fixture(self)
+        for expected in (3, 0):
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    "-B",
+                    "-m",
+                    "continuity",
+                    str(self.right),
+                    "ready",
+                    "oak",
+                ],
+                capture_output=True,
+                timeout=10,
+            )
+            self.assertEqual((proc.returncode, proc.stdout), (expected, b""))
+            if expected:
+                (self.other / "desk/Trails").mkdir()

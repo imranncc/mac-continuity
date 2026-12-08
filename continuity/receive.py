@@ -126,3 +126,10 @@ def report(cfg, peers):
         lines.append(state + ": " + str(value))
     lines.append("Waiting projects: " + str(counts["waiting"]))
     return chr(10).join(lines)
+
+
+def gate(cfg, peers):
+    results = status(cfg, peers)
+    return all(
+        row["state"] == "current" and row["waiting"] == 0 for row in results.values()
+    )

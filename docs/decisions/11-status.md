@@ -37,3 +37,11 @@ Automation should stop when even one expected peer is incomplete.
 The diagnostic status command succeeds when it accurately reports missing data.
 
 Check exit 3 for a missing directory and zero after it appears. Neither run should print shared content.
+
+## 11.05 · Report clock skew separately from overdue handoffs
+
+A clock ahead of the receiver cannot be fixed by extending the lifetime.
+
+A single negative countdown conflates future times and expired data.
+
+At fixed times report a three-second lead, zero remaining on the boundary and a one-second overrun.

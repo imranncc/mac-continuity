@@ -9,7 +9,7 @@ from .bookmarks import bookmarks, compare, forget, inventory_saved, register
 from .config import diagnose, inventory, load
 from .context import preview, summary
 from .guard import busy, probe_state, run
-from .receive import inspect_peer, rollup, status, verify
+from .receive import deadlines, inspect_peer, rollup, status, verify
 from .setup import attach, clear_inputs, initialize, select_note, settings, sharing
 from .store import compare_outgoing, prior_checksum, publish, receipt
 
@@ -99,6 +99,10 @@ def main():
         "rollup", help="aggregate delivery health without peer names"
     )
     summary_cmd.add_argument("peers", nargs="+")
+    clock = commands.add_parser(
+        "deadlines", help="separate expiry from clock skew in seconds"
+    )
+    clock.add_argument("peers", nargs="+")
     args = parser.parse_args()
     if args.command == "run":
         run(args.argv, args.mac_checks, args.reuse)
@@ -175,6 +179,8 @@ def main():
         return compare_outgoing(cfg)
     if args.command == "rollup":
         return rollup(cfg, args.peers)
+    if args.command == "deadlines":
+        return deadlines(cfg, args.peers)
     if args.command == "check":
         return inventory(cfg)
 

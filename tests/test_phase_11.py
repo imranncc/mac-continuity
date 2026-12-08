@@ -50,3 +50,21 @@ class Phase11(Workspace):
             self.assertEqual((proc.returncode, proc.stdout), (expected, b""))
             if expected:
                 (self.other / "desk/Trails").mkdir()
+
+    def test_seconds(self):
+        from unittest.mock import patch
+
+        from continuity.receive import deadlines
+
+        from support import issue_fixture
+
+        self.reader["ttl"] = 5
+        with patch("time.time", return_value=100):
+            issue_fixture(self)
+        for now, expected in [
+            (97, {"clock_lead_seconds": 3}),
+            (105, {"valid_for_seconds": 0}),
+            (106, {"overdue_seconds": 1}),
+        ]:
+            with patch("time.time", return_value=now):
+                self.assertEqual(deadlines(self.reader, ["oak"])["oak"], expected)

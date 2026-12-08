@@ -13,3 +13,11 @@ An imported demo helper may receive a directory that already holds work.
 Reusing a recognizable filename can overwrite an unrelated draft.
 
 Run against a populated directory. Refuse before creating homes or touching the original note.
+
+## 07.03 · Audit the demo exchange and the receiving account together
+
+A clean catalog does not prove that bookmarks landed in the right home.
+
+Inspecting only standard output misses a stray private file in the exchange.
+
+Inject an extra shared file and require the audit to stop even when the expected envelope exists.

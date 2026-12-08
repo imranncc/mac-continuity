@@ -70,6 +70,7 @@ def exercise(root):
     saved = cli(
         "second", "register", "cedar", "atlas", "--checksum", result["checksum"]
     )
+    inspect_exchange(root)
     return [
         before["state"],
         waiting["availability"]["atlas"],
@@ -77,6 +78,22 @@ def exercise(root):
         saved["state"],
         current["reference_only"]["notes"][0]["text"],
     ]
+
+
+def inspect_exchange(root):
+    """Check the exact boundary after the simulated registration."""
+    shared = list((root / "exchange").iterdir())
+    if len(shared) != 1 or shared[0].name != "cedar.continuity.json":
+        raise ValueError("unexpected shared files")
+    text = shared[0].read_text()
+    if any(name in text for name in (str(root), "handoff.txt", "turns.jsonl")):
+        raise ValueError("local detail escaped")
+    state = root / "second/.workspace-continuity/bookmarks.json"
+    if json.loads(state.read_text()) != {
+        "cedar/atlas": [str((root / "second/archive/Field Notes").resolve())]
+    }:
+        raise ValueError("wrong receiving home")
+    return "private paths verified"
 
 
 if __name__ == "__main__":

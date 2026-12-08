@@ -18,3 +18,15 @@ class Phase06(Workspace):
         rows = iter(["1", "", '{"devices":{"x":[{"state":"Booting","udid":"a"}]}}'])
         with self.assertRaises(ValueError):
             admit(lambda *a: next(rows), "a")
+
+    def test_report(self):
+        from continuity.guard import probe_state
+
+        self.assertEqual(probe_state(lambda *args: "2")["reason"], "memory")
+        values = iter(["1", "xcodebuild"])
+        self.assertEqual(probe_state(lambda *args: next(values))["reason"], "build")
+
+        def fail(*args):
+            raise OSError("private detail")
+
+        self.assertEqual(probe_state(fail), dict(eligible=False, reason="unverified"))

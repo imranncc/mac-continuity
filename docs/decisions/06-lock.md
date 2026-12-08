@@ -21,3 +21,11 @@ A matching identifier does not guarantee a device is ready.
 Treating a booting device like an idle booted one can overlap another launch.
 
 A matching booting simulator must still block admission.
+
+## 06.04 · Explain failed Mac admission checks without device identifiers
+
+A user needs to know which condition stopped work.
+
+Returning raw tool diagnostics can leak device identifiers. Missing probes must fail closed.
+
+Model pressure, an active build and a missing probe. Expect distinct safe reasons with no command output.

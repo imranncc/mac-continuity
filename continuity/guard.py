@@ -50,3 +50,19 @@ def run(argv, mac_checks=False, reuse=None):
             admit(reuse=reuse)
         os.set_inheritable(fd, True)
         os.execvp(argv[0], argv)
+
+
+def probe_state(read=probe):
+    try:
+        admit(read)
+    except ValueError as exc:
+        known = {
+            "pressure": "memory",
+            "active build": "build",
+            "busy simulator": "device",
+            "device changing state": "transition",
+        }
+        return dict(eligible=False, reason=known.get(str(exc), "unverified"))
+    except (OSError, KeyError, TypeError, AttributeError, subprocess.SubprocessError):
+        return dict(eligible=False, reason="unverified")
+    return dict(eligible=True, reason="idle")

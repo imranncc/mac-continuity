@@ -93,6 +93,8 @@ def reconcile(cfg, peer, checksum, project=None, dry_run=False, only=None):
             if encode(bookmarks()) != original:
                 raise ValueError("bookmark file changed")
             replace(private_dir() / "bookmarks.json", saved)
+            if bookmarks() != saved:
+                raise OSError("registration outcome uncertain")
         return result
 
 

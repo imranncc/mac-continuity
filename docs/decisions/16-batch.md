@@ -45,3 +45,11 @@ An operator may repair the file with a tool that ignores advisory locks.
 An unconditional final rename could discard that repair.
 
 Inject a different local map on the final read and confirm the writer aborts before replacement.
+
+## 16.06 · Acknowledge registrations only after reading them back
+
+A write failure may leave the old file present.
+
+Returning a computed addition list alone cannot prove that another reader will see it.
+
+Simulate a replacement that returns without writing. Require an uncertain result and a clean subsequent retry.

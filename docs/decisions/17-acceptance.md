@@ -13,3 +13,11 @@ An invalid receipt must exit unsuccessfully without revealing the home path. The
 Use the two-direction table in the operations guide with fictional projects and record only observed results.
 
 [Earlier decision](16-batch.md)
+
+## 17.02 · Report registration separately from successful delivery
+
+A file can arrive before any of its projects have been registered.
+
+The expected checksum establishes only delivery, even when every folder exists.
+
+Observe a matched receipt and one new project, reconcile it, then require one unchanged mapping in a fresh process.

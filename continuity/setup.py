@@ -126,3 +126,11 @@ def select_note(path, revision, kind, source, project=None):
     if (path.parent / source).resolve() == path.resolve():
         raise ValueError("config selected")
     return configure(path, revision, update)
+
+
+def clear_inputs(path, revision):
+    def update(obj, cfg):
+        obj["inputs"] = []
+        obj["publish"] = False
+
+    return configure(path, revision, update)

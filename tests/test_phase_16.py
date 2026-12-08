@@ -74,3 +74,16 @@ class Phase16(Workspace):
         ):
             reconcile(self.reader, "oak", key)
         self.assertEqual(bookmarks(), {})
+
+    def test_readback(self):
+        from unittest.mock import patch
+
+        from continuity.bookmarks import reconcile
+
+        from support import issue_fixture
+
+        key = issue_fixture(self)
+        (self.other / "desk/Trails").mkdir()
+        with patch("continuity.bookmarks.replace"), self.assertRaises(OSError):
+            reconcile(self.reader, "oak", key)
+        self.assertEqual(reconcile(self.reader, "oak", key)["added"], ["map"])

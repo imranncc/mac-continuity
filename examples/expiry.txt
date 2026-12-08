@@ -1,0 +1,4 @@
+future hidden
+current visible
+current visible
+stale hidden

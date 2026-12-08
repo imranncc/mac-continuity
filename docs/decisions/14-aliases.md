@@ -21,3 +21,11 @@ A folder can be replaced after initial root resolution.
 Following a newly installed link records a different directory from the one the reader reviewed.
 
 Change a selected directory to a link just before the identity check. Reject the registration.
+
+## 14.03 · Require review when a saved directory becomes a regular file
+
+A name can survive the disappearance of its project.
+
+Using the replacement file as a valid directory identity can conceal a broken registration.
+
+An occupied earlier bookmark must stop registration while a truly absent one remains recoverable.

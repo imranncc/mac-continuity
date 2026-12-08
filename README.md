@@ -56,6 +56,12 @@ Read [security](SECURITY.md) before opting in. See [contributing](CONTRIBUTING.m
 
 [Root mapping](docs/decisions/01-roots.md) · [Selection](docs/decisions/02-context.md) · [Publishing](docs/decisions/03-write.md) · [Freshness](docs/decisions/04-read.md) · [Bookmarks](docs/decisions/05-register.md) · [Foreground lock](docs/decisions/06-lock.md) · [Evidence](docs/decisions/07-proof.md)
 
+### Local safety checks
+
+Use `diagnose` for root status and `summary` for message counts before opening a private preview. After a lost write response use `receipt` on the writer. On the reader run `verify PEER CHECKSUM` using a separately supplied checksum. A matched result applies to the checked snapshot only.
+
+Use `compare PEER PROJECT` to detect a moved bookmark. The account-local command `saved` gives counts and a revision. After reviewing it, `forget PEER PROJECT --revision REVISION` removes only the reference. A changed revision fails closed. The `busy` and `preflight` commands sample cooperative contention and Mac resources. Neither reserves a slot. All commands follow `python3 -B -m continuity CONFIG`.
+
 
 ## Implementation notes
 

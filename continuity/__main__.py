@@ -10,7 +10,7 @@ from .config import diagnose, inventory, load
 from .context import preview, summary
 from .guard import busy, probe_state, run
 from .receive import inspect_peer, verify
-from .setup import attach, initialize, settings, sharing
+from .setup import attach, initialize, select_note, settings, sharing
 from .store import publish, receipt
 
 
@@ -71,6 +71,13 @@ def main():
     for field in ("project", "base", "relative"):
         link.add_argument(field)
     link.add_argument("--revision", required=True)
+    pick = commands.add_parser(
+        "select", help="validate and select a note relative to the config"
+    )
+    pick.add_argument("kind")
+    pick.add_argument("source")
+    pick.add_argument("--project")
+    pick.add_argument("--revision", required=True)
     args = parser.parse_args()
     if args.command == "run":
         run(args.argv, args.mac_checks, args.reuse)
@@ -125,6 +132,10 @@ def main():
     if args.command == "attach":
         return attach(
             args.config, args.revision, args.project, args.base, args.relative
+        )
+    if args.command == "select":
+        return select_note(
+            args.config, args.revision, args.kind, args.source, args.project
         )
     if args.command == "check":
         return inventory(cfg)

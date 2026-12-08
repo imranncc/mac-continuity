@@ -34,3 +34,10 @@ class Phase17(Workspace):
             side_effect=[view, dict(view, availability={})],
         ):
             self.assertEqual(acceptance(self.reader, "oak", key), {"state": "changed"})
+
+    def test_expected(self):
+        from support import issue_fixture
+
+        key = issue_fixture(self)
+        result = self.call("scope", "oak", "other", "--checksum", key, right=True)
+        self.assertEqual(result, dict(state="different", missing=1, unexpected=1))

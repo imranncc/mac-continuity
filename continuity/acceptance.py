@@ -29,3 +29,18 @@ def acceptance(cfg, peer, checksum):
     ):
         return dict(state="changed")
     return dict(state="matched", registration=counts)
+
+
+def check_scope(cfg, peer, checksum, names):
+    view = inspect_peer(cfg, peer)
+    if view.get("checksum") != checksum:
+        return dict(state="unverified")
+    expected = set(names)
+    if not expected or len(expected) != len(names):
+        raise ValueError("supply distinct expected projects")
+    actual = set(view["availability"])
+    return dict(
+        state="exact" if expected == actual else "different",
+        missing=len(expected - actual),
+        unexpected=len(actual - expected),
+    )

@@ -5,7 +5,7 @@ import json
 import subprocess
 import sys
 
-from .acceptance import acceptance
+from .acceptance import acceptance, check_scope
 from .bookmarks import (
     bookmarks,
     checkpoint,
@@ -164,6 +164,12 @@ def main():
     )
     accept.add_argument("peer")
     accept.add_argument("--checksum", required=True)
+    scope_check = commands.add_parser(
+        "scope", help="compare expected project names without printing them"
+    )
+    scope_check.add_argument("peer")
+    scope_check.add_argument("names", nargs="+")
+    scope_check.add_argument("--checksum", required=True)
     args = parser.parse_args()
     if args.command == "run":
         run(args.argv, args.mac_checks, args.reuse)
@@ -282,6 +288,8 @@ def main():
         return read_turn(cfg, args.peer, args.checksum, args.position)
     if args.command == "acceptance":
         return acceptance(cfg, args.peer, args.checksum)
+    if args.command == "scope":
+        return check_scope(cfg, args.peer, args.checksum, args.names)
     if args.command == "check":
         return inventory(cfg)
 

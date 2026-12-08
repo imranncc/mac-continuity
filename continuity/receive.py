@@ -93,7 +93,7 @@ def status(cfg, peers):
     return results
 
 
-def find(cfg, peer, query, project=None, unassigned=False, role=None):
+def find(cfg, peer, query, project=None, unassigned=False, role=None, positions=False):
     """Search one current snapshot. Never save a second transcript."""
     if not query.strip() or (project is not None and unassigned):
         raise ValueError("invalid scope")
@@ -116,7 +116,10 @@ def find(cfg, peer, query, project=None, unassigned=False, role=None):
         if (project is not None or unassigned) and note["project"] != project:
             continue
         if normalized in fold(note["text"]):
-            matches.append(dict(position=index, **note))
+            if positions:
+                matches.append(dict(position=index, role=note["role"]))
+            else:
+                matches.append(dict(position=index, **note))
     return dict(state="current", checksum=view["checksum"], reference_only=matches)
 
 

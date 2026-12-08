@@ -29,3 +29,11 @@ A reply that quotes a request can look like authorization.
 A plain text search has no way to separate the author of a matching phrase.
 
 Select only user rows from a repeated phrase and preserve their original positions.
+
+## 12.04 · Return search positions without printing matching text
+
+A reader can choose a relevant turn before exposing it on screen.
+
+Normal search echoes every matching note and project name.
+
+Match a project note using positions mode. Preserve only the row number and author role.

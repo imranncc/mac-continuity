@@ -1,0 +1,6 @@
+Local delivery observation
+Peers checked: 3
+current: 1
+invalid: 1
+missing: 1
+Waiting projects: 1

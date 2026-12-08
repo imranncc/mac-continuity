@@ -117,3 +117,12 @@ def rollup(cfg, peers):
         states=dict(counts),
         waiting=sum(row.get("waiting", 0) for row in states.values()),
     )
+
+
+def report(cfg, peers):
+    counts = rollup(cfg, peers)
+    lines = ["Local delivery observation", "Peers checked: " + str(counts["peers"])]
+    for state, value in sorted(counts["states"].items()):
+        lines.append(state + ": " + str(value))
+    lines.append("Waiting projects: " + str(counts["waiting"]))
+    return chr(10).join(lines)

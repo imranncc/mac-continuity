@@ -2,6 +2,8 @@
 
 import json
 import os
+import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -58,3 +60,26 @@ def elapsed_states(reader, peer, issued):
             view = inspect_peer(reader, peer)
         states.append([view["state"], "reference_only" in view])
     return states
+
+
+def competing_writer(config, approval):
+    from continuity.store import lock
+
+    env = dict(os.environ, HOME=str(config.parent))
+    argv = [
+        sys.executable,
+        "-B",
+        "-m",
+        "continuity",
+        str(config),
+        "publish",
+        "--approve",
+        approval,
+    ]
+    with lock("publish.lock"):
+        child = subprocess.run(
+            argv, env=env, capture_output=True, text=True, timeout=10
+        )
+    if child.returncode == 0 or "lock busy" not in child.stderr:
+        raise AssertionError("contender did not defer")
+    return "deferred"

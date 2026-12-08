@@ -1,0 +1,4 @@
+Initial additions: 1
+Delayed additions: 1
+Matched projects: 2
+Offline recovery: verified

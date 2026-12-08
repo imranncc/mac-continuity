@@ -53,3 +53,11 @@ A stale receipt calls for a different remedy than a missing directory.
 Automatically republishing or creating an empty directory can conceal the actual problem.
 
 Compare the five-step recovery transcript from a missing snapshot through local registration. Only the explicit registration may write bookmarks.
+
+## 17.07 · Rehearse first use through delayed pickup and offline restore
+
+The setup guide must work when an operator never edits a JSON file.
+
+Testing individual helpers can miss stale config revisions and commands that inadvertently require the hub.
+
+Run the full guide in separate processes. Match the four-line transcript and leave no account data outside temporary homes.

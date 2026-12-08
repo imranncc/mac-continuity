@@ -38,6 +38,7 @@ def main():
         init.add_argument("--" + field, required=True)
     init.add_argument("--project")
     init.add_argument("--folder")
+    init.add_argument("--ttl", type=int, default=86400)
     commands.add_parser(
         "diagnose", help="explain unresolved roots without printing paths"
     )
@@ -63,7 +64,13 @@ def main():
         run(args.argv, args.mac_checks, args.reuse)
     if args.command == "init":
         return initialize(
-            args.config, args.peer, args.hub, args.base, args.project, args.folder
+            args.config,
+            args.peer,
+            args.hub,
+            args.base,
+            args.project,
+            args.folder,
+            args.ttl,
         )
     if args.command == "saved":
         return inventory_saved()

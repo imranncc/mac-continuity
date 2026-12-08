@@ -35,3 +35,7 @@ Use clean test accounts, fictional names and an empty private exchange. Check ea
 ## Check delivery without displaying content
 
 Run `python3 -B -m continuity birch.json status cedar oak` with the peer aliases you expect. Inspect each state, even if the command succeeds. Invalid means a file failed validation. Unavailable means the operating system could not read it. Check local permission and hydration first. Missing aliases stay separate. A current result reports counts and checksum. Treat even a status report as private.
+
+### Work while the provider is offline
+
+The bookmarks command reads only the current account's private path list. It accepts the same config argument for consistency but does not load it. A bookmark means that a path was registered at some point. Confirm the directory is still correct. No previous message text is cached locally by this command.

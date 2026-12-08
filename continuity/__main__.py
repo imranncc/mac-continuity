@@ -133,6 +133,8 @@ def main():
             args.folder,
             args.ttl,
         )
+    if args.command == "bookmarks":
+        return bookmarks()
     if args.command == "saved":
         return inventory_saved()
     if args.command == "forget":
@@ -168,8 +170,6 @@ def main():
             args.role,
             args.positions,
         )
-    if args.command == "bookmarks":
-        return bookmarks()
     if args.command == "register":
         return register(cfg, args.peer, args.project, args.checksum)
     if args.command == "inspect":

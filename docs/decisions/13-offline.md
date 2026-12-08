@@ -1,0 +1,15 @@
+# 13 · Read saved bookmarks while the exchange is offline
+
+Proposed. A disconnected reader may still have all the local files needed for work.
+
+Revalidating the hub on every command blocks unrelated local access. Let the bookmarks command depend only on local state.
+
+All configurations in a local account share the same private bookmark collection. A saved path can become obsolete.
+
+**Evidence to look for**
+
+Register a folder, rename the exchange out of reach and launch the CLI in another process. The local mapping must still be available without recreating the hub.
+
+Confirm the local folder before using it during an outage.
+
+[Earlier decision](12-search.md)

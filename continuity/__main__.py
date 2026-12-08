@@ -195,9 +195,14 @@ def main():
         return overlaps()
     cfg = load(args.config)
     if args.command == "reconcile":
-        return reconcile(
-            cfg, args.peer, args.checksum, dry_run=args.dry_run, only=args.only
-        )
+        try:
+            return reconcile(
+                cfg, args.peer, args.checksum, dry_run=args.dry_run, only=args.only
+            )
+        except ValueError:
+            sys.exit(
+                "Catalog not applied. Check the receipt, folder availability and conflicting bookmarks."
+            )
     if args.command == "report":
         from .receive import report
 

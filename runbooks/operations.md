@@ -39,3 +39,16 @@ Run `python3 -B -m continuity birch.json status cedar oak` with the peer aliases
 ### Work while the provider is offline
 
 The bookmarks command reads only the current account's private path list. It accepts the same config argument for consistency but does not load it. A bookmark means that a path was registered at some point. Confirm the directory is still correct. No previous message text is cached locally by this command.
+
+### Record a catalog acceptance check
+
+On the sender create two fictional projects under one shared base, each with a different subdirectory. On the receiver provision only the first. Check the first receipt through an independent channel, then run reconcile using that checksum. The expected answer is one added and one waiting. Provision the second folder and repeat. Expect one unchanged and one added. With the same receipt once more, both should be unchanged. A deliberately wrong checksum must fail without changing the bookmarks.
+
+To check a replacement, select a different fictional note, review the preview and supply the prior checksum on publication. Keep the receiving device offline until after the replacement. Check for the earlier receipt while offline and the new receipt after reconnection. Never treat unchanged availability or apparent freshness as proof of delivery.
+
+| Direction | Elapsed seconds | Old receipt rejected | Waiting then added | Repeated call unchanged | New receipt matched | Remaining limitation |
+|---|---:|---|---|---|---|---|
+| Writer to reader | | | | | | |
+| Reader to writer | | | | | | |
+
+Leave unknown results blank. Do not record paths, receipts, account names or file contents in a public report.

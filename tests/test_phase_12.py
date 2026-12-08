@@ -1,0 +1,12 @@
+from support import Workspace
+
+
+class Phase12(Workspace):
+    def test_accent(self):
+        from continuity.receive import find
+
+        from support import issue_fixture
+
+        issue_fixture(self, notes=[dict(role="user", project=None, text="Café")])
+        result = find(self.reader, "oak", "CAFE\u0301")
+        self.assertEqual(result["reference_only"][0]["text"], "Café")

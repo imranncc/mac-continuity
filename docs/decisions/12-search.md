@@ -13,3 +13,11 @@ Search for the same word in two notes. Expect original positions 1 and 2 togethe
 Confirm the output is appropriate before copying any text to another application.
 
 [Earlier decision](11-status.md)
+
+## 12.02 · Match equivalent accented spellings across accounts
+
+Text exported by different tools may use decomposed accents.
+
+Case folding alone misses canonically equivalent text.
+
+Find an accented term supplied in decomposed form and preserve the original text.

@@ -103,11 +103,17 @@ def find(cfg, peer, query, project=None, unassigned=False):
     data = view["reference_only"]
     if project is not None and project not in data["projects"]:
         raise ValueError("unknown project")
+    from unicodedata import normalize
+
+    def fold(value):
+        return normalize("NFC", value.casefold())
+
+    normalized = fold(query)
     matches = []
     for index, note in enumerate(data["notes"], 1):
         if (project is not None or unassigned) and note["project"] != project:
             continue
-        if query.casefold() in note["text"].casefold():
+        if normalized in fold(note["text"]):
             matches.append(dict(position=index, **note))
     return dict(state="current", checksum=view["checksum"], reference_only=matches)
 

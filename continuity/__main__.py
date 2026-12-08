@@ -13,6 +13,7 @@ from .bookmarks import (
     inventory_saved,
     local_roots,
     register,
+    restore,
 )
 from .bookmarks import health as local_health
 from .config import diagnose, inventory, load
@@ -137,6 +138,11 @@ def main():
         "checkpoint", help="save a private copy of the reviewed bookmarks"
     )
     snap.add_argument("revision")
+    recover = commands.add_parser(
+        "restore", help="restore reviewed local bookmark metadata"
+    )
+    recover.add_argument("checkpoint")
+    recover.add_argument("--revision", required=True)
     args = parser.parse_args()
     if args.command == "run":
         run(args.argv, args.mac_checks, args.reuse)
@@ -166,6 +172,8 @@ def main():
         return local_roots(args.peer, args.project)
     if args.command == "checkpoint":
         return checkpoint(args.revision)
+    if args.command == "restore":
+        return restore(args.checkpoint, args.revision)
     cfg = load(args.config)
     if args.command == "report":
         from .receive import report

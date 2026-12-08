@@ -37,3 +37,23 @@ class Phase13(Workspace):
         self.assertFalse(checkpoint(key)["created"])
         self.assertEqual(len(list(private_dir().glob("checkpoint-*"))), 1)
         self.assertFalse(list(self.hub.iterdir()))
+
+    def test_restore(self):
+        from continuity.bookmarks import (
+            bookmarks,
+            checkpoint,
+            forget,
+            inventory_saved,
+            restore,
+        )
+        from continuity.store import private_dir, replace
+
+        original = {"oak/map": [str(self.folder)]}
+        replace(private_dir() / "bookmarks.json", original)
+        key = inventory_saved()["revision"]
+        checkpoint(key)
+        forget("oak", "map", key)
+        with self.assertRaises(ValueError):
+            restore(key, key)
+        restore(key, inventory_saved()["revision"])
+        self.assertEqual(bookmarks(), original)

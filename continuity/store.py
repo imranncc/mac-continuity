@@ -90,11 +90,9 @@ def receipt(cfg):
     path = target(cfg, cfg["peer"])
     if not path.exists():
         return dict(state="absent")
-    import json
+    from .config import parse, read
 
-    from .config import read
-
-    obj = json.loads(read(path))
+    obj = parse(read(path))
     payload = obj["payload"]
     if (
         payload["snapshot"]["peer"] != cfg["peer"]

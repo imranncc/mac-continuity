@@ -120,7 +120,10 @@ def parse(text):
             result[key] = value
         return result
 
-    return json.loads(text, object_pairs_hook=unique)
+    def reject(value):
+        raise ValueError("non-finite number")
+
+    return json.loads(text, object_pairs_hook=unique, parse_constant=reject)
 
 
 def validate_roots(roots):

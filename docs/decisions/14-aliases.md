@@ -45,3 +45,11 @@ Restoring data can reintroduce aliases that current registration rejects.
 Checking the digest alone preserves bytes without validating the new volume layout.
 
 An intact checkpoint with two names for one folder must not replace the current map.
+
+## 14.06 · Stop registration when an older bookmark is redirected
+
+A local operator must investigate a redirected saved path before adding more roots.
+
+Following the link while comparing identities can reserve an unrelated location.
+
+Create a link as a prior bookmark and an unrelated candidate. Block the new registration without resolving the redirected target.

@@ -29,3 +29,11 @@ Fast-moving work may need a shorter window than the default day.
 An invalid lifetime must not create an unusable config.
 
 Reject zero before creation and persist the maximum permitted value in seconds.
+
+## 08.04 · Review configuration identity without exposing file locations
+
+A configuration can change while an operator reviews the destination.
+
+Comparing the peer alias alone misses a changed lifetime or destination.
+
+Change only the lifetime. The revision must change while the report excludes local paths.

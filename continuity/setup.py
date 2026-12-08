@@ -43,3 +43,20 @@ def initialize(config, peer, hub, base, project=None, folder=None, ttl=86400):
         path.unlink(missing_ok=True)
         raise
     return dict(peer=peer, publish=False, projects=list(cfg["projects"]))
+
+
+def settings(path):
+    from .config import read
+    from .context import digest
+
+    text = read(Path(path))
+    cfg = load(path)
+    return dict(
+        revision=digest(text.encode()),
+        peer=cfg["peer"],
+        publish=cfg.get("publish") is True,
+        ttl=cfg["ttl"],
+        bases=sorted(cfg["bases"]),
+        projects=sorted(cfg["projects"]),
+        inputs=len(cfg["inputs"]),
+    )

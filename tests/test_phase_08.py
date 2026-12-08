@@ -21,3 +21,13 @@ class Phase08(Workspace):
         self.assertFalse(path.exists())
         initialize(path, "fir", self.hub, self.home, ttl=2592000)
         self.assertEqual(load(path)["ttl"], 2592000)
+
+    def test_settings(self):
+        from continuity.setup import settings
+
+        one = settings(self.config)
+        self.spec["ttl"] = 80
+        self.save()
+        two = settings(self.config)
+        self.assertNotEqual(one["revision"], two["revision"])
+        self.assertNotIn(str(self.home), str(two))

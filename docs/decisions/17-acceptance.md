@@ -37,3 +37,11 @@ Two catalogs with equal totals can describe completely different work.
 A count-only acceptance check lets one substitution pass unnoticed.
 
 Ask for the wrong project in a one-project catalog. Report one missing and one unexpected without returning names.
+
+## 17.05 · Gate project work on a nonempty registered catalog
+
+A projectless handoff is useful but cannot establish project readiness.
+
+An empty loop over project names would report success for a notes-only snapshot.
+
+Expect exit 4 for projectless data and zero only after a matching project registration.

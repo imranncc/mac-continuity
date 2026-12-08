@@ -41,3 +41,37 @@ class Phase17(Workspace):
         key = issue_fixture(self)
         result = self.call("scope", "oak", "other", "--checksum", key, right=True)
         self.assertEqual(result, dict(state="different", missing=1, unexpected=1))
+
+    def test_complete(self):
+        import os
+        import subprocess
+        import sys
+
+        from support import issue_fixture
+
+        key = issue_fixture(self, projects={})
+        argv = [
+            sys.executable,
+            "-B",
+            "-m",
+            "continuity",
+            str(self.right),
+            "complete",
+            "oak",
+            "--checksum",
+        ]
+        self.assertEqual(
+            subprocess.run(
+                argv + [key], env=dict(os.environ, HOME=str(self.other)), timeout=10
+            ).returncode,
+            4,
+        )
+        (self.other / "desk/Trails").mkdir()
+        key = issue_fixture(self)
+        self.call("reconcile", "oak", "--checksum", key, right=True)
+        self.assertEqual(
+            subprocess.run(
+                argv + [key], env=dict(os.environ, HOME=str(self.other)), timeout=10
+            ).returncode,
+            0,
+        )

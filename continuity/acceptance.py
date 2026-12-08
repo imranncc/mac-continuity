@@ -44,3 +44,11 @@ def check_scope(cfg, peer, checksum, names):
         missing=len(expected - actual),
         unexpected=len(actual - expected),
     )
+
+
+def completion(cfg, peer, checksum):
+    result = acceptance(cfg, peer, checksum)
+    if result["state"] != "matched":
+        return False
+    counts = result["registration"]
+    return bool(counts) and set(counts) == {"same"}

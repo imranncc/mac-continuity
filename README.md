@@ -87,3 +87,4 @@ Use `compare PEER PROJECT` to detect a moved bookmark. The account-local command
 - [09 · Reject ambiguous selections and empty conversation exports](docs/decisions/09-selection.md)
 - [10 · Require the prior receipt before replacing a peer snapshot](docs/decisions/10-replacement.md)
 - [11 · Report delivery problems without printing project text](docs/decisions/11-status.md)
+- [12 · Find project and unassigned notes in a current handoff](docs/decisions/12-search.md)

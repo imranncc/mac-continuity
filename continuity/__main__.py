@@ -9,7 +9,7 @@ from .bookmarks import bookmarks, compare, forget, inventory_saved, register
 from .config import diagnose, inventory, load
 from .context import preview, summary
 from .guard import busy, probe_state, run
-from .receive import deadlines, find, inspect_peer, rollup, status, verify
+from .receive import deadlines, find, inspect_peer, read_turn, rollup, status, verify
 from .setup import attach, clear_inputs, initialize, select_note, settings, sharing
 from .store import compare_outgoing, prior_checksum, publish, receipt
 
@@ -111,6 +111,12 @@ def main():
         "deadlines", help="separate expiry from clock skew in seconds"
     )
     clock.add_argument("peers", nargs="+")
+    turn = commands.add_parser(
+        "turn", help="open a numbered search match from the same snapshot"
+    )
+    turn.add_argument("peer")
+    turn.add_argument("position", type=int)
+    turn.add_argument("--checksum", required=True)
     args = parser.parse_args()
     if args.command == "run":
         run(args.argv, args.mac_checks, args.reuse)
@@ -199,6 +205,8 @@ def main():
         return rollup(cfg, args.peers)
     if args.command == "deadlines":
         return deadlines(cfg, args.peers)
+    if args.command == "turn":
+        return read_turn(cfg, args.peer, args.checksum, args.position)
     if args.command == "check":
         return inventory(cfg)
 

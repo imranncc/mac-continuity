@@ -40,7 +40,7 @@ class Write(Local, unittest.TestCase):
         self.assertEqual(json.loads(before)["checksum"], result["checksum"])
         self.assertEqual(self.path.stat().st_mode & 0o777, 0o600)
         with patch("os.replace", side_effect=OSError), self.assertRaises(OSError):
-            publish(self.cfg, self.key)
+            publish(self.cfg, self.key, result["checksum"])
         self.assertEqual(self.path.read_bytes(), before)
         self.assertEqual(list(self.path.parent.iterdir()), [self.path])
 

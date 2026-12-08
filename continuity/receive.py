@@ -68,6 +68,31 @@ def inspect_peer(cfg, peer):
     )
 
 
+def status(cfg, peers):
+    """Explicit aliases only. A failing peer cannot hide another's state."""
+    results = {}
+    for peer in peers:
+        label(peer)
+        if peer == cfg["peer"] or peer in results:
+            raise ValueError("expected distinct remote peers")
+        try:
+            view = inspect_peer(cfg, peer)
+            result = {k: view[k] for k in ("state", "age", "checksum") if k in view}
+            if "availability" in view:
+                flags = list(view["availability"].values())
+                result.update(
+                    ready=flags.count("ready"),
+                    waiting=flags.count("waiting"),
+                    notes=len(view["reference_only"]["notes"]),
+                )
+        except OSError:
+            result = dict(state="unavailable")
+        except (ValueError, KeyError, TypeError, AttributeError, RecursionError):
+            result = dict(state="invalid")
+        results[peer] = result
+    return results
+
+
 def verify(cfg, peer, expected):
     import re
 

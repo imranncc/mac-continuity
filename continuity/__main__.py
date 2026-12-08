@@ -9,7 +9,7 @@ from .bookmarks import bookmarks, compare, forget, inventory_saved, register
 from .config import diagnose, inventory, load
 from .context import preview, summary
 from .guard import busy, probe_state, run
-from .receive import inspect_peer, verify
+from .receive import inspect_peer, status, verify
 from .setup import attach, clear_inputs, initialize, select_note, settings, sharing
 from .store import compare_outgoing, prior_checksum, publish, receipt
 
@@ -41,6 +41,8 @@ def main():
     init.add_argument("--project")
     init.add_argument("--folder")
     init.add_argument("--ttl", type=int, default=86400)
+    health = commands.add_parser("status", help="summarize peer delivery without text")
+    health.add_argument("peers", nargs="+")
     commands.add_parser(
         "diagnose", help="explain unresolved roots without printing paths"
     )
@@ -109,6 +111,8 @@ def main():
     if args.command == "busy":
         return busy()
     cfg = load(args.config)
+    if args.command == "status":
+        return status(cfg, args.peers)
     if args.command == "bookmarks":
         return bookmarks()
     if args.command == "register":

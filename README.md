@@ -86,3 +86,4 @@ Use `compare PEER PROJECT` to detect a moved bookmark. The account-local command
 - [08 · Create a private workspace configuration with sharing off](docs/decisions/08-setup.md)
 - [09 · Reject ambiguous selections and empty conversation exports](docs/decisions/09-selection.md)
 - [10 · Require the prior receipt before replacing a peer snapshot](docs/decisions/10-replacement.md)
+- [11 · Report delivery problems without printing project text](docs/decisions/11-status.md)

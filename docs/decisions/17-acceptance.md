@@ -45,3 +45,11 @@ A projectless handoff is useful but cannot establish project readiness.
 An empty loop over project names would report success for a notes-only snapshot.
 
 Expect exit 4 for projectless data and zero only after a matching project registration.
+
+## 17.06 · Suggest the next recovery check without performing it
+
+A stale receipt calls for a different remedy than a missing directory.
+
+Automatically republishing or creating an empty directory can conceal the actual problem.
+
+Compare the five-step recovery transcript from a missing snapshot through local registration. Only the explicit registration may write bookmarks.

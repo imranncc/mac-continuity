@@ -1,0 +1,5 @@
+check provider
+verify receipt
+check folders
+review registration
+confirm project contents

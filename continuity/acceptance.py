@@ -52,3 +52,26 @@ def completion(cfg, peer, checksum):
         return False
     counts = result["registration"]
     return bool(counts) and set(counts) == {"same"}
+
+
+def next_action(cfg, peer, checksum):
+    result = acceptance(cfg, peer, checksum)
+    if result["state"] != "matched":
+        return {
+            "future": "check clock",
+            "stale": "request fresh review",
+            "missing": "check provider",
+            "changed": "inspect again",
+            "different": "verify receipt",
+        }[result["state"]]
+    counts = result["registration"]
+    if not counts:
+        return "read unassigned notes"
+    for state, action in [
+        ("moved", "review local mapping"),
+        ("waiting", "check folders"),
+        ("new", "review registration"),
+    ]:
+        if counts.get(state):
+            return action
+    return "confirm project contents"

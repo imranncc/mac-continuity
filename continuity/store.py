@@ -116,6 +116,8 @@ def publish(cfg, approval, previous=None):
 
 def receipt(cfg):
     path = target(cfg, cfg["peer"])
+    if path.is_symlink():
+        raise ValueError("linked receipt")
     if not path.exists():
         return dict(state="absent")
     from .config import parse, read
@@ -123,7 +125,7 @@ def receipt(cfg):
     obj = parse(read(path))
     payload = obj["payload"]
     if (
-        payload["snapshot"]["peer"] != cfg["peer"]
+        prior_checksum(cfg) != obj["checksum"]
         or digest(encode(payload)) != obj["checksum"]
     ):
         raise ValueError("invalid publication")

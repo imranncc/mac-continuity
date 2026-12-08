@@ -5,6 +5,7 @@ import json
 import subprocess
 import sys
 
+from .acceptance import acceptance
 from .bookmarks import (
     bookmarks,
     checkpoint,
@@ -158,6 +159,11 @@ def main():
     )
     discard_cmd.add_argument("checkpoint")
     commands.add_parser("overlaps", help="list shared and nested bookmark identities")
+    accept = commands.add_parser(
+        "acceptance", help="compare delivery and local registration counts"
+    )
+    accept.add_argument("peer")
+    accept.add_argument("--checksum", required=True)
     args = parser.parse_args()
     if args.command == "run":
         run(args.argv, args.mac_checks, args.reuse)
@@ -274,6 +280,8 @@ def main():
         return deadlines(cfg, args.peers)
     if args.command == "turn":
         return read_turn(cfg, args.peer, args.checksum, args.position)
+    if args.command == "acceptance":
+        return acceptance(cfg, args.peer, args.checksum)
     if args.command == "check":
         return inventory(cfg)
 

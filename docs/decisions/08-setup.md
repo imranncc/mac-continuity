@@ -1,0 +1,15 @@
+# 08 · Create a private workspace configuration with sharing off
+
+Proposed. First use needs a known base directory and an alias before a peer can resolve any project.
+
+Editing a copied sender file risks retaining its selection. Create an exclusive local file with no inputs and require an explicit project and folder pair.
+
+Existing directories make setup predictable. The operator still provisions the provider and chooses the correct local folder.
+
+**Evidence to look for**
+
+Load a new configuration, verify mode 0600 and an empty exchange, then try to replace an existing file. Its bytes must stay intact.
+
+Check that configuration backups stay private.
+
+[Earlier decision](07-proof.md)

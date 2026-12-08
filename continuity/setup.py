@@ -1,0 +1,37 @@
+"""Create a receiver or a single-project sender with sharing disabled."""
+
+import json
+import os
+from pathlib import Path
+
+from .config import check_root, label, load
+
+
+def initialize(config, peer, hub, base, project=None, folder=None):
+    path = Path(config).expanduser().absolute()
+    hub = Path(hub).expanduser().resolve(strict=True)
+    base = Path(base).expanduser().resolve(strict=True)
+    if not hub.is_dir() or not base.is_dir() or path.resolve().is_relative_to(hub):
+        raise ValueError("use separate local config and existing directories")
+    cfg = dict(
+        peer=label(peer),
+        hub=str(hub),
+        bases={"work": str(base)},
+        projects={},
+        inputs=[],
+        publish=False,
+    )
+    if project is not None or folder is not None:
+        root = dict(base="work", relative=folder)
+        check_root(root)
+        cfg["projects"][label(project)] = [root]
+    fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+    try:
+        with os.fdopen(fd, "w") as stream:
+            json.dump(cfg, stream, indent=2)
+            stream.write("\n")
+        load(path)
+    except Exception:
+        path.unlink(missing_ok=True)
+        raise
+    return dict(peer=peer, publish=False, projects=list(cfg["projects"]))

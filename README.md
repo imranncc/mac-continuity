@@ -56,6 +56,17 @@ Read [security](SECURITY.md) before opting in. See [contributing](CONTRIBUTING.m
 
 [Root mapping](docs/decisions/01-roots.md) · [Selection](docs/decisions/02-context.md) · [Publishing](docs/decisions/03-write.md) · [Freshness](docs/decisions/04-read.md) · [Bookmarks](docs/decisions/05-register.md) · [Foreground lock](docs/decisions/06-lock.md) · [Evidence](docs/decisions/07-proof.md)
 
+### Generate a private config
+
+From the checkout, replace the directory arguments with existing locations. Use different aliases on each device. The first line runs on the writer and the second on the reader. Both map the label `work` to a local directory. The example requires a subfolder called Field Notes. Keep config files outside the exchange and source tree.
+
+```sh
+python3 -B -m continuity ../writer.json init --peer oak --hub ../exchange --base ../work --project atlas --folder "Field Notes"
+python3 -B -m continuity ../reader.json init --peer elm --hub ../exchange --base ../archive
+```
+
+The generator resolves directories from the current working directory and stores paths only in the private config. It refuses to overwrite a file. Edit the empty inputs list before sharing notes.
+
 ### Local safety checks
 
 Use `diagnose` for root status and `summary` for message counts before opening a private preview. After a lost write response use `receipt` on the writer. On the reader run `verify PEER CHECKSUM` using a separately supplied checksum. A matched result applies to the checked snapshot only.
@@ -72,3 +83,4 @@ Use `compare PEER PROJECT` to detect a moved bookmark. The account-local command
 - [05 · Save reviewed project bookmarks without duplicate roots](docs/decisions/05-register.md)
 - [06 · Keep the local job lock through foreground execution](docs/decisions/06-lock.md)
 - [07 · Exercise the handoff between two temporary homes](docs/decisions/07-proof.md)
+- [08 · Create a private workspace configuration with sharing off](docs/decisions/08-setup.md)

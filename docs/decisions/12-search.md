@@ -45,3 +45,11 @@ A new delivery may reuse a position for different text.
 Opening by index alone can reveal an unrelated private message.
 
 Replace note one after searching. Refuse its old receipt and reject position zero.
+
+## 12.06 · Keep sensitive search terms out of process arguments
+
+Shell history and process listings can retain a command-line query.
+
+Always requiring a positional term leaks that input even in positions mode.
+
+Send a query over standard input and verify the masked result contains no search phrase.

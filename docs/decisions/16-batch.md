@@ -37,3 +37,11 @@ Catalog validation and local persistence occur at different times.
 A replacement after initial inspection could register a project the current catalog no longer contains.
 
 Return a second snapshot with a different receipt during one operation. The earlier candidate must not reach disk.
+
+## 16.05 · Preserve out-of-band bookmark edits during registration
+
+An operator may repair the file with a tool that ignores advisory locks.
+
+An unconditional final rename could discard that repair.
+
+Inject a different local map on the final read and confirm the writer aborts before replacement.

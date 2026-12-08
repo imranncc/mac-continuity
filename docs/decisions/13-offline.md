@@ -21,3 +21,11 @@ Stored paths can become unusable during an outage.
 A path printed from JSON alone does not establish that a directory still exists.
 
 Check a missing root, a regular file and an available directory with the hub offline. No local path should be printed.
+
+## 13.03 · Resolve one offline project without listing the account
+
+A local workflow should only request paths for its own project.
+
+A moved folder replaced by a symlink can redirect a task to the wrong workspace.
+
+Return one root, replace it with a link, and require the subsequent lookup to fail.

@@ -123,3 +123,11 @@ def health():
                 states.append("unavailable")
         result[name] = states
     return result
+
+
+def local_roots(peer, project):
+    key = label(peer) + "/" + label(project)
+    with lock("bookmarks.lock"):
+        if any(state != "present" for state in health()[key]):
+            raise ValueError("local root unavailable")
+        return dict(local=bookmarks()[key])

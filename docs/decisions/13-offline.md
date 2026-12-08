@@ -13,3 +13,11 @@ Register a folder, rename the exchange out of reach and launch the CLI in anothe
 Confirm the local folder before using it during an outage.
 
 [Earlier decision](12-search.md)
+
+## 13.02 · Inspect saved directories without contacting the provider
+
+Stored paths can become unusable during an outage.
+
+A path printed from JSON alone does not establish that a directory still exists.
+
+Check a missing root, a regular file and an available directory with the hub offline. No local path should be printed.

@@ -37,3 +37,11 @@ A lock file can remain after its owner exits.
 Using file existence as a busy signal permanently blocks later work.
 
 Hold the descriptor while a child checks it. After release a new child must report idle even though the file remains.
+
+## 06.06 · Prevent nested launches after a child closes inherited files
+
+Some executors close descriptors before starting another command.
+
+The descriptor lock alone cannot identify a nested invocation after that point.
+
+With a simulated inherited marker and no descriptor, reject the nested launch. A failed fresh launch must restore the environment.

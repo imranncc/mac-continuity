@@ -13,3 +13,11 @@ The reader should report missing, then Bridge closed while the update waits, Bri
 Repeat with a real provider and clean accounts before claiming delivery across devices.
 
 [Earlier decision](14-aliases.md)
+
+## 15.02 · Model an interrupted transfer without exposing partial bytes
+
+A delayed file provider may write a temporary copy before switching versions.
+
+Writing into the live target destroys the last readable note on interruption.
+
+Stop midway through the copy. The old target must remain readable and no temporary directory should survive.

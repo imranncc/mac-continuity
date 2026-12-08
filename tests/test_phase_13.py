@@ -57,3 +57,19 @@ class Phase13(Workspace):
             restore(key, key)
         restore(key, inventory_saved()["revision"])
         self.assertEqual(bookmarks(), original)
+
+    def test_retention(self):
+        from continuity.bookmarks import checkpoint, discard, inventory_saved
+        from continuity.store import private_dir
+
+        key = inventory_saved()["revision"]
+        checkpoint(key)
+        path = private_dir() / ("checkpoint-" + key + ".json")
+        original = path.read_bytes()
+        path.write_text("damaged")
+        for arg in (key, "../invalid"):
+            with self.assertRaises(ValueError):
+                discard(arg)
+        path.write_bytes(original)
+        discard(key)
+        self.assertFalse(path.exists())

@@ -9,6 +9,7 @@ from .bookmarks import (
     bookmarks,
     checkpoint,
     compare,
+    discard,
     forget,
     inventory_saved,
     local_roots,
@@ -143,6 +144,10 @@ def main():
     )
     recover.add_argument("checkpoint")
     recover.add_argument("--revision", required=True)
+    discard_cmd = commands.add_parser(
+        "discard", help="delete one verified private backup"
+    )
+    discard_cmd.add_argument("checkpoint")
     args = parser.parse_args()
     if args.command == "run":
         run(args.argv, args.mac_checks, args.reuse)
@@ -174,6 +179,8 @@ def main():
         return checkpoint(args.revision)
     if args.command == "restore":
         return restore(args.checkpoint, args.revision)
+    if args.command == "discard":
+        return discard(args.checkpoint)
     cfg = load(args.config)
     if args.command == "report":
         from .receive import report

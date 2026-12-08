@@ -45,3 +45,11 @@ Recovery must check both the source backup and the state it will replace.
 A valid backup alone is insufficient if another process has registered new projects.
 
 Checkpoint a project, remove it and reject the obsolete revision. Restore with the current revision and verify the original location.
+
+## 13.06 · Discard one private checkpoint after a verified recovery
+
+Local path backups also carry sensitive information.
+
+A bulk cleanup can destroy unrelated recovery points or evidence of corruption.
+
+Refuse to discard a damaged file or a traversal argument. Remove only a verified checkpoint.

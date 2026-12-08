@@ -179,3 +179,18 @@ def restore(checkpoint_id, revision):
                     raise ValueError("review directory")
         replace(private_dir() / "bookmarks.json", previous)
         return dict(restored=len(previous))
+
+
+def discard(checkpoint_id):
+    import re
+
+    from .context import digest
+
+    if not re.fullmatch("[0-9a-f]{64}", checkpoint_id):
+        raise ValueError("invalid checkpoint name")
+    with lock("bookmarks.lock"):
+        path = private_dir() / ("checkpoint-" + checkpoint_id + ".json")
+        if digest(read(path).encode()) != checkpoint_id:
+            raise ValueError("preserve damaged checkpoint")
+        path.unlink()
+        return dict(discarded=True)

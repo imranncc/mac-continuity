@@ -96,6 +96,8 @@ Inspect the writer first. When you want every available project in that snapshot
 
 See the [batch decision](docs/decisions/16-batch.md).
 
+The [acceptance check](docs/decisions/17-acceptance.md) explains how to test a repeated catalog request and which results still require a second Mac.
+
 ### Local safety checks
 
 Use `diagnose` for root status and `summary` for message counts before opening a private preview. After a lost write response use `receipt` on the writer. On the reader run `verify PEER CHECKSUM` using a separately supplied checksum. A matched result applies to the checked snapshot only.
@@ -121,3 +123,4 @@ Use `compare PEER PROJECT` to detect a moved bookmark. The account-local command
 - [14 · Detect duplicate bookmark directories by filesystem identity](docs/decisions/14-aliases.md)
 - [15 · Rehearse a delayed update and a reply across separate folders](docs/decisions/15-delivery.md)
 - [16 · Register ready projects from one reviewed catalog](docs/decisions/16-batch.md)
+- [17 · Check catalog retries through the command line](docs/decisions/17-acceptance.md)

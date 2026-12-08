@@ -21,3 +21,11 @@ Configuration and receipt readers must agree on JSON semantics.
 A permissive secondary reader can accept a repeated key or a non-finite numeric constant.
 
 Refuse duplicate receipt fields and a nonstandard numeric literal.
+
+## 09.03 · Keep local config and private state out of handoffs
+
+A text selector can point to a settings file or a second name for a private note.
+
+Suffix checks alone cannot identify a linked input.
+
+Reject the configuration itself, the local bookmark location and a hard-linked draft.

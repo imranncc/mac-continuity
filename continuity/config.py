@@ -97,6 +97,12 @@ def load(path):
         source = path.parent / Path(item["file"]).expanduser()
         if source.is_symlink() or source.resolve().is_relative_to(cfg["hub"]):
             raise ValueError("unsafe input")
+        if source.exists() and source.stat().st_nlink != 1:
+            raise ValueError("multiply linked selection")
+        if source.resolve() == path.resolve() or source.resolve().is_relative_to(
+            (Path.home() / ".workspace-continuity").resolve()
+        ):
+            raise ValueError("private state selected")
         item["file"] = source.resolve()
         if item["file"] in selected:
             raise ValueError("duplicate selection")

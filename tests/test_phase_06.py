@@ -30,3 +30,10 @@ class Phase06(Workspace):
             raise OSError("private detail")
 
         self.assertEqual(probe_state(fail), dict(eligible=False, reason="unverified"))
+
+    def test_contender(self):
+        from continuity.store import lock
+
+        with lock("foreground.lock"):
+            self.assertTrue(self.call("busy")["busy"])
+        self.assertFalse(self.call("busy")["busy"])

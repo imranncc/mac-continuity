@@ -8,7 +8,7 @@ import sys
 from .bookmarks import bookmarks, compare, forget, inventory_saved, register
 from .config import diagnose, inventory, load
 from .context import preview, summary
-from .guard import probe_state, run
+from .guard import busy, probe_state, run
 from .receive import inspect_peer, verify
 from .store import publish, receipt
 
@@ -51,6 +51,7 @@ def main():
     diff.add_argument("peer")
     diff.add_argument("project")
     commands.add_parser("preflight", help="check macOS resources without starting work")
+    commands.add_parser("busy", help="sample the local foreground lock")
     args = parser.parse_args()
     if args.command == "run":
         run(args.argv, args.mac_checks, args.reuse)
@@ -60,6 +61,8 @@ def main():
         return forget(args.peer, args.project, args.revision)
     if args.command == "preflight":
         return probe_state()
+    if args.command == "busy":
+        return busy()
     cfg = load(args.config)
     if args.command == "bookmarks":
         return bookmarks()

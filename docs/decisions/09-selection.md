@@ -29,3 +29,11 @@ A text selector can point to a settings file or a second name for a private note
 Suffix checks alone cannot identify a linked input.
 
 Reject the configuration itself, the local bookmark location and a hard-linked draft.
+
+## 09.04 · Stop structured exports from bypassing message filtering
+
+A raw conversation labeled as a handoff would skip channel filtering.
+
+Guessing a provider from filenames can misread legitimate text. Reject structured prefixes for plain notes.
+
+An export beginning with an object cannot pass as a handoff. A short prose draft remains eligible.

@@ -1,9 +1,8 @@
 """Read a single peer snapshot without executing its contents."""
 
-import json
 import time
 
-from .config import label, locate, read
+from .config import label, locate, parse, read
 from .context import digest, encode
 from .store import target
 
@@ -16,7 +15,7 @@ def inspect_peer(cfg, peer):
         raise ValueError("linked peer file")
     if not path.exists():
         return dict(state="missing")
-    envelope = json.loads(read(path))
+    envelope = parse(read(path))
     if set(envelope) != {"payload", "checksum"}:
         raise ValueError("unexpected envelope fields")
     payload = envelope["payload"]

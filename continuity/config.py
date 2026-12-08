@@ -52,7 +52,7 @@ def read(path):
 
 def load(path):
     path = Path(path).absolute()
-    cfg = json.loads(read(path))
+    cfg = parse(read(path))
     required = {"peer", "hub", "bases", "projects"}
     if not required <= cfg.keys() <= required | {"publish", "inputs", "ttl"}:
         raise ValueError("config keys")
@@ -86,6 +86,9 @@ def load(path):
     cfg.setdefault("inputs", [])
     if not isinstance(cfg["inputs"], list):
         raise ValueError("expected inputs")
+    if type(cfg.get("publish", False)) is not bool:
+        raise ValueError("publish must be boolean")
+    selected = set()
     for item in cfg["inputs"]:
         if set(item) != {"format", "file", "project"}:
             raise ValueError("input keys")
@@ -95,6 +98,9 @@ def load(path):
         if source.is_symlink() or source.resolve().is_relative_to(cfg["hub"]):
             raise ValueError("unsafe input")
         item["file"] = source.resolve()
+        if item["file"] in selected:
+            raise ValueError("duplicate selection")
+        selected.add(item["file"])
     return cfg
 
 
@@ -103,6 +109,18 @@ def inventory(cfg):
         key: ["ready" if locate(cfg, r) else "waiting" for r in roots]
         for key, roots in cfg["projects"].items()
     }
+
+
+def parse(text):
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("duplicate field")
+            result[key] = value
+        return result
+
+    return json.loads(text, object_pairs_hook=unique)
 
 
 def validate_roots(roots):

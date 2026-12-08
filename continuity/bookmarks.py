@@ -55,6 +55,7 @@ def reconcile(cfg, peer, checksum, project=None, dry_run=False, only=None):
                 raise ValueError("invalid project subset")
             names = sorted(only)
         saved = bookmarks()
+        original = encode(saved)
         result = dict(added=[], unchanged=[], waiting=[])
         for name in names:
             if states[name] != "ready":
@@ -89,6 +90,8 @@ def reconcile(cfg, peer, checksum, project=None, dry_run=False, only=None):
                     raise ValueError("local folders changed")
             if len(encode(saved)) > LIMIT:
                 raise ValueError("bookmark limit")
+            if encode(bookmarks()) != original:
+                raise ValueError("bookmark file changed")
             replace(private_dir() / "bookmarks.json", saved)
         return result
 

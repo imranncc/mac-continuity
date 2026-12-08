@@ -55,3 +55,22 @@ class Phase16(Workspace):
         ):
             reconcile(self.reader, "oak", key)
         self.assertEqual(bookmarks(), {})
+
+    def test_drift(self):
+        from unittest.mock import patch
+
+        from continuity.bookmarks import bookmarks, reconcile
+
+        from support import issue_fixture
+
+        key = issue_fixture(self)
+        (self.other / "desk/Trails").mkdir()
+        with (
+            patch(
+                "continuity.bookmarks.bookmarks",
+                side_effect=[{}, {"elm/lake": [str(self.home)]}],
+            ),
+            self.assertRaises(ValueError),
+        ):
+            reconcile(self.reader, "oak", key)
+        self.assertEqual(bookmarks(), {})

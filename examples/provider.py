@@ -83,3 +83,26 @@ def competing_writer(config, approval):
     if child.returncode == 0 or "lock busy" not in child.stderr:
         raise AssertionError("contender did not defer")
     return "deferred"
+
+
+def split_accounts(other_config, approval):
+    from continuity.store import lock
+
+    with lock("publish.lock"):
+        argv = [
+            sys.executable,
+            "-B",
+            "-m",
+            "continuity",
+            str(other_config),
+            "publish",
+            "--approve",
+            approval,
+        ]
+        result = subprocess.check_output(
+            argv,
+            env=dict(os.environ, HOME=str(other_config.parent)),
+            timeout=10,
+            text=True,
+        )
+    return json.loads(result)["published"]

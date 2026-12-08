@@ -77,6 +77,7 @@ def main():
         "reconcile", help="register ready projects from one reviewed snapshot"
     )
     batch.add_argument("peer")
+    batch.add_argument("--dry-run", action="store_true")
     batch.add_argument("--checksum", required=True)
     commands.add_parser(
         "diagnose", help="explain unresolved roots without printing paths"
@@ -193,7 +194,7 @@ def main():
         return overlaps()
     cfg = load(args.config)
     if args.command == "reconcile":
-        return reconcile(cfg, args.peer, args.checksum)
+        return reconcile(cfg, args.peer, args.checksum, dry_run=args.dry_run)
     if args.command == "report":
         from .receive import report
 

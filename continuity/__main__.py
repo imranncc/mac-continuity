@@ -14,6 +14,7 @@ from .bookmarks import (
     inventory_saved,
     local_roots,
     overlaps,
+    reconcile,
     register,
     restore,
 )
@@ -72,6 +73,11 @@ def main():
     scope = search.add_mutually_exclusive_group()
     scope.add_argument("--project")
     scope.add_argument("--unassigned", action="store_true")
+    batch = commands.add_parser(
+        "reconcile", help="register ready projects from one reviewed snapshot"
+    )
+    batch.add_argument("peer")
+    batch.add_argument("--checksum", required=True)
     commands.add_parser(
         "diagnose", help="explain unresolved roots without printing paths"
     )
@@ -186,6 +192,8 @@ def main():
     if args.command == "overlaps":
         return overlaps()
     cfg = load(args.config)
+    if args.command == "reconcile":
+        return reconcile(cfg, args.peer, args.checksum)
     if args.command == "report":
         from .receive import report
 

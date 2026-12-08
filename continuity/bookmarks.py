@@ -36,31 +36,44 @@ def conflicts(paths, groups):
 
 
 def register(cfg, peer, project, checksum):
+    result = reconcile(cfg, peer, checksum, project)
+    return dict(state="registered" if result["added"] else "unchanged")
+
+
+def reconcile(cfg, peer, checksum, project=None):
+    """Commit all ready roots together after validating the entire batch."""
     with lock("bookmarks.lock"):
         view = inspect_peer(cfg, peer)
-        if (
-            view["state"] != "current"
-            or view["checksum"] != checksum
-            or view["availability"][label(project)] != "ready"
-        ):
+        if view["state"] != "current" or view["checksum"] != checksum:
             raise ValueError("review again")
-        roots = view["reference_only"]["projects"][project]
-        path = private_dir() / "bookmarks.json"
+        states = view["availability"]
+        if project is not None and states.get(label(project)) != "ready":
+            raise ValueError("project unavailable")
+        names = [project] if project is not None else sorted(states)
         saved = bookmarks()
-        key = peer + "/" + project
-        resolved = [locate(cfg, r) for r in roots]
-        if None in resolved or len(set(resolved)) != len(resolved):
-            raise ValueError("unresolved or duplicate roots")
-        paths = [str(path) for path in resolved]
-        if saved.get(key) == paths:
-            return dict(state="unchanged")
-        if key in saved or conflicts(paths, saved.values()):
-            raise ValueError("conflicting registration")
-        saved[key] = paths
-        if len(encode(saved)) > LIMIT:
-            raise ValueError("bookmark limit")
-        replace(path, saved)
-        return dict(state="registered")
+        result = dict(added=[], unchanged=[], waiting=[])
+        for name in names:
+            if states[name] != "ready":
+                result["waiting"].append(name)
+                continue
+            roots = view["reference_only"]["projects"][name]
+            resolved = [locate(cfg, r) for r in roots]
+            if None in resolved:
+                raise ValueError("project changed")
+            paths = [str(path) for path in resolved]
+            key = peer + "/" + name
+            if saved.get(key) == paths:
+                result["unchanged"].append(name)
+                continue
+            if key in saved or conflicts(paths, saved.values()):
+                raise ValueError("conflicting registration")
+            saved[key] = paths
+            result["added"].append(name)
+        if result["added"]:
+            if len(encode(saved)) > LIMIT:
+                raise ValueError("bookmark limit")
+            replace(private_dir() / "bookmarks.json", saved)
+        return result
 
 
 def bookmarks():

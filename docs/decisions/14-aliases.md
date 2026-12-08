@@ -13,3 +13,11 @@ Resolve two spellings of the same directory through its parent. They must collid
 Check case variants on a case-insensitive test volume and confirm removable disks are mounted.
 
 [Earlier decision](13-offline.md)
+
+## 14.02 · Recheck a selected directory immediately before identity lookup
+
+A folder can be replaced after initial root resolution.
+
+Following a newly installed link records a different directory from the one the reader reviewed.
+
+Change a selected directory to a link just before the identity check. Reject the registration.

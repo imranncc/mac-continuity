@@ -19,6 +19,8 @@ def conflicts(paths, groups):
                 continue
             seen.add((info.st_dev, info.st_ino))
     for entry in paths:
+        if Path(entry).resolve() != Path(entry):
+            raise ValueError("changed directory")
         info = Path(entry).stat()
         identity = (info.st_dev, info.st_ino)
         if identity in seen:
@@ -80,6 +82,8 @@ def bookmarks():
         if not isinstance(paths, list) or not paths:
             raise ValueError("missing directories")
         for value in paths:
+            if not isinstance(value, str):
+                raise ValueError("invalid bookmark value")
             item = Path(value)
             if not item.is_absolute() or ".." in item.parts:
                 raise ValueError("unsafe directory")

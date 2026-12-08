@@ -29,3 +29,11 @@ A large project list should not reparse its entire payload once per project.
 A per-project read loop makes cost grow quadratically and can mix versions.
 
 Count the reads for forty unavailable projects. Require two observations and discard results if the closing state changed.
+
+## 17.04 · Check for missing and unexpected projects before adoption
+
+Two catalogs with equal totals can describe completely different work.
+
+A count-only acceptance check lets one substitution pass unnoticed.
+
+Ask for the wrong project in a one-project catalog. Report one missing and one unexpected without returning names.

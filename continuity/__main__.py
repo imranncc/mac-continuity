@@ -10,7 +10,7 @@ from .config import diagnose, inventory, load
 from .context import preview, summary
 from .guard import busy, probe_state, run
 from .receive import inspect_peer, verify
-from .setup import initialize, settings
+from .setup import initialize, settings, sharing
 from .store import publish, receipt
 
 
@@ -60,6 +60,11 @@ def main():
     commands.add_parser("preflight", help="check macOS resources without starting work")
     commands.add_parser("busy", help="sample the local foreground lock")
     commands.add_parser("settings", help="review config metadata without paths")
+    toggle = commands.add_parser(
+        "sharing", help="change permission without sending anything"
+    )
+    toggle.add_argument("state", choices=["on", "off"])
+    toggle.add_argument("--revision", required=True)
     args = parser.parse_args()
     if args.command == "run":
         run(args.argv, args.mac_checks, args.reuse)
@@ -109,6 +114,8 @@ def main():
         return compare(cfg, args.peer, args.project)
     if args.command == "settings":
         return settings(args.config)
+    if args.command == "sharing":
+        return sharing(args.config, args.revision, args.state)
     if args.command == "check":
         return inventory(cfg)
 

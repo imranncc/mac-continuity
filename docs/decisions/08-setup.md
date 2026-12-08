@@ -37,3 +37,11 @@ A configuration can change while an operator reviews the destination.
 Comparing the peer alias alone misses a changed lifetime or destination.
 
 Change only the lifetime. The revision must change while the report excludes local paths.
+
+## 08.05 · Change the sharing switch against a reviewed config revision
+
+Operators need a way to turn off publishing without hand-editing JSON.
+
+A stale edit can re-enable a newly redirected configuration.
+
+Turn off sharing, reject the old revision and ensure neither operation created an exchange file.

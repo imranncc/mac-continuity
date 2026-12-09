@@ -13,7 +13,7 @@ Keep each config, export, local bookmark folder and terminal log outside every s
 | Stale or future | Compare clocks and the receiver lifetime. | Correct clock errors. Recheck the underlying work before approving a fresh snapshot. |
 | Refused write | Inspect the switch, peer alias, selection, available roots and destination. | Rebuild the preview. Never reuse approval after a visible difference. |
 | Invalid or conflicting file | Pause writers. Compare checksums and inspect conflict copies privately. | Keep the last known good copy private. Reissue from one trusted writer. Never merge messages blindly. |
-| Bookmark conflict | List local bookmarks privately and confirm existing ownership. | Back up the private bookmark file with restrictive permissions. Remove only the obsolete entry while idle, then register again. |
+| Bookmark conflict | List local bookmarks privately and confirm existing ownership. | Use saved and checkpoint, review the revision, then forget only the obsolete entry. Confirm the local mapping before registration. |
 
 Rollback consists of disabling publication and restoring a verified prior snapshot with its original timestamp if still relevant. Deleting a shared file cannot recall copies. If access fails, inspect file-provider permissions before changing the configuration. Stop when the destination or permission is uncertain.
 
@@ -52,3 +52,9 @@ To check a replacement, select a different fictional note, review the preview an
 | Reader to writer | | | | | | |
 
 Leave unknown results blank. Do not record paths, receipts, account names or file contents in a public report.
+
+## Diagnostics
+
+The local report command prints the [mixed-state example](../examples/diagnosis.txt) when a selected set includes one current peer with one waiting project, one damaged file and one missing file. Use rollup for JSON. Neither includes note text. Review even aggregate counts before sharing. The deadlines command reports lead, remaining duration or overdue seconds. See the [expiry simulation](../examples/expiry.txt).
+
+Run `next PEER --checksum CHECKSUM` for a suggested check. Compare the [recovery example](../examples/recovery.txt). It never grants a permission or starts work. If the hub is absent, use account-local commands in the [operator guide](../docs/operator.md). All helpers take the config argument even when they operate offline.

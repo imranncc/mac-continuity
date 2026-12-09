@@ -97,3 +97,15 @@ class Phase17(Workspace):
         self.assertEqual(
             actions, Path("examples/recovery.txt").read_text().splitlines()
         )
+
+    def test_walkthrough(self):
+        from pathlib import Path
+
+        from examples.walkthrough import walkthrough
+
+        trial = self.root / "walkthrough"
+        trial.mkdir()
+        self.assertEqual(
+            walkthrough(trial),
+            Path("examples/walkthrough.txt").read_text().splitlines(),
+        )

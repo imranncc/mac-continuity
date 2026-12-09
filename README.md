@@ -1,5 +1,7 @@
 # Mac Continuity
 
+**Start with the [operator guide](docs/operator.md)** for configuration, selection, review and offline recovery without hand-editing JSON. Run `python3 -B examples/walkthrough.py` for the full synthetic exercise.
+
 Carry a project and a short handoff to another Mac without copying an application database. Each peer maps shared project labels to its own directories. You choose the files, review the outgoing text and approve a single snapshot. The receiving CLI can save a local bookmark once every folder exists.
 
 ## Try it offline

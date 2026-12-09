@@ -4,6 +4,8 @@
 
 Carry a project and a short handoff to another Mac without copying an application database. Each peer maps shared project labels to its own directories. You choose the files, review the outgoing text and approve a single snapshot. The receiving CLI can save a local bookmark once every folder exists.
 
+See the [verification results](docs/evidence.md) or [find the test for a design decision](docs/test-map.md).
+
 ## Try it offline
 
 Use Python 3.10 or later on macOS with the standard library. Run from this directory.

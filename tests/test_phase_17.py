@@ -75,3 +75,25 @@ class Phase17(Workspace):
             ).returncode,
             0,
         )
+
+    def test_remedy(self):
+        from pathlib import Path
+
+        from continuity.acceptance import next_action
+        from continuity.bookmarks import bookmarks, reconcile
+
+        from support import issue_fixture
+
+        actions = [next_action(self.reader, "oak", "wrong")]
+        key = issue_fixture(self)
+        actions.extend(
+            [next_action(self.reader, "oak", value) for value in ("wrong", key)]
+        )
+        (self.other / "desk/Trails").mkdir()
+        actions.append(next_action(self.reader, "oak", key))
+        self.assertEqual(bookmarks(), {})
+        reconcile(self.reader, "oak", key)
+        actions.append(next_action(self.reader, "oak", key))
+        self.assertEqual(
+            actions, Path("examples/recovery.txt").read_text().splitlines()
+        )
